@@ -11,7 +11,11 @@ const [slug, out, scale = '2'] = process.argv.slice(2);
 if (!slug || !out) { console.error('usage: preview-island.mjs <slug> <out.png> [scale]'); process.exit(1); }
 const meta = bySlug(slug);
 const drawn = drawIsland(slug);
-const { x, y, w, h } = drawn.box;
+const b = drawn.box;
+const x = Math.floor(b.x / PX) * PX;
+const y = Math.floor(b.y / PX) * PX;
+const w = Math.ceil((b.x + b.w - x) / PX) * PX;
+const h = Math.ceil((b.y + b.h - y) / PX) * PX;
 const movers = drawn.movers.map((m) => `<g transform="translate(${m.x} ${m.y})">${inked(m.svg)}</g>`).join('');
 const pins = drawn.pins.map((p) => `<g transform="translate(${p.x} ${p.y})"><circle r="9" cy="-12" fill="${T.moon}" stroke="${T.ink}" stroke-width="3"/></g>`).join('');
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${w / PX}" height="${h / PX}" shape-rendering="crispEdges"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${T.night}"/>${inked(drawn.body)}${movers}${pins}</svg>`;

@@ -99,7 +99,6 @@ p.small-pill { min-height: 36px; border-color: var(--night-3); color: var(--text
 @keyframes sweep { from { transform: rotate(-22deg); } to { transform: rotate(8deg); } }
 @keyframes pop { 0%, 62% { transform: scaleY(1); } 64%, 100% { transform: scaleY(0.12); } }
 @keyframes fall { 40% { transform: scaleY(0.5) translateY(4px); } 70% { transform: scaleY(0.2); } to { transform: scaleY(0.08); } }
-.paused .mover, .reduced .mover { animation: none; }
 
 @media (min-width: 768px) and (max-width: 1023px) { .panel { width: 380px; } }
 

@@ -1,0 +1,61 @@
+/* Moving parts of the islands. Each sprite has its pivot as transform-origin, a seeded
+   delay (--d) and a seeded period (--t) set in World.astro, so nothing moves in step.
+   Distances are in world units. Pixel art moves in steps where that reads better. */
+.mover.blink { animation: blink var(--t, 4s) steps(1) var(--d, 0s) infinite; }
+.mover.roll { animation: roll 4s ease-in-out var(--d, 0s) infinite alternate; }
+.mover.roll.back { animation-direction: alternate-reverse; }
+.mover.point { animation: point 3s ease-in-out var(--d, 0s) infinite alternate; }
+.mover.wave { animation: wave 6s ease-in-out infinite; }
+.mover.toggle { opacity: 0; animation: toggle 12s steps(1) infinite; }
+.mover.pulse { animation: pulse 1.5s steps(3) var(--d, 0s) infinite alternate; }
+.mover.wire { animation: bob2 4s ease-in-out var(--d, 0s) infinite alternate; }
+.mover.printhead { animation: slide12 2s steps(8) var(--d, 0s) infinite alternate; }
+.mover.barrier { transition: transform 600ms var(--ease); }
+.mover.barrier.up { transform: rotate(-80deg); }
+.mover.bob { animation: bob3 3s ease-in-out var(--d, 0s) infinite alternate; }
+.mover.loop { animation: loop-x 6s ease-in-out infinite alternate, loop-y 6s ease-in-out -3s infinite alternate; }
+.mover.flutter { animation: flutter 1.5s steps(2) var(--d, 0s) infinite alternate; }
+.mover.pour { opacity: 0; }
+.mover.pour.on { opacity: 1; }
+.mover.steam { animation: steam 3s linear var(--d, 0s) infinite; }
+.mover.steam.late { animation-delay: -1.5s; }
+.mover.spin { animation: spin 4s steps(16) infinite; }
+.mover.lengths { animation: lengths 8s linear infinite; }
+.mover.ride { animation: ride 6s ease-in-out var(--d, 0s) infinite alternate; }
+.mover.sway { animation: sway20 2.4s ease-in-out infinite alternate; }
+.mover.tail { animation: tail var(--t, 5s) ease-in-out var(--d, 0s) infinite; }
+.mover.bell { animation: bell 15s ease-in-out var(--d, 0s) infinite; }
+.mover.page-turn { animation: page-turn 6s ease-in-out var(--d, 0s) infinite; }
+.mover.paddle { animation: paddle var(--t, 5s) ease-in-out var(--d, 0s) infinite alternate; }
+.mover.lift { animation: lift 4s ease-in-out infinite; }
+.mover.cradle { transition: transform 300ms ease-in-out; }
+
+@keyframes blink { 0%, 55% { opacity: 1; } 60%, 100% { opacity: 0.25; } }
+@keyframes roll { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
+@keyframes point { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+@keyframes wave { 0%, 12%, 100% { transform: rotate(0); } 3%, 9% { transform: rotate(10deg); } 6% { transform: rotate(-4deg); } }
+@keyframes toggle { 0%, 3% { opacity: 0; } 4%, 53% { opacity: 1; } 54%, 100% { opacity: 0; } }
+@keyframes pulse { from { opacity: 1; } to { opacity: 0.3; transform: translateX(4px); } }
+@keyframes bob2 { from { transform: translateY(0); } to { transform: translateY(2px); } }
+@keyframes bob3 { from { transform: translateY(-2px); } to { transform: translateY(2px); } }
+@keyframes slide12 { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
+@keyframes loop-x { from { translate: -45px 0; } to { translate: 45px 0; } }
+@keyframes loop-y { from { transform: translateY(-20px); } to { transform: translateY(20px); } }
+@keyframes flutter { from { transform: scaleY(1); } to { transform: scaleY(1.12); } }
+@keyframes steam { from { transform: translateY(0); opacity: 0.85; } to { transform: translateY(-24px); opacity: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes lengths {
+  0% { transform: translateX(-36px) scaleX(1); } 49.9% { transform: translateX(36px) scaleX(1); }
+  50% { transform: translateX(36px) scaleX(-1); } 100% { transform: translateX(-36px) scaleX(-1); }
+}
+@keyframes ride { from { transform: translate(-18px, 6px); } to { transform: translate(18px, -6px); } }
+@keyframes sway20 { from { transform: rotate(-20deg); } to { transform: rotate(20deg); } }
+@keyframes tail { 0%, 78%, 100% { transform: rotate(0); } 84% { transform: rotate(15deg); } 92% { transform: rotate(-15deg); } }
+@keyframes bell { 0%, 12%, 100% { transform: rotate(0); } 2%, 6%, 10% { transform: rotate(15deg); } 4%, 8% { transform: rotate(-15deg); } }
+@keyframes page-turn { 0%, 80%, 100% { transform: scaleX(1); } 90% { transform: scaleX(-1); } }
+@keyframes paddle { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
+@keyframes lift { 0%, 40%, 100% { transform: translateY(0); } 55%, 85% { transform: translateY(-12px); } }
+
+/* Idle loops only run on the island you are looking at, and never under reduced motion. */
+.isle-art-idle .mover { animation-play-state: paused; }
+.paused .mover, .reduced .mover { animation: none; }

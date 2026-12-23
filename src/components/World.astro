@@ -6,6 +6,14 @@ import { ISLANDS, WORLD } from '../data/islands.js';
 import { pinsFor } from '../data/pins.js';
 import { seeded } from '../lib/seeded.js';
 import PinBody from './PinBody.astro';
+import { TRACK_LENGTH, trackAt } from '../art/experience.js';
+
+// The train's loop as points, for the script that drives it (island-local units).
+const STEPS = 160;
+const trackPoints = Array.from({ length: STEPS }, (_, k) => { const p = trackAt((k / STEPS) * TRACK_LENGTH); return [Math.round(p.x), Math.round(p.y)]; });
+const trainStart = (TRACK_LENGTH * 0.25 - 51) / TRACK_LENGTH;
+const trainGap = 51 / TRACK_LENGTH;
+
 
 // Pins in reading order: left to right, top to bottom (DESIGN.md 4.6).
 const ordered = (slug) => {
@@ -29,7 +37,7 @@ const place = (x, y) => `left:${x}px;top:${y}px`;
       {ISLANDS.map((meta) => {
         const a = art.islands[meta.slug];
         return (
-          <div class="island-art" data-art={meta.slug}>
+          <div class="island-art" data-art={meta.slug} data-track={meta.slug === 'experience' ? JSON.stringify({ points: trackPoints, start: trainStart, gap: trainGap }) : undefined}>
             <img class="sprite" src={a.still.src} width={a.still.w} height={a.still.h} alt="" draggable="false"
               style={place(meta.x + a.still.x, meta.y + a.still.y)} />
             {a.movers.map((m) => (
