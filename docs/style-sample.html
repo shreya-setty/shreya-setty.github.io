@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Style sample: Headset World (internal reference, not part of the site)</title>
+<style>
+  /* This file is a reference for the art style in DESIGN.md section 5. It is not shipped. */
+  :root {
+    --ink: #14121F; --paper: #FFFFFF; --sea: #6C4DF6; --sea-dot: #8F78FF; --sun: #FFE14D;
+    --projects: #FFB020; --projects-side: #B87500;
+    --experience: #FF5A4E; --experience-side: #B8362D;
+    --about: #46D6C1; --about-side: #23907F;
+    --grass: #3CCB7F; --grass-dark: #23925A; --sand: #FFE7B3; --cream: #F4F1EA;
+    --pink: #FF8FC7; --sky: #7FD3FF; --shadow: rgba(20, 18, 31, 0.22);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: system-ui, sans-serif; background: #222; color: #eee; padding: 24px; display: grid; gap: 24px; }
+  h1 { font-size: 18px; font-weight: 600; } h2 { font-size: 14px; font-weight: 600; color: #bbb; margin-bottom: 8px; }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 24px; }
+  .card { border-radius: 12px; overflow: hidden; }
+  svg { display: block; width: 100%; height: auto; }
+  .note { font-size: 13px; color: #aaa; max-width: 70ch; line-height: 1.5; }
+  .pill { font: 600 15px/1 system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<h1>Headset World: style sample</h1>
+<p class="note">Reference for DESIGN.md section 5. Flat colour, one 2.5 px ink outline on every shape, one flat darker shade for sides and shadows, no gradients, no glow. Islands have a visible thickness band. Labels are white pills with an ink outline. Info pins are speech-bubble circles with an “i”.</p>
+
+<div class="row">
+  <!-- 1. The headset, as seen after the loader -->
+  <div class="card">
+    <h2>1. The headset (zoom level 0)</h2>
+    <svg viewBox="0 0 600 420" role="img" aria-label="Cartoon VR headset with two round lenses showing a violet sea">
+      <rect width="600" height="420" fill="var(--sun)"/>
+      <!-- dotted backdrop -->
+      <defs>
+        <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="2" fill="var(--ink)" opacity=".35"/></pattern>
+        <pattern id="seadots" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="var(--sea)"/><circle cx="9" cy="9" r="1.6" fill="var(--sea-dot)"/></pattern>
+        <clipPath id="lensL"><circle cx="220" cy="215" r="66"/></clipPath>
+        <clipPath id="lensR"><circle cx="380" cy="215" r="66"/></clipPath>
+      </defs>
+      <rect width="600" height="420" fill="url(#dots)"/>
+      <!-- strap -->
+      <path d="M95 200 C 60 120, 540 120, 505 200" fill="none" stroke="var(--ink)" stroke-width="30" stroke-linecap="round"/>
+      <path d="M95 200 C 60 120, 540 120, 505 200" fill="none" stroke="var(--experience)" stroke-width="24" stroke-linecap="round"/>
+      <!-- shadow -->
+      <ellipse cx="300" cy="352" rx="190" ry="18" fill="var(--shadow)"/>
+      <!-- body side (thickness) -->
+      <rect x="110" y="132" width="380" height="186" rx="70" fill="#C9C3B5" stroke="var(--ink)" stroke-width="5"/>
+      <!-- body front -->
+      <rect x="110" y="118" width="380" height="186" rx="70" fill="var(--cream)" stroke="var(--ink)" stroke-width="5"/>
+      <!-- nose cut -->
+      <path d="M262 304 Q300 250 338 304 Z" fill="var(--sun)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/>
+      <!-- lens rims -->
+      <circle cx="220" cy="215" r="76" fill="var(--ink)"/>
+      <circle cx="380" cy="215" r="76" fill="var(--ink)"/>
+      <!-- lens contents: a peek at the world -->
+      <g clip-path="url(#lensL)">
+        <rect x="150" y="145" width="140" height="140" fill="url(#seadots)"/>
+        <path d="M168 238 q20 -26 58 -20 q36 6 46 26 q-14 20 -56 18 q-42 -2 -48 -24z" fill="var(--projects-side)" stroke="var(--ink)" stroke-width="3"/>
+        <path d="M168 230 q20 -26 58 -20 q36 6 46 26 q-14 20 -56 18 q-42 -2 -48 -24z" fill="var(--projects)" stroke="var(--ink)" stroke-width="3"/>
+        <circle cx="205" cy="224" r="7" fill="var(--grass)" stroke="var(--ink)" stroke-width="2.5"/>
+        <rect x="222" y="212" width="16" height="18" rx="2" fill="var(--sky)" stroke="var(--ink)" stroke-width="2.5"/>
+      </g>
+      <g clip-path="url(#lensR)">
+        <rect x="310" y="145" width="140" height="140" fill="url(#seadots)"/>
+        <path d="M330 190 q24 -18 56 -10 q30 8 34 24 q-18 16 -52 12 q-34 -4 -38 -26z" fill="var(--about-side)" stroke="var(--ink)" stroke-width="3"/>
+        <path d="M330 183 q24 -18 56 -10 q30 8 34 24 q-18 16 -52 12 q-34 -4 -38 -26z" fill="var(--about)" stroke="var(--ink)" stroke-width="3"/>
+        <path d="M345 245 q18 -12 40 -6 q20 6 22 18 q-14 12 -36 8 q-22 -4 -26 -20z" fill="var(--experience-side)" stroke="var(--ink)" stroke-width="3"/>
+        <path d="M345 239 q18 -12 40 -6 q20 6 22 18 q-14 12 -36 8 q-22 -4 -26 -20z" fill="var(--experience)" stroke="var(--ink)" stroke-width="3"/>
+      </g>
+      <!-- lens glare: one flat white shape, no gradient -->
+      <path d="M180 170 q16 -16 40 -18" fill="none" stroke="var(--paper)" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+      <path d="M340 170 q16 -16 40 -18" fill="none" stroke="var(--paper)" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+      <!-- stickers on the visor: personal, original -->
+      <g transform="translate(140 140) rotate(-12)">
+        <circle r="17" fill="#E8A85C" stroke="var(--ink)" stroke-width="3.5"/><circle r="6" fill="var(--cream)" stroke="var(--ink)" stroke-width="3"/>
+        <path d="M-12 -6 q6 -8 12 -4 q6 -8 12 2" fill="none" stroke="var(--pink)" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(456 150) rotate(10)">
+        <rect x="-14" y="-12" width="22" height="24" rx="4" fill="var(--paper)" stroke="var(--ink)" stroke-width="3.5"/>
+        <path d="M8 -4 q10 0 10 7 q0 7 -10 7" fill="none" stroke="var(--ink)" stroke-width="3.5"/>
+        <path d="M-9 -18 q3 -5 0 -9 M-2 -18 q3 -5 0 -9" stroke="var(--ink)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      </g>
+      <!-- small status light and button -->
+      <circle cx="300" cy="150" r="7" fill="var(--grass)" stroke="var(--ink)" stroke-width="3"/>
+      <rect x="470" y="226" width="28" height="12" rx="6" fill="var(--experience)" stroke="var(--ink)" stroke-width="3"/>
+      <!-- call to action pill -->
+      <g transform="translate(300 388)">
+        <rect x="-92" y="-20" width="184" height="40" rx="20" fill="var(--ink)"/>
+        <text text-anchor="middle" y="6" fill="var(--paper)" class="pill">Put It On  ↓</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- 2. One island up close -->
+  <div class="card">
+    <h2>2. One island, close up (zoom level 2)</h2>
+    <svg viewBox="0 0 600 420" role="img" aria-label="Orange island with a small lab building, a satellite dish, trees, a boat, a label pill and info pins">
+      <defs>
+        <pattern id="seadots2" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="var(--sea)"/><circle cx="11" cy="11" r="2" fill="var(--sea-dot)"/></pattern>
+      </defs>
+      <rect width="600" height="420" fill="url(#seadots2)"/>
+      <!-- cloud -->
+      <g transform="translate(470 60)">
+        <path d="M-50 10 q-4 -22 18 -22 q6 -18 28 -14 q14 -14 32 0 q22 -2 22 18 q14 6 0 18 h-92 q-14 -6 -8 0z" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>
+      </g>
+      <!-- island side band then top -->
+      <path d="M70 250 C 60 170, 190 120, 300 128 C 430 136, 540 170, 530 250 C 520 320, 380 350, 280 344 C 160 338, 80 310, 70 250 Z" fill="var(--projects-side)" stroke="var(--ink)" stroke-width="3.5" transform="translate(0 22)"/>
+      <path d="M70 250 C 60 170, 190 120, 300 128 C 430 136, 540 170, 530 250 C 520 320, 380 350, 280 344 C 160 338, 80 310, 70 250 Z" fill="var(--projects)" stroke="var(--ink)" stroke-width="3.5"/>
+      <!-- path -->
+      <path d="M120 270 C 200 240, 260 300, 330 260 S 450 230, 500 250" fill="none" stroke="var(--sand)" stroke-width="16" stroke-linecap="round"/>
+      <path d="M120 270 C 200 240, 260 300, 330 260 S 450 230, 500 250" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/>
+      <!-- lab building -->
+      <g transform="translate(210 150)">
+        <rect x="0" y="40" width="110" height="70" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>
+        <path d="M-8 40 L55 0 L118 40 Z" fill="var(--experience)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="14" y="58" width="22" height="20" fill="var(--sky)" stroke="var(--ink)" stroke-width="3"/>
+        <rect x="74" y="58" width="22" height="20" fill="var(--sky)" stroke="var(--ink)" stroke-width="3"/>
+        <rect x="44" y="76" width="22" height="34" fill="var(--ink)"/>
+        <rect x="110" y="62" width="10" height="48" fill="#D9D2C3" stroke="var(--ink)" stroke-width="3"/>
+      </g>
+      <!-- tripod + phone (capture rig) -->
+      <g transform="translate(380 190)">
+        <path d="M0 0 L-16 46 M0 0 L16 46 M0 0 L0 48" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/>
+        <rect x="-11" y="-28" width="22" height="34" rx="4" fill="var(--ink)"/>
+        <rect x="-7" y="-24" width="14" height="24" rx="2" fill="var(--about)"/>
+      </g>
+      <!-- trees -->
+      <g stroke="var(--ink)" stroke-width="3">
+        <rect x="128" y="214" width="6" height="18" fill="#8A5A3B"/><circle cx="131" cy="206" r="16" fill="var(--grass)"/>
+        <rect x="160" y="230" width="6" height="16" fill="#8A5A3B"/><circle cx="163" cy="222" r="13" fill="var(--grass-dark)"/>
+        <rect x="452" y="214" width="6" height="18" fill="#8A5A3B"/><circle cx="455" cy="206" r="16" fill="var(--grass)"/>
+      </g>
+      <!-- tiny person -->
+      <g transform="translate(300 290)" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round">
+        <circle cx="0" cy="-22" r="6" fill="#C98B5E"/><rect x="-6" y="-16" width="12" height="14" rx="3" fill="var(--pink)"/>
+        <path d="M-3 -2 L-4 8 M3 -2 L4 8" fill="none"/>
+      </g>
+      <!-- boat -->
+      <g transform="translate(110 360)">
+        <path d="M-30 0 L30 0 L20 14 L-20 14 Z" fill="var(--experience)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M0 0 V-30 L18 -8 Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M-40 20 q10 -6 20 0 t20 0 t20 0 t20 0" fill="none" stroke="var(--paper)" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <!-- label pill -->
+      <g transform="translate(300 112)">
+        <rect x="-62" y="-17" width="124" height="34" rx="17" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>
+        <text text-anchor="middle" y="6" fill="var(--ink)" class="pill">Splat Lab</text>
+      </g>
+      <!-- info pins -->
+      <g transform="translate(380 140)">
+        <path d="M-17 0 a17 17 0 1 1 34 0 a17 17 0 0 1 -11 16 l-6 10 l-6 -10 a17 17 0 0 1 -11 -16z" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>
+        <text text-anchor="middle" y="7" fill="var(--ink)" style="font: 700 20px system-ui">i</text>
+      </g>
+      <g transform="translate(160 160)">
+        <path d="M-17 0 a17 17 0 1 1 34 0 a17 17 0 0 1 -11 16 l-6 10 l-6 -10 a17 17 0 0 1 -11 -16z" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>
+        <text text-anchor="middle" y="7" fill="var(--ink)" style="font: 700 20px system-ui">i</text>
+      </g>
+    </svg>
+  </div>
+</div>
+<p class="note">The real elements must be much denser than this sample (DESIGN.md section 6): 25 to 40 elements per island, small people, vehicles and props filling every gap, with one landmark per island that is clearly the largest.</p>
+</body>
+</html>
