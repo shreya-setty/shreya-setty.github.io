@@ -84,3 +84,16 @@ test('pins only show on the island you are on', async ({ page }) => {
   await settled(page);
   await expect(page.locator('.pin[data-item="splat-lab"] summary')).toBeHidden();
 });
+
+test('knocking down five Arcade targets shows the reward once', async ({ page }) => {
+  for (let k = 1; k <= 5; k += 1) await page.evaluate((n) => window.__app.onTarget(document.getElementById(`m-projects-target-${n}`)), k);
+  await expect(page.locator('#toast')).toHaveText('5 for 5. Nice aim.');
+  await expect(page.locator('.mover.target.hit')).toHaveCount(5);
+});
+
+test('a target can be knocked down with a real click', async ({ page }) => {
+  await page.evaluate(() => document.documentElement.classList.add('paused'));
+  const box = await page.locator('#m-projects-target-3').boundingBox();
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(page.locator('#m-projects-target-3')).toHaveClass(/hit/);
+});

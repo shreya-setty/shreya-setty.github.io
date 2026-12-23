@@ -5,6 +5,15 @@ import gsap from 'gsap';
 const LAP = 40; // seconds for one lap (DESIGN.md 6.3)
 
 export function startLife(app) {
+  // The Arcade easter egg (DESIGN.md 6.2): knock down any five targets.
+  let hits = 0;
+  app.onTarget = (target) => {
+    if (target.classList.contains('hit')) return;
+    target.classList.add('hit');
+    hits += 1;
+    if (hits === 5) app.menu?.toast('5 for 5. Nice aim.');
+  };
+
   const art = app.world.querySelector('.island-art[data-art="experience"]');
   if (!art?.dataset.track) return;
   const { points, start, gap } = JSON.parse(art.dataset.track);

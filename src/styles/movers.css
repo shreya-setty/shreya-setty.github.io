@@ -132,3 +132,6 @@
 .island-art.off { display: none; }
 .map.far .mover:not(.swing):not(.sweep):not(.train), .map.far .life.fade, .map.far .life.bob,
 .map.far .life.jump, .map.far .life.circle { animation-play-state: paused; }
+
+/* A knocked-down target stays down, also when nothing else moves. */
+.reduced .mover.target.hit, .paused .mover.target.hit { transform: scaleY(0.08); }
