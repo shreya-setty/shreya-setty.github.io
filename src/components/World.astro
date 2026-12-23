@@ -3,6 +3,18 @@
 // The same markup is the plain list of islands when JavaScript is off (10.4).
 import art from '../data/art.json';
 import { ISLANDS, WORLD } from '../data/islands.js';
+import { pinsFor } from '../data/pins.js';
+import { seeded } from '../lib/seeded.js';
+import PinBody from './PinBody.astro';
+
+// Pins in reading order: left to right, top to bottom (DESIGN.md 4.6).
+const ordered = (slug) => {
+  const where = Object.fromEntries(art.islands[slug].pins.map((p) => [p.item, p]));
+  return pinsFor(slug)
+    .filter((pin) => where[pin.item])
+    .map((pin) => ({ pin, at: where[pin.item] }))
+    .sort((a, b) => Math.round(a.at.y / 150) - Math.round(b.at.y / 150) || a.at.x - b.at.x);
+};
 
 const place = (x, y) => `left:${x}px;top:${y}px`;
 ---
@@ -11,7 +23,7 @@ const place = (x, y) => `left:${x}px;top:${y}px`;
     Drag to move the map, or use the arrow keys. Plus and minus zoom in and out. 0 shows the whole map.
     Square brackets go to the previous and next island. Escape goes back.
   </p>
-  <div class="world" id="world" data-w={WORLD.w} data-h={WORLD.h}>
+  <div class="world" id="world" style={`width:${WORLD.w}px;height:${WORLD.h}px`}>
     <div class="sea" aria-hidden="true" style={`background-image:url(${art.tiles.sea.src})`}>
       <img class="sprite routes" src={art.routes.src} width={art.routes.w} height={art.routes.h} alt="" draggable="false" />
       {ISLANDS.map((meta) => {
@@ -22,7 +34,7 @@ const place = (x, y) => `left:${x}px;top:${y}px`;
               style={place(meta.x + a.still.x, meta.y + a.still.y)} />
             {a.movers.map((m) => (
               <img class={`sprite mover ${m.cls}`} id={`m-${meta.slug}-${m.id}`} src={m.src} width={m.w} height={m.h} alt="" draggable="false"
-                style={`${place(meta.x + m.x, meta.y + m.y)};transform-origin:${m.ox}px ${m.oy}px`} />
+                style={`${place(meta.x + m.x, meta.y + m.y)};transform-origin:${m.ox}px ${m.oy}px;--d:${(seeded(m.id, 9) * -6).toFixed(2)}s;--t:${(3 + seeded(m.id, 8) * 4).toFixed(2)}s`} />
             ))}
           </div>
         );
@@ -36,10 +48,20 @@ const place = (x, y) => `left:${x}px;top:${y}px`;
               <span class="visually-hidden">{i + 1} of {ISLANDS.length}: </span>{meta.name}<span class="visually-hidden"> island</span>
             </button>
           </h2>
-          <slot name={meta.slug} />
+          {art.islands[meta.slug].labels.map((label) => (
+            <p class="mark district" style={place(meta.x + label.x, meta.y + label.y)}><span class="district-pill">{label.text}</span></p>
+          ))}
+          <div class="pins">
+            {ordered(meta.slug).map(({ pin, at }, n) => (
+              <details class="mark pin" data-item={pin.item} style={`${place(meta.x + at.x, meta.y + at.y)};--i:${n}`}>
+                <summary><span class="pin-dot" aria-hidden="true">i</span><span class="pin-name">{pin.title}</span></summary>
+                <PinBody pin={pin} shot={at.shot} island={meta.name} />
+              </details>
+            ))}
+          </div>
         </section>
       ))}
     </div>
   </div>
-  <div class="sky" id="sky" aria-hidden="true"><slot name="sky" /></div>
+  <div class="sky" id="sky" aria-hidden="true" style={`width:${WORLD.w}px;height:${WORLD.h}px`}><slot name="sky" /></div>
 </section>

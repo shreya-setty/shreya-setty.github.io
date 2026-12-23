@@ -11,7 +11,7 @@
 .map:focus-visible { outline-offset: -4px; }
 
 .world, .sky {
-  position: absolute; left: 0; top: 0; width: 6000px; height: 4000px;
+  position: absolute; left: 0; top: 0;
   transform-origin: 0 0;
 }
 .map.moving .world, .map.moving .sky { will-change: transform; }
@@ -19,7 +19,7 @@
 
 .sea { position: absolute; inset: -3000px; background-repeat: repeat; background-size: 60px 60px; image-rendering: pixelated; }
 .sea > * { position: absolute; }
-.sea .routes { left: 3000px; top: 3000px; width: 6000px; height: 4000px; }
+.sea .routes { left: 3000px; top: 3000px; }
 .island-art { left: 3000px; top: 3000px; }
 
 .sprite {

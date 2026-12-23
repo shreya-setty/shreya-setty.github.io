@@ -2,7 +2,9 @@
 import Base from '../layouts/Base.astro';
 import World from '../components/World.astro';
 import Controls from '../components/Controls.astro';
+import Panel from '../components/Panel.astro';
 import '../styles/world.css';
+import '../styles/panel.css';
 import art from '../data/art.json';
 import { pages } from '../data/pages.js';
 import { profile } from '../data/content.js';
@@ -14,6 +16,7 @@ import { profile } from '../data/content.js';
     <h1 class="visually-hidden">{profile.heading}</h1>
     <Controls />
     <World />
+    <Panel />
   </main>
   <script>
     import '../scripts/main.js';

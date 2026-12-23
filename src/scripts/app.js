@@ -79,11 +79,12 @@ export function startApp() {
 
   attachInput(map, camera, {
     onTap(point, event) {
-      const pinned = event.target.closest?.('[data-go]');
-      if (pinned) return;
+      const hit = document.elementFromPoint(event.clientX, event.clientY);
+      if (hit?.classList.contains('target')) return app.onTarget?.(hit);
       const under = islandAt(ISLANDS, point.x, point.y);
       if (under && under.slug !== current.island) go({ type: 'enter', island: under.slug });
       else if (!under && current.state === 'panel') go({ type: 'close' });
+      return undefined;
     },
     onKey(key) {
       if (key === 'fit') return leaveToWorld();

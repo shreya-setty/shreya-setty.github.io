@@ -146,3 +146,16 @@ export function stall(x, y, id, o = {}) {
     o.sign ? sign(0, -43, o.sign, { size: o.signSize || 6.5, sw: 1.5 }) : '',
   ], { id: o.id || id });
 }
+
+/** A small hut or shed, about 54 wu wide: one lit window, a door, a chimney or vent. */
+export function hut(x, y, id, o = {}) {
+  const w = o.w || 54;
+  const h = o.h || 33;
+  const lit0 = lit(id, 0);
+  return g(x, y, [
+    shell(w, h, { wall: o.wall || T.moon, roof: o.roof || T.experience, rh: 18, side: 6, lean: 9 }),
+    rect(-w / 2 + 6, -h + 9, 12, 12, lit0 ? T.lamp : T.ink),
+    door(w / 2 - 15, 0, 12, 21, o.door || T.ink),
+    rect(-6, -h - 30, 9, 15, shade(o.wall || T.moon, 0.2)),
+  ], { id: o.id });
+}

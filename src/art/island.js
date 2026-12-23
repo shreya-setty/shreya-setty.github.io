@@ -49,6 +49,12 @@ export class Island {
     return x * x + y * y <= ex * ex + ey * ey;
   }
 
+  /** The point on the coast at an angle (0 is east, a quarter turn is south). */
+  edge(angle, out = 0) {
+    const k = this.factor(angle);
+    return [Math.cos(angle) * (this.meta.w / 2 * k + out), Math.sin(angle) * (this.meta.h / 2 * k + out)];
+  }
+
   coast() {
     const rx = this.meta.w / 2;
     const ry = this.meta.h / 2;
@@ -112,8 +118,9 @@ export class Island {
     return this;
   }
 
-  pin(item, x, y) {
-    this.pins.push({ item, x: n(x), y: n(y) });
+  /** A pin above an element. `shot` is a drawing of that element for the panel's picture. */
+  pin(item, x, y, shot, shotW = 240, shotH = 150) {
+    this.pins.push({ item, x: n(x), y: n(y), shot: shot ? { svg: shot, w: shotW, h: shotH } : null });
     return this;
   }
 
@@ -165,10 +172,24 @@ export class Island {
       path(coast, 'none', { sw: 26, stroke: T.sand, dash: `${n(w * 0.34)} ${n(w * 0.2)}` }) +
       path(coast, 'none', { sw: 2, dash: '1 13', t: 'scale(0.972)' }) +
       '</g>';
+    // Ground texture: small tufts and pebbles, so no patch of ground is flat colour.
+    let specks = '';
+    const area = (w * h) / 2600;
+    for (let k = 0; k < area; k += 1) {
+      const sx = Math.round(((seeded(`${this.id}-s${k}`, 1) - 0.5) * w) / PX) * PX;
+      const sy = Math.round(((seeded(`${this.id}-s${k}`, 2) - 0.5) * h) / PX) * PX;
+      const kind = seeded(`${this.id}-s${k}`, 3);
+      specks += kind < 0.5
+        ? `<path d="M${sx} ${sy}h${PX}v${PX}h${-PX}zM${sx + PX * 2} ${sy - PX}h${PX}v${PX}h${-PX}z" fill="${side}" stroke="none"/>`
+        : kind < 0.8
+          ? `<path d="M${sx} ${sy}h${PX * 2}v${PX}h${-PX * 2}z" fill="${T.sand}" stroke="none" opacity="0.7"/>`
+          : `<path d="M${sx} ${sy}h${PX}v${PX}h${-PX}zM${sx + PX} ${sy - PX}h${PX}v${PX}h${-PX}zM${sx + PX * 2} ${sy}h${PX}v${PX}h${-PX}z" fill="${T.grassDark}" stroke="none"/>`;
+    }
     const body =
       `<defs><clipPath id="${clip}"><path d="${coast}"/></clipPath></defs>` +
       path(coast, side, { sw: 3.5, t: `translate(0 ${BAND})` }) +
       path(coast, ground, { sw: 3.5, cls: 'ground' }) +
+      `<g clip-path="url(#${clip})">${specks}</g>` +
       shore +
       `<g clip-path="url(#${clip})">${this.flat.join('')}</g>` +
       path(coast, 'none', { sw: 3.5 }) +

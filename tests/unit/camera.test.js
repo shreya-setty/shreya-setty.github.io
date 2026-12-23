@@ -44,7 +44,7 @@ describe('camera', () => {
   });
   it('long flights dip the zoom in the middle, short ones do not', () => {
     const a = { x: 1000, y: 1000, z: 1 };
-    const far = { x: 5000, y: 3000, z: 1 };
+    const far = { x: 4000, y: 3000, z: 1 };
     expect(flightAt(a, far, 0.5).z).toBeCloseTo(0.85, 6);
     expect(flightAt(a, { ...a }, 0.5).z).toBeCloseTo(1, 6);
     expect(flightTime(a, far)).toBeGreaterThan(1);
@@ -71,7 +71,7 @@ describe('camera', () => {
     }
   });
   it('finds the island under a point', () => {
-    expect(islandAt(ISLANDS, 2300, 1700).slug).toBe('projects');
+    expect(islandAt(ISLANDS, ISLANDS[0].x, ISLANDS[0].y).slug).toBe('projects');
     expect(islandAt(ISLANDS, 100, 100)).toBeNull();
   });
 });

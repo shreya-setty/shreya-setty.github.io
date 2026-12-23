@@ -7,12 +7,7 @@ export const lamp = (x, y, o = {}) =>
   pix(x, y, ['.KKKK', 'KLLLK', 'KLLLK', '.KKKK', '..K..', '..K..', '..K..', '..K..', '..K..', '..K..', '.KKK.'], { K: T.ink, L: T.lamp }, { id: o.id });
 
 export const bench = (x, y, o = {}) =>
-  g(x, y, [
-    oval(2, 1, 14, 3, T.shadow, { sw: 0 }),
-    rect(-13, -15, 26, 6, o.fill || T.wood, { r: 1.5, sw: 2 }),
-    rect(-14, -8, 28, 5, o.fill || T.wood, { r: 1.5, sw: 2 }),
-    path('M-10 -3L-10 0M10 -3L10 0', 'none', { sw: 2.5 }),
-  ], { id: o.id });
+  pix(x, y, ['KKKKKKKKKK', 'KBBBBBBBBK', 'KKKKKKKKKK', 'KSSSSSSSSK', 'KKKKKKKKKK', '.K......K.'], { K: T.ink, B: o.fill || T.moonSide, S: T.moon }, { id: o.id });
 
 const BIKE = ['...FF...FF.', '....FFFFF..', '.KKK.F.FKKK', 'K...KFK...K', 'K...K.K...K', '.KKK...KKK.'];
 export const bike = (x, y, o = {}) => pix(x, y, BIKE, { K: T.ink, F: o.fill || T.experience }, { id: o.id });
@@ -21,17 +16,11 @@ export const bikeRack = (x, y) =>
   g(x, y, rect(-36, -3, 72, 3, T.ink, { sw: 0 }) + bike(-18, 0, { fill: T.education }) + bike(18, 0));
 
 export const crate = (x, y, label, o = {}) =>
-  g(x, y, [
-    oval(2, 0, 10, 2.5, T.shadow, { sw: 0 }),
-    rect(-8, -14, 16, 14, o.fill || T.wood, { r: 1.5, sw: 2 }),
-    path('M-8 -9.5L8 -9.5M-8 -4.5L8 -4.5', 'none', { sw: 1.5 }),
-    label ? rect(-5, -11, 10, 5, T.moon, { sw: 0 }) : '',
-  ], { id: o.id });
+  pix(x, y, ['KKKKKK', 'KCCCCK', 'KLLLLK', 'KCCCCK', 'KKKKKK'], { K: T.ink, C: o.fill || T.skills, L: label ? T.moon : T.skillsSide }, { id: o.id });
 
-export const crates = (x, y, label) => crate(x - 9, y, label) + crate(x + 9, y, label) + crate(x, y - 13, label);
+export const crates = (x, y, label) => crate(x - 9, y, label) + crate(x + 9, y, label) + crate(x, y - 12, label);
 
-export const bin = (x, y) =>
-  g(x, y, oval(1, 0, 6, 2, T.shadow, { sw: 0 }) + path('M-5 -12L5 -12L4 0L-4 0Z', T.education, { sw: 2 }) + rect(-6, -14.5, 12, 3, T.educationSide, { r: 1.2, sw: 2 }));
+export const bin = (x, y) => pix(x, y, ['KKKKK', 'KDDDK', 'KKKKK', '.KBK.', '.KBK.', '.KKK.'], { K: T.ink, D: T.educationSide, B: T.education });
 
 export const bollard = (x, y) => pix(x, y, ['KKK', 'KMK', 'KKK', 'KWK', 'KKK'], { K: T.ink, M: T.moon, W: T.wood });
 

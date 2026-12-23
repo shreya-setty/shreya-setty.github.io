@@ -2,20 +2,29 @@
 // Sizes and positions are in world units (1 wu = 1 CSS pixel at zoom 1).
 import { T } from './tokens.js';
 
-export const WORLD = { w: 6000, h: 4000 };
+// DESIGN.md 6.0 gives centres and sizes for a 6000 × 4000 world. Everything is drawn at
+// 0.8 of that, so the same drawings fill more of each island and of the screen: the map
+// should look crowded, never empty. Numbers below are the DESIGN.md ones; `at` scales them
+// and keeps them on the 3 wu pixel grid.
+const S = 0.8;
+const at = (v) => Math.round((v * S) / 3) * 3;
+
+export const WORLD = { w: at(6000), h: at(4000) };
 
 // The box that "Whole map" fits: all eight islands with room for labels and sky.
-export const FIT = { x: 520, y: 560, w: 5280, h: 3180 };
+export const FIT = { x: at(600), y: at(640), w: at(5120), h: at(3040) };
+
+const island = (slug, name, x, y, w, h, ground, side) => ({ slug, name, x: at(x), y: at(y), w: at(w), h: at(h), ground, side });
 
 export const ISLANDS = [
-  { slug: 'projects', name: 'Projects', x: 2300, y: 1700, w: 1500, h: 1000, ground: T.projects, side: T.projectsSide },
-  { slug: 'experience', name: 'Work Experience', x: 4100, y: 1300, w: 1100, h: 700, ground: T.experience, side: T.experienceSide },
-  { slug: 'earlier', name: 'Earlier Work', x: 1000, y: 1050, w: 650, h: 450, ground: T.earlier, side: T.earlierSide },
-  { slug: 'education', name: 'Education', x: 4550, y: 2600, w: 900, h: 650, ground: T.education, side: T.educationSide },
-  { slug: 'skills', name: 'Skills', x: 3300, y: 3000, w: 800, h: 550, ground: T.skills, side: T.skillsSide },
-  { slug: 'leadership', name: 'Leadership', x: 1250, y: 2900, w: 800, h: 600, ground: T.leadership, side: T.leadershipSide },
-  { slug: 'about', name: 'About Me', x: 2350, y: 3150, w: 1200, h: 800, ground: T.about, side: T.aboutSide },
-  { slug: 'contact', name: 'Contact', x: 5350, y: 1500, w: 550, h: 450, ground: T.contact, side: T.contactSide },
+  island('projects', 'Projects', 2300, 1700, 1500, 1000, T.projects, T.projectsSide),
+  island('experience', 'Work Experience', 4100, 1300, 1100, 700, T.experience, T.experienceSide),
+  island('earlier', 'Earlier Work', 1000, 1050, 650, 450, T.earlier, T.earlierSide),
+  island('education', 'Education', 4550, 2600, 900, 650, T.education, T.educationSide),
+  island('skills', 'Skills', 3300, 3000, 800, 550, T.skills, T.skillsSide),
+  island('leadership', 'Leadership', 1250, 2900, 800, 600, T.leadership, T.leadershipSide),
+  island('about', 'About Me', 2350, 3150, 1200, 800, T.about, T.aboutSide),
+  island('contact', 'Contact', 5350, 1500, 550, 450, T.contact, T.contactSide),
 ];
 
 export const SLUGS = ISLANDS.map((i) => i.slug);
@@ -25,4 +34,4 @@ export const bySlug = (slug) => ISLANDS.find((i) => i.slug === slug);
 export const ROUTES = [[1, 2], [1, 3], [1, 5], [1, 6], [2, 8], [2, 4], [4, 5], [5, 7], [6, 7], [3, 6]];
 
 // The Small Print sandbar (7.3), near the bottom right of the map.
-export const SANDBAR = { x: 5380, y: 3420 };
+export const SANDBAR = { x: at(5380), y: at(3420) };

@@ -54,6 +54,11 @@ test('Back and Forward restore states', async ({ page }) => {
 });
 
 test('a pointer drag pans the map', async ({ page }) => {
+  // At "Whole map" the sea already fits the screen, so zoom in first to have room to pan.
+  await page.locator('#zoom-in').click();
+  await settled(page);
+  await page.locator('#zoom-in').click();
+  await settled(page);
   const before = await cam(page);
   await page.mouse.move(700, 450);
   await page.mouse.down();
@@ -61,8 +66,8 @@ test('a pointer drag pans the map', async ({ page }) => {
   await page.mouse.up();
   await settled(page);
   const after = await cam(page);
-  expect(after.x).toBeGreaterThan(before.x + 100);
-  expect(after.y).toBeGreaterThan(before.y + 30);
+  expect(after.x).toBeGreaterThan(before.x + 60);
+  expect(after.y).toBeGreaterThan(before.y + 20);
   expect(after.z).toBeCloseTo(before.z, 5);
 });
 

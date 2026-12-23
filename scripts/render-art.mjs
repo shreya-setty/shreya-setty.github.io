@@ -57,7 +57,13 @@ for (const { meta, art: drawn } of drawAll()) {
     const s = await sprite(`${meta.slug}-${m.id}`, m.svg, m.box);
     movers.push({ id: m.id, cls: m.cls, src: s.src, x: m.x + s.x, y: m.y + s.y, w: s.w, h: s.h, ox: -s.x + m.pivot[0], oy: -s.y + m.pivot[1] });
   }
-  art.islands[meta.slug] = { still, movers, pins: drawn.pins, labels: drawn.labels, count: drawn.count, kinds: drawn.kinds };
+  const pins = [];
+  for (const p of drawn.pins) {
+    // The panel's picture: the pinned element on its own, in a 16:10 frame.
+    const shot = p.shot ? await sprite(`shot-${p.item}`, p.shot.svg, [-p.shot.w / 2, -p.shot.h + 18, p.shot.w, p.shot.h]) : null;
+    pins.push({ item: p.item, x: p.x, y: p.y, shot: shot && { src: shot.src, w: shot.w, h: shot.h } });
+  }
+  art.islands[meta.slug] = { still, movers, pins, labels: drawn.labels, count: drawn.count, kinds: drawn.kinds };
 }
 
 // Sea and sky: each kind is drawn once and placed many times.

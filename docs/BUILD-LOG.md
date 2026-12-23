@@ -1,7 +1,7 @@
 # Build log
 
 ## Status
-Current step: 5 (in progress; step 4 follows it)
+Current step: 4 (step 5 was done first; islands 6 to 8 are being drawn alongside)
 Last updated: 2026-12-23
 
 ## Steps
@@ -101,3 +101,15 @@ Escape closes the panel, then the menu, then leaves the island for the world. Ba
 - **If GitHub Pages is the host,** these documents need a matching edit before launch: the privacy policy names Cloudflare as host (LEGAL.md section 3) and would have to name GitHub; `public/_headers` is ignored by Pages, so the security headers in QUALITY.md section 1 cannot be sent (a `<meta>` Content Security Policy covers part of it, but not `frame-ancestors`, HSTS or the others); and the contact form Worker cannot run there, so the site stays email-only.
 - **Pixel art.** Sai asked for a pixelated, old-game look for all art, which changes DESIGN.md section 5.3. The palette and every other rule are kept. If you prefer the smooth outlined style, the same drawings can be shown as vectors again by changing how `scripts/render-art.mjs` outputs them; nothing is lost.
 - **Launch blockers still apply on any host:** DESIGN.md section 15 says the site must not launch without the resume PDF, the long-term email, the rewritten captions and at least one real image per project.
+
+## Step 5 notes (Projects island, pins, panel, slider)
+
+- Projects island drawn in full: 181 things of 38 kinds (Splat Lab, Star Harbour, The Arcade), 12 moving parts (two crane loads, lighthouse beam, nine targets). Check with `node scripts/preview-island.mjs projects out.png`.
+- **World drawn at 0.8 of the DESIGN.md 6.0 sizes** (`src/data/islands.js`, `at()`): same layout and proportions, but drawings fill more of each island and of the screen. Reason: Sai asked that the map never look empty. DESIGN 6.0 numbers are kept in the file and scaled in one place.
+- Pins are `<details>` elements in the page HTML holding their own text (`PinBody.astro`); with JavaScript the text is moved into the panel, never copied. Without JavaScript they unfold in place (step 11 styles that list).
+- Panel pictures are sprites of the pinned thing on its own (`shot-<item>`), drawn by the same functions as the map.
+- Denoise slider: 0 to 100 in steps of 5, Page Up/Down move 20, dots snap to an 8-unit grid. The measured sentence is fixed text and a test checks only 1.5 dB and 2.6 dB appear.
+- Arcade targets are clickable movers; the "5 for 5" reward is step 12, as DESIGN 6 says.
+- `scripts/preview-island.mjs <slug> <out.png>` draws one island without a full build.
+- Ran: build, unit tests (29 pass), browser tests (28 pass), link check (262, none broken).
+- Not checked yet: axe on the panel (step 11), frame rate with every island drawn (step 12).
