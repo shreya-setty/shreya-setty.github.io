@@ -1,0 +1,91 @@
+# Build log
+
+## Status
+Current step: 1 (next)
+Last updated: 2026-12-23
+
+## Steps
+- [x] 0 Plan
+- [ ] 1 Foundation
+- [ ] 2 The art kit
+- [ ] 3 Camera and input
+- [ ] 4 Loader, headset and reveal
+- [ ] 5 Projects island
+- [ ] 6 Work Experience and Earlier Work
+- [ ] 7 Education, Skills and Leadership
+- [ ] 8 About Me, Contact and the sea
+- [ ] 9 Words and plain pages
+- [ ] 10 Menu, search and controls
+- [ ] 11 Phones, keyboard and screen readers
+- [ ] 12 Performance and sound
+- [ ] 13 Contact form
+- [ ] 14 Full review
+- [ ] 15 Pull request
+
+## The idea
+The portfolio is a small world inside a cartoon VR headset. A loader plays, the headset appears, and "putting it on" zooms through the lenses into a dusk sea of eight crowded islands, one per part of Shreya's work and life. Pins on each island open panels with the real facts, and a plain Quick Version page gives a recruiter everything in two minutes.
+
+## States and transitions
+The site is always in exactly one of five states.
+
+| State | Reached from | By |
+|---|---|---|
+| `loading` | first visit to `/` | page load |
+| `headset` | `loading`; `world` or `island` | loader finishes; the `Shreya Setty` pill (Take It Off) |
+| `world` | `headset`; `loading`; `island` | Put It On; Skip Intro or `?view=world`; Escape, Back to Map, Whole map |
+| `island` | `world`; `island`; `panel`; `loading` | click an island, label or menu entry, or zoom past 1.8× over it; Previous/Next Island; close the panel; a deep link with `island=` |
+| `panel` | `island`; `panel`; `loading` | click a pin; Prev/Next in the panel; a deep link with `item=` |
+
+Escape closes the panel, then the menu, then leaves the island for the world. Back and Forward walk the same states through the URL (DESIGN.md 11.6).
+
+## Open items (DESIGN.md section 15) and the default in use
+| # | Item | Default used in this build |
+|---|---|---|
+| 1 | Resume PDF without phone number | Resume buttons link to `/info/#resume`, which shows `[SHREYA: resume PDF]`. No resume generated |
+| 2 | Long-term email | `settys@tcd.ie` wherever an email is shown, plus `[SHREYA: long-term email]` in the policies |
+| 3 | Domain name | `https://example.invalid` unless the `SITE_URL` environment variable is set at build time (see Decisions: GitHub Pages) |
+| 4 | Project images and videos | Picture areas show a large drawing of the pinned element |
+| 5 | Teammates' names | "a two-person team", "a four-person team". No names |
+| 6 | Each `[SHREYA: …]` in section 13 | Sentence left out of live pages, marker kept in `content.js` |
+| 7 | Twelve About Me captions | Placeholder captions from 13.8, each followed by `[SHREYA: rewrite]` |
+| 8 | Contact form | No form. `/contact/` shows the email only |
+| 9 | Policy dates and approval | `[date of launch]` markers |
+| 10 | Sound | Left out and the toggle hidden unless step 12 has time |
+| 11 | AI training crawlers | Allowed |
+| 12 | Shreya's own sketches | Fable's drawings |
+
+## Unclear or contradictory, and the reading chosen
+- **Menu colours.** 8.3 says "Paper background, ink text" and "arrow turns `--sea`"; 18.2 says text links are "Ink" with a `--sea` underline. These are left over from the earlier light palette. Reading: follow 5.1 and 5.5 (DESIGN.md says earlier sections win over section 18): menu is `--night-2` with `--text`, hover accents are `--lamp`.
+- **"White" and "paper" in section 6 and 7** (white cane, paper wedge, paper blobs, cream boats). Reading: `--moon`, which 5.1 names as the lightest art colour.
+- **Souvenir shelf.** 6.8 says "five small stylised landmarks" and then lists six (five trips plus the Georgian door for Dublin). Reading: draw all six; the door is its own pin.
+- **"At random".** 6.2 and 6.3 say targets and clock hands are random; 18.3 bans `Math.random()`. Reading: seeded from the element id.
+- **Rule numbers.** Section 1 cites "rule 2.6" for recruiter speed (that is rule 2.2) and 6.0 cites "rule 2.4" correctly. Reading: by meaning.
+- **Section 17** has a stray "18. Craft rules" line under its heading. Ignored.
+- **Menu page links.** 8.3 lists Quick Version, three case studies, Contact, Resume and six small-print links; 18.5 says "at most 6 page links". Reading: six main page links, with the small print as one compact row beneath (8.3 wins as the earlier section).
+- **CI.** Step 1 lists build, test, e2e and audit; QUALITY section 6 adds a link check. Reading: include a link check, written as a small script over `dist/` (no new dependency).
+- **URL parameters.** QUALITY section 2 lists `?intro=`, which DESIGN.md never defines. Reading: not implemented; unknown parameters are ignored.
+- **Clone address** in BUILD-PROMPTS.md says `scrapbook-portfolio`; the repository is `shreya-setty/portfolio`.
+- **Visited pin tick / panel highlight colours** are given in tokens already; no conflict.
+
+## Decisions
+- **GitHub Pages as well as Cloudflare.** The collaborator running this build (Sai) asked for the site to be served at `https://shreya-setty.github.io`. DESIGN.md 11.1 plans Cloudflare Workers. The build output is plain static files, so it works on either. This branch adds a GitHub Pages workflow that is **manual only** (`workflow_dispatch`), builds with `SITE_URL=https://shreya-setty.github.io`, and does nothing until Shreya turns Pages on. Nothing is deployed by this build. What changes on Pages is listed under "Questions for Shreya".
+- No `.clan` file: DESIGN.md section 17 removed it on purpose. This log is the handover.
+
+## Risks
+- **Art quality and volume.** About 250 hand-written SVG elements. Mitigation: a shared kit and drawing helpers first (step 2), Projects as the bar (step 5), contact sheets and up to three redraw rounds per step.
+- **Performance** with eight dense inline SVGs. Mitigation: off-screen hiding, overview WebP, animation budget (step 12).
+- **Content Security Policy** against Astro's inline scripts and styles. Mitigation: scripts as files from step 1, test with the header applied in preview.
+- **Context length.** Mitigation: commit and update this log at every step.
+- **Launch blockers** that only Shreya can clear (resume, email, captions, images, permissions). The build does not wait for them.
+
+## Measurements
+
+## Placeholders still open
+
+## Needs a person
+- Turning on GitHub Pages (repository settings) and choosing how `shreya-setty.github.io` is served: see Questions.
+
+## Questions for Shreya
+- **Hosting at `shreya-setty.github.io`.** That address is served only from a repository named `shreya-setty.github.io` on your account. Options: (a) create that repository (public) and publish only the built files there, keeping this source repository private; or (b) rename this repository to `shreya-setty.github.io` and turn Pages on, which on a free account needs the repository to be public, against the README's "keep this repository private". Option (a) fits the documents better.
+- **If GitHub Pages is the host,** these documents need a matching edit before launch: the privacy policy names Cloudflare as host (LEGAL.md section 3) and would have to name GitHub; `public/_headers` is ignored by Pages, so the security headers in QUALITY.md section 1 cannot be sent (a `<meta>` Content Security Policy covers part of it, but not `frame-ancestors`, HSTS or the others); and the contact form Worker cannot run there, so the site stays email-only.
+- **Launch blockers still apply on any host:** DESIGN.md section 15 says the site must not launch without the resume PDF, the long-term email, the rewritten captions and at least one real image per project.
