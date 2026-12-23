@@ -1,7 +1,7 @@
 # Build log
 
 ## Status
-Current step: 15 (pull request). Steps 0 to 14 are done; step 13 was skipped by its default (email only, no form).
+Current step: finished. All 15 steps are done; the pull request is open and not merged.
 Last updated: 2026-12-23
 
 ## Steps
@@ -20,7 +20,7 @@ Last updated: 2026-12-23
 - [x] 12 Performance and sound
 - [x] 13 Contact form
 - [x] 14 Full review
-- [ ] 15 Pull request
+- [x] 15 Pull request
 
 ## The idea
 The portfolio is a small world inside a cartoon VR headset. A loader plays, the headset appears, and "putting it on" zooms through the lenses into a dusk sea of eight crowded islands, one per part of Shreya's work and life. Pins on each island open panels with the real facts, and a plain Quick Version page gives a recruiter everything in two minutes.
@@ -437,3 +437,8 @@ Checked `src/` against `.claude/skills/web-design-guidelines/references/command.
 - `npm audit` and `npm audit --omit=dev`: 0.
 - Outside the diff: the `old-site` tag holds the old resume PDF (see Needs a person).
 
+## Step 15: pull request
+
+One pull request from `build` into `main`, open, not merged, nothing deployed.
+
+https://github.com/shreya-setty/portfolio/pull/1
