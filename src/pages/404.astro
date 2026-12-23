@@ -1,0 +1,16 @@
+---
+import Plain from '../layouts/Plain.astro';
+import { pages } from '../data/pages.js';
+import { ui } from '../data/content.js';
+---
+<Plain page={pages.notFound}>
+  <h1>Page not found</h1>
+  <div class="prose">
+    <p class="lead">{ui.notFound}</p>
+    <div class="actions">
+      <a class="btn" href="/">Back to the Map</a>
+      <a class="pill" href="/info/">{ui.quickShort}</a>
+      <a class="pill" href="/contact/">Contact</a>
+    </div>
+  </div>
+</Plain>

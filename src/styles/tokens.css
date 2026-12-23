@@ -1,0 +1,70 @@
+/* Every colour and motion token on the site. DESIGN.md 5.1 and 18.3. Use only these. */
+:root {
+  color-scheme: dark;
+
+  /* Interface and page colours */
+  --night: #1B1A24;
+  --night-2: #24222F;
+  --night-3: #2F2C3B;
+  --line: #8A84A0;
+  --text: #D8D1C2;
+  --text-soft: #A9A293;
+  --lamp: #E8B45A;
+  --lamp-hover: #F0C47A;
+  --error: #D98A7F;
+
+  /* Art colours */
+  --ink: #121019;
+  --moon: #CFC7B5;
+  --cloud: #4E5470;
+  --sea: #2A3550;
+  --sea-dot: #3A4766;
+  --sea-foam: rgba(207, 199, 181, 0.55);
+  --shadow: rgba(8, 7, 12, 0.45);
+  --projects: #C98B4A;
+  --projects-side: #8E5F2F;
+  --experience: #B85C55;
+  --experience-side: #7F3D39;
+  --earlier: #6E9E77;
+  --earlier-side: #4A6E52;
+  --education: #6F92A8;
+  --education-side: #4B6878;
+  --skills: #C9AE5D;
+  --skills-side: #8C773C;
+  --leadership: #B07A93;
+  --leadership-side: #7A5266;
+  --about: #5E9C92;
+  --about-side: #3F6C65;
+  --contact: #BDB3A0;
+  --contact-side: #857D6E;
+  --sand: #C9B994;
+  --grass: #5F8F62;
+  --grass-dark: #41664A;
+  --wood: #6E4E3A;
+  --skin-1: #E3BC96;
+  --skin-2: #C9966F;
+  --skin-3: #A8744F;
+  --skin-4: #7E5236;
+  --skin-5: #553623;
+
+  /* Motion (18.3) */
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --d-press: 100ms;
+  --d-quick: 200ms;
+  --d-settle: 300ms;
+  --d-exit: 170ms;
+
+  /* Type */
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Fallback", "Arial Black", sans-serif;
+  --font-body: "Atkinson Hyperlegible Next Variable", "Atkinson Fallback", Arial, sans-serif;
+
+  /* Spacing steps (18.5) */
+  --s-1: 8px;
+  --s-2: 16px;
+  --s-3: 24px;
+  --s-4: 32px;
+  --s-5: 48px;
+  --s-6: 64px;
+  --s-7: 96px;
+  --s-8: 120px;
+}

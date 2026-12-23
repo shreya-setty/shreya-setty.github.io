@@ -1,0 +1,37 @@
+/* The two self-hosted families are imported from npm in layouts/Base.astro
+   (latin subsets only, WOFF2, font-display: swap). DESIGN.md 5.2 and 18.4.
+   These fallbacks are sized to match, so text does not jump when the real font arrives. */
+@font-face {
+  font-family: "Bricolage Fallback";
+  src: local("Arial Black"), local("Arial Bold"), local("Arial");
+  size-adjust: 92%;
+  ascent-override: 101%;
+  descent-override: 29%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Atkinson Fallback";
+  src: local("Arial");
+  size-adjust: 98%;
+  ascent-override: 97%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
+/* Latin subsets only: the site is in English. */
+@font-face {
+  font-family: "Bricolage Grotesque Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("../../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("../../node_modules/@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2-variations");
+}

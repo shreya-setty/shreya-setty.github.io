@@ -1,21 +1,38 @@
 {
   "name": "shreya-portfolio",
-  "version": "1.0.0",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "node scripts/serve.mjs",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "shots": "node scripts/shots.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "check:content": "node scripts/check-content.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/space-grotesk": "^5.3.1",
-    "@fontsource/jetbrains-mono": "^5.3.1",
-    "gsap": "^3.15.1",
-    "lenis": "^1.3.32",
-    "three": "^0.187.0"
+    "@astrojs/sitemap": "3.7.8",
+    "@fontsource-variable/atkinson-hyperlegible-next": "5.3.1",
+    "@fontsource-variable/bricolage-grotesque": "5.3.2",
+    "astro": "7.5.3",
+    "gsap": "3.15.1"
   },
   "devDependencies": {
-    "vite": "^8.4.4"
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "sharp": "^0.35.6",
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
   },
-  "private": true,
-  "type": "module"
+  "overrides": {
+    "domutils": "^4.1.2",
+    "css-what": "^8.1.0",
+    "css-select": "^7.0.0"
+  }
 }

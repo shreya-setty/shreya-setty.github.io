@@ -1,0 +1,10 @@
+# Shreya Setty
+
+> Portfolio of Shreya Setty: XR, graphics and computer vision. MSc Augmented & Virtual Reality at Trinity College Dublin. Looking for XR, graphics and vision internships for 2027.
+
+## Pages
+- [Quick Version](/info/): projects, experience, skills and contact details on one page
+- [Robust Few-Shot Gaussian Splatting](/work/splats/): case study
+- [Celestial Constellation Harbour](/work/harbour/): case study
+- [TCD Shooting Gallery](/work/gallery/): case study
+- [Contact](/contact/)

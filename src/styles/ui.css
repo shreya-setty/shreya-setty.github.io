@@ -1,0 +1,105 @@
+/* Shared base and every control with all its states. DESIGN.md 5.5 and 18.2. */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--night);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 100%;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body { margin: 0; min-height: 100vh; min-height: 100dvh; }
+
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+ul[class], ol[class] { list-style: none; padding: 0; }
+img, svg, video { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+
+:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+/* Skip link: first Tab stop on every page */
+.skip {
+  position: fixed; left: 16px; top: 16px; z-index: 100;
+  transform: translateY(-200%);
+  transition: transform var(--d-quick) var(--ease);
+}
+.skip:focus { transform: none; }
+
+/* Filled button: the one main action on a screen */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 22px;
+  border: 2.5px solid var(--ink); border-radius: 999px;
+  background: var(--lamp); color: var(--ink);
+  font-weight: 700; font-size: 0.9375rem; line-height: 1.2; text-decoration: none;
+  box-shadow: 0 3px 0 var(--shadow);
+  transition: transform var(--d-quick) var(--ease), box-shadow var(--d-quick) var(--ease),
+    background-color var(--d-quick) var(--ease);
+}
+.btn:hover { background: var(--lamp-hover); transform: translateY(-2px); box-shadow: 0 5px 0 var(--shadow); }
+.btn:active { transform: translateY(1px) scale(0.97); box-shadow: 0 1px 0 var(--shadow); transition-duration: var(--d-press); }
+
+/* Outline pill: everything that is not the main action */
+.pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 18px;
+  border: 2.5px solid var(--line); border-radius: 999px;
+  background: var(--night-2); color: var(--text);
+  font-weight: 700; font-size: 0.9375rem; line-height: 1.2; text-decoration: none;
+  transition: transform var(--d-quick) var(--ease), background-color var(--d-quick) var(--ease),
+    border-color var(--d-quick) var(--ease);
+}
+.pill:hover { background: var(--night-3); border-color: var(--text-soft); }
+.pill:active { transform: translateY(1px); transition-duration: var(--d-press); }
+.pill[aria-pressed="true"], .pill[aria-current="page"] { border-color: var(--lamp); }
+.pill:disabled, .btn:disabled { opacity: 1; border-style: dashed; cursor: default; }
+
+@media (max-width: 767px) {
+  .btn { min-height: 48px; }
+}
+
+/* Links in running text */
+.prose a, a.text-link {
+  color: var(--text);
+  text-decoration: underline; text-decoration-thickness: 2px;
+  text-decoration-color: var(--text-soft); text-underline-offset: 3px;
+  transition: text-decoration-color var(--d-quick) var(--ease);
+}
+.prose a:hover, a.text-link:hover { text-decoration-color: var(--lamp); }
+
+/* The dashed box for facts only Shreya can supply (DESIGN.md section 15) */
+.open-item {
+  display: inline-block; padding: 4px 10px; margin: 4px 0;
+  border: 2px dashed var(--lamp); border-radius: 8px;
+  color: var(--lamp); font-size: 0.875rem; font-weight: 700;
+}
+
+.kicker { color: var(--text-soft); font-size: 0.875rem; font-weight: 700; }
+
+.display {
+  font-family: var(--font-display); font-weight: 800;
+  line-height: 0.95; letter-spacing: -0.02em;
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

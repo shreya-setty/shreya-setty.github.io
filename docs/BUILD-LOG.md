@@ -1,12 +1,12 @@
 # Build log
 
 ## Status
-Current step: 1 (next)
+Current step: 2 (next)
 Last updated: 2026-12-23
 
 ## Steps
 - [x] 0 Plan
-- [ ] 1 Foundation
+- [x] 1 Foundation
 - [ ] 2 The art kit
 - [ ] 3 Camera and input
 - [ ] 4 Loader, headset and reveal
@@ -69,6 +69,10 @@ Escape closes the panel, then the menu, then leaves the island for the world. Ba
 
 ## Decisions
 - **GitHub Pages as well as Cloudflare.** The collaborator running this build (Sai) asked for the site to be served at `https://shreya-setty.github.io`. DESIGN.md 11.1 plans Cloudflare Workers. The build output is plain static files, so it works on either. This branch adds a GitHub Pages workflow that is **manual only** (`workflow_dispatch`), builds with `SITE_URL=https://shreya-setty.github.io`, and does nothing until Shreya turns Pages on. Nothing is deployed by this build. What changes on Pages is listed under "Questions for Shreya".
+- **Local server.** `astro preview` in Astro 7 starts a background process and returns, which Playwright cannot wait on. `scripts/serve.mjs` serves `dist/` instead (no dependency), sends the headers from `public/_headers` so the Content Security Policy is tested on every run, and returns a real 404.
+- **svgo not installed.** Its own dependencies fail `npm audit`. The art is written as small drawing functions, so there is nothing for it to optimise. Astro's copy of svgo is pinned to patched sub-dependencies with `overrides` in `package.json`.
+- **Icons and sharing image** in `public/` are interim drawings until step 9 remakes them from the finished headset.
+- **`robots.txt`** is generated from the site address, so it never points at the placeholder domain once `SITE_URL` is set.
 - No `.clan` file: DESIGN.md section 17 removed it on purpose. This log is the handover.
 
 ## Risks

@@ -2,7 +2,7 @@
 
 The portfolio of Shreya Setty, MSc Augmented and Virtual Reality at Trinity College Dublin. A loader reveals a cartoon VR headset. Put it on, and the lenses open into a busy sea of hand-drawn islands: Projects, Work Experience, Earlier Work, Education, Skills, Leadership, About Me and Contact. Zoom in, explore, and click the pins for the real details.
 
-**Status:** designed, not built yet. The code in `src/` is the old site and will be replaced in build step 1. It is saved under the Git tag `old-site`.
+**Status:** being built on the `build` branch. Progress is in [docs/BUILD-LOG.md](docs/BUILD-LOG.md). The old site is saved under the Git tag `old-site`.
 
 ## Building it? Start here
 
@@ -20,11 +20,22 @@ To see the look first, open [docs/style-sample.html](docs/style-sample.html) in 
 
 **Keep this repository private.** The resume PDF is not in the repository. Shreya will add a version without her phone number as `public/Shreya_Setty_Resume.pdf` before launch (DESIGN.md section 15). Never commit a resume that shows a phone number or home address.
 
-## Run the old site (until step 1)
+## Run it
 
 ```
 npm install
+npx playwright install chromium
 npm run dev
 ```
 
-It opens at http://localhost:5173.
+It opens at http://localhost:4321.
+
+| Command | What it does |
+|---|---|
+| `npm run build` | Builds the site into `dist/` |
+| `npm run preview` | Serves `dist/` with the real security headers |
+| `npm test` | Unit tests |
+| `npm run test:e2e` | Browser tests (build first) |
+| `npm run check:links` | Checks every internal link in `dist/` |
+| `npm run shots` | Screenshots into `docs/build-screens/` |
+| `npm run check:content` | Launch check: fails while any `[SHREYA: …]` placeholder remains |
