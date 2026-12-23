@@ -110,7 +110,7 @@ export function leadership(meta) {
   i.pin('robotics-workshop', -210, -204, garage(0, 0), 216, 180);
   i.pin('teaching-tent', tx, ty - 147, tent(0, 0) + whiteboard(-21, -9) + person(48, -9, 'teacher', { pose: 'stand', top: T.experience }) + g(39, -21, pointer(), { free: true }), 216, 180);
   i.pin('website-office', 207, -186, webOffice(0, 0), 216, 168);
-  i.pin('club-stage', 0, -288, stage(0, 0) + STAGE_LAMPS.map((lx) => g(lx, STAGE_LAMP_Y, stageLens(), { free: true })).join(''), 270, 222);
+  i.pin('club-stage', 0, -255, stage(0, 0) + STAGE_LAMPS.map((lx) => g(lx, STAGE_LAMP_Y, stageLens(), { free: true })).join(''), 270, 222);
   i.pin('placement-desk', 165, 39, placementDesk(0, 0), 168, 138);
   return i.render();
 }

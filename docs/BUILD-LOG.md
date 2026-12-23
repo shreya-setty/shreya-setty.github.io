@@ -1,7 +1,7 @@
 # Build log
 
 ## Status
-Current step: 14 (full review). Steps 0 to 13 are done; step 13 was skipped by its default (email only, no form).
+Current step: 15 (pull request). Steps 0 to 14 are done; step 13 was skipped by its default (email only, no form).
 Last updated: 2026-12-23
 
 ## Steps
@@ -19,7 +19,7 @@ Last updated: 2026-12-23
 - [x] 11 Phones, keyboard and screen readers
 - [x] 12 Performance and sound
 - [x] 13 Contact form
-- [ ] 14 Full review
+- [x] 14 Full review
 - [ ] 15 Pull request
 
 ## The idea
@@ -95,11 +95,30 @@ Escape closes the panel, then the menu, then leaves the island for the world. Ba
 
 ## Needs a person
 - Turning on GitHub Pages (repository settings) and choosing how `shreya-setty.github.io` is served: see Questions.
+- **Before the repository is ever made public or shared: the Git tag `old-site` (on GitHub too) still contains `public/Shreya_Setty_Resume.pdf`, which holds what looks like a phone number.** `main` and `build` do not. To fix, from a clone: `git switch --detach old-site`, `git rm public/Shreya_Setty_Resume.pdf`, commit, `git tag -f old-site`, then `git push -f origin old-site` (or delete the tag: `git push origin :old-site`). Then ask GitHub Support to remove cached copies of commit 9df61e7, and delete old clones. LEGAL.md section 7 says the whole history was already cleaned, which is not true while the tag stands. This build did not touch the tag (no force-push allowed).
+- Run the focused security review (needs your yes and a cost estimate first): "Use the security-audit skill for a focused review of `worker/`, `src/scripts/`, `src/pages/`, `public/_headers`, `wrangler.jsonc` and the dependencies. Leave out `.claude/`, `node_modules/` and `docs/`. Show me the planned number of agents and cost before starting, and wait for my yes. Do not fix anything until I have read the report."
+- Scan the full history for secrets with `gitleaks git .` or `trufflehog git file://.` (neither is installed here).
+- Turn on two-factor sign-in for GitHub, the host, the domain registrar and the email account.
+- Turn on Dependabot alerts (GitHub, Settings, Code security). The alerts API answered 404 on 2026-12-23, so they appear to be off.
+- On the live host: check HTTPS only, one of `www` or bare domain redirecting to the other, the headers from `public/_headers`, and repeat LEGAL 4.3 in a private window.
+- On a real iPhone and a real Android phone, and in Safari and Edge: the whole journey, drag, pinch, swipe up on the headset, browser pinch-zoom, frame rate (Performance panel, 50 fps or more), and PageSpeed Insights.
+- WebKit in Playwright needs a system library: `sudo apt-get install libavif16`, then run the browser tests with a WebKit project.
+- NVDA with Firefox or Chrome, VoiceOver on a phone, and Windows high contrast.
+- Hide the tab for 5 minutes in the middle of a fly-to, then return.
+- Three people try the site without help; fix what they struggle with. One independent person looks at the site and code.
+- Compare side by side with polecat.agency (no screenshots into the repository): nothing shared but the idea.
+- Shreya: set a yearly reminder to delete old messages (including Sent and Bin); accept Cloudflare's data processing terms and check log retention, if Cloudflare is the host; check college rules on using the Trinity address.
+- Shreya: confirm you hold evidence for every claim and number; resume, LinkedIn and site agree on dates and titles; teammates agree to be named or shown; Trinity allows coursework to be published; nothing about employers breaks a confidentiality agreement.
+- After launch: try restoring the previous version once; verify in Google Search Console and Bing Webmaster Tools and submit the sitemap.
 
 ## Questions for Shreya
 - **Hosting at `shreya-setty.github.io`.** That address is served only from a repository named `shreya-setty.github.io` on your account. Options: (a) create that repository (public) and publish only the built files there, keeping this source repository private; or (b) rename this repository to `shreya-setty.github.io` and turn Pages on, which on a free account needs the repository to be public, against the README's "keep this repository private". Option (a) fits the documents better.
 - **If GitHub Pages is the host,** these documents need a matching edit before launch: the privacy policy names Cloudflare as host (LEGAL.md section 3) and would have to name GitHub; `public/_headers` is ignored by Pages, so the security headers in QUALITY.md section 1 cannot be sent (a `<meta>` Content Security Policy covers part of it, but not `frame-ancestors`, HSTS or the others); and the contact form Worker cannot run there, so the site stays email-only.
 - **Pixel art.** Sai asked for a pixelated, old-game look for all art, which changes DESIGN.md section 5.3. The palette and every other rule are kept. If you prefer the smooth outlined style, the same drawings can be shown as vectors again by changing how `scripts/render-art.mjs` outputs them; nothing is lost.
+- **The `old-site` tag** still holds the old resume PDF (see Needs a person). May it be removed or rewritten?
+- **Some section 6 moves were never built** (billboard shimmer, the star turning on the crane, station clock hands) and the click easter eggs other than the Arcade one are not wired. Build them, or drop them from DESIGN.md?
+- **Clicking the headset drawing** puts it on, as DESIGN 4.2 asks, but QUALITY 5 says never a clickable `<div>`. The real `Put It On` button does the same thing, so the drawing was left clickable. Is that acceptable?
+- **Did you work on Harbour alone?** LEGAL 7 asks team projects to say how many people; section 13 names no team for it.
 - **Launch blockers still apply on any host:** DESIGN.md section 15 says the site must not launch without the resume PDF, the long-term email, the rewritten captions and at least one real image per project.
 
 ## Step 5 notes (Projects island, pins, panel, slider)
@@ -233,3 +252,188 @@ Measured on this machine (arm64 Linux, headless Chromium), local server sending 
 ## Step 13: skipped, email only
 
 Section 15 item 8 default: no domain is set up on Cloudflare, so the form is not built. The contact page has the email link and profile links. **docs/LEGAL.md's privacy and terms text still mentions a contact form and Cloudflare hosting** (kept word for word, as LEGAL.md has precedence); before launch either the form is built on Cloudflare or that text is changed by Shreya. With GitHub Pages hosting the text must change. See Questions for Shreya.
+
+## Step 14: full review
+
+Run on 2026-12-23 on this machine (arm64 Linux). Final run: `npm run build` passes, `npm test` 44 passed, `npm run check:links` 552 links none broken, `npm run test:e2e` 115 passed in Chromium, `npm audit` and `npm audit --omit=dev` 0 vulnerabilities. A Firefox run of the 111 tests that existed then passed 110; the one miss was a 20 s time limit set for that run, and it passed alone. WebKit could not start (a system library is missing).
+
+`[x]` checked and passes. `[ ]` not passing or not tested, with why. `[n/a]` does not apply to this build.
+
+### Fixed in this step
+
+- Quick Version was hidden on the headset screen on phones and tablets, on the tablet map, and under the phone sheet (rule 2.2). It is now on screen in all of them (the tall sheet still covers it).
+- Phones: `Put It On` jumped sideways on hover or tap. Controls ran into each other at 320 px and with text at 200%. The hint covered controls on tablets and short screens.
+- District labels were covered by pins, and some pins sat under the island heading; labels, two pins and the island framing were moved.
+- Loader and headset dots used `radial-gradient` (only the sea may); now flat circles.
+- Sprites are now lossless WebP (were PNG): 81 KB for all 151.
+- Added the missing `Skip to Panel Controls` link; `Skip to Content` now works on the headset screen; `MENU` opens with Space; the sheet handle works with a screen reader; current page is not marked by colour alone; missing hover states; safe-area padding on plain pages; stats no longer overflow at 200% text.
+- Words only painted on signs are now also in the HTML. `MENU` is typed in normal case. Wording moved into `content.js`.
+- Pages workflow: only the deploy job may publish. Fonts added to `assets.json`.
+- New tests: `tests/e2e/storage.spec.js`, `tests/e2e/controls.spec.js`.
+
+### QUALITY
+
+Section 1, security setup
+- [x] No secrets: `git grep` for key, token and private-key patterns outside `.claude/` found only the word "tokens" in design-token imports and the workflow's `id-token` permission.
+- [ ] Before each push: key-like text searched (above). `gitleaks`/`trufflehog` not installed: needs a person.
+- [ ] Two-factor sign-in: needs a person.
+- [ ] `npm audit` clean, `package-lock.json` committed, both workflows use `npm ci`. Dependency alerts appear off: needs a person.
+- [x] Art, fonts, scripts from this site: built HTML and CSS have no outside `src`, `href` asset or `url()`; the storage test records no outside request.
+- [ ] HTTPS and `www`: needs the live host.
+- [x] No Content Security Policy errors: the storage test runs the whole journey with `public/_headers` applied and records zero violations and zero console errors (`upgrade-insecure-requests` and HSTS are left out on the plain-HTTP test server). No form exists.
+
+Section 2, contact form server
+- [n/a] All ten Worker checks and the Worker tests: no Worker and no form (step 13 skipped).
+- [x] No visitor input or URL value through `innerHTML`: no `innerHTML` in `src/`; the only `set:html` is the build-time JSON-LD with `<` escaped.
+- [x] URL values: `?view=`, `?island=`, `?item=` are checked against fixed lists (`state.js`, `tests/unit/state.test.js`); `?intro=`, `?about=`, `?topic=` are not read at all.
+- [x] Search text shown with `textContent` only (`menu.js`); markup typed into search is tested in `edges.spec.js`.
+- [x] Nothing written to cookies or storage: LEGAL 4.3 below.
+- [x] New-tab links: there are none (`target=` not found in `src/`); external links in pins carry `rel="noopener"`.
+
+Section 3, security audit
+- [ ] No open findings of medium or higher: the diff review below found none in the code, but the `old-site` tag still holds the old resume (privacy), so this stays open.
+
+Section 4, SEO and sharing
+- [x] Headings and text in the page source: read from `dist/` (h1, island h2s, pin text) and `nojs.spec.js`.
+- [x] `robots.txt` allows crawling and names the sitemap; `sitemap-index.xml` lists the 12 public pages (built with `SITE_URL=https://shreya-setty.github.io`).
+- [x] No `noindex` on public pages: with `SITE_URL` set only `404.html` has it; without it, or with `PUBLIC_PREVIEW=1`, every page has it.
+- [ ] One canonical link each: yes, one per page; the final address is not chosen.
+- [ ] One domain version with 301: needs the live host.
+- [x] Links work, pages 200, missing page 404: `check:links`, `pages.spec.js`.
+- [x] `docs/` not published: not in `dist/`.
+- [x] Titles and descriptions: all different, titles 20 to 51 characters, descriptions 28 to 135, one h1 per page, no skipped heading level (script over every page).
+- [x] Open Graph and Twitter tags on every page; `og.png` 1200 x 630 with alt text.
+- [x] `favicon.ico`, `icon.svg`, `apple-touch-icon.png` served (`pages.spec.js`).
+- [x] `<html lang="en-IE">` (`pages.spec.js`).
+- [x] Links describe their target; each case study links to the other two.
+- [ ] No leftover text: `npm run check:content` fails as expected, 32 file and word matches for `[SHREYA`, `[date of launch]` and `example.invalid`. No `lorem`, `TODO` or `example.com`.
+
+Section 5, accessibility
+- [x] First Tab stop `Skip to Content`, second `Quick Version` on `/` (Tab walk on the headset screen at 1440 px). While loading, `Skip Intro` comes before it, in the order DESIGN 4.1 draws them.
+- [x] Keyboard: `edges.spec.js`, `map.spec.js`, `intro.spec.js`; focus ring on all 39 focusable things on `/info/`; a focused pin under the panel moves the camera; no pin starts under a control at 1440 x 900, 1024 x 600, 768 and 375 px. The five Arcade targets (an easter egg) are mouse and touch only.
+- [x] Decorative art is `aria-hidden` or `alt=""` and not focusable; `Skip to Panel Controls` added and tested.
+- [x] Every island and pin in the HTML, readable without JavaScript (`nojs.spec.js`).
+- [ ] Real elements: yes, except that the headset drawing is also clickable (a `div`), duplicating the `Put It On` button. See Questions.
+- [x] Every drag has another way: arrows, zoom buttons, Expand, Close, slider keys; single-key shortcuts only with focus on the map.
+- [x] Alt text: no image without `alt` on any page; drawings in panels are described; decorative ones empty.
+- [x] Headset `role="img"` label; no-JavaScript map lists the eight islands; sign words are in the HTML (added for Projects and About Me; checked against every string the pixel letters draw).
+- [x] `aria-live` for entering an island, rewards and search counts (`#announce`, `#search-count`). No form.
+- [x] Colour is never the only cue (visited pins get a tick, pressed buttons change words, current page is underlined). No animation flashes faster than three times a second (shortest loop 1.5 s).
+- [x] Contrast computed from the tokens: text 8.95 to 11.33, soft text 5.36 to 6.78, lamp 6.44 to 9.11, ink on lamp 9.97, control borders 4.38 and 4.83. Labels and pins sit on pills.
+- [x] Hit areas: smallest label or pin 45 px, on the overview and all eight islands at 1440 and 375 px.
+- [x] Button and key alternatives for pan and zoom; `Pause animations` leaves 0 running animations and stops the train.
+- [n/a] Videos and sound: none.
+- [x] 200% text (desktop and plain pages; on a 375 px phone the controls wrap and stay usable but crowd the map), 320 px width with no sideways scroll, zoom not disabled. Browser zoom to 400% equals the 320 px layout.
+- [ ] Tested with axe on every page (zero serious), keyboard only and reduced motion (0 running animations). NVDA, VoiceOver and Windows high contrast: need a person.
+
+Section 6, speed
+- [ ] DESIGN 11.8 on a mid-range phone: only simulated here (table below). Needs a person.
+- [x] Lighthouse 13.9.1 mobile, built with `SITE_URL` set: `/` Performance 100, Accessibility 100, Best Practices 96, SEO 100; `/info/` and `/work/harbour/` 100 in all four. LCP 1.8 s and 0.9 s, CLS 0.
+- [x] Images are WebP with width and height (icons and `og.png` stay PNG for platform support); sea life, sky and below-fold pictures are lazy; island sprites load at once because the loader counts them.
+- [x] No layout reads in animation frames: the only reads are on load, resize, a pointer or focus event, and once when a panel or reveal starts.
+- [x] Memory settles: 305 s of flying, dragging, zooming and opening pins (77 rounds, headless Chromium): heap 2.41 MB at 64 s, 2.44 MB at 302 s; DOM nodes 1920 and listeners 106 throughout.
+- [ ] Frame rate: `node scripts/fps.mjs` gives 60 fps at 1440 and 375 px on this machine. The Performance panel on a mid-range phone needs a person.
+
+Section 6, reliability
+- [x] A missing island picture or blocked fonts leave a usable page (`edges.spec.js`); the loader has `Skip Intro` and `Quick Version`. No sounds.
+- [x] With JavaScript off every fact and link is reachable (`nojs.spec.js`).
+- [x] Data, logic and display are separate. Over 300 lines: drawing files in `src/art/` (they are drawings) and `content.js` (all the wording, in one place on purpose).
+- [x] Tests cover search typos, state machine, camera maths, URL parsing, journeys by mouse and keyboard, deep links, Back and Forward, reduced motion, no JavaScript, axe and storage. Form and Worker tests: n/a.
+- [ ] GitHub Actions: `ci.yml` runs build, tests, link check, browser tests and `npm audit --omit=dev` on pull requests. It has not run yet; the step 15 pull request is its first run.
+- [ ] Chrome, Firefox, Safari, Edge, iPhone, Android: Chromium and Firefox automated only.
+- [ ] Restore the previous version: nothing is deployed yet.
+- [ ] Independent person: needs a person.
+
+### LEGAL
+
+Section 3, before publishing the privacy policy
+- [ ] Yearly reminder to delete messages: needs Shreya.
+- [n/a] Worker does not log personal data: there is no Worker.
+- [ ] Cloudflare terms and log retention: needs Shreya.
+- [ ] Trinity address allowed: needs Shreya. The policy still mentions a form and Cloudflare (see step 13).
+
+Section 4.3, storage test (`tests/e2e/storage.spec.js` for the home page, `pages.spec.js` for the other pages)
+- [x] Cookies, local storage, session storage, IndexedDB and Cache Storage empty after: loader, Put It On, island, pin, slider, all 40 pins, menu, search, result, Pause, Arcade targets, take off. No `Set-Cookie` header.
+- [x] No service worker registered.
+- [x] Every request stays on the site's own origin.
+- [x] Repeated automatically by the tests. Repeat by hand on the real host.
+
+Section 7, claims
+- [ ] Numbers: every number in the visible text of `/`, `/info/` and the case studies is in DESIGN 13 (the only others are the menu's island numbers 01 to 08, DESIGN 8.3); the only PSNR values are +1.5 and +2.6 dB. Shreya's evidence: needs Shreya.
+- [x] No reviews, testimonials, ratings, logos, counts or outside awards.
+- [ ] Team projects: Splats and Gallery say how many; Shreya's part on Splats is an open placeholder; Harbour names no team.
+- [ ] Resume, LinkedIn and site agree: needs Shreya (no resume yet).
+- [x] Nothing suggests endorsement: names appear as plain text; no logos or brand colours.
+
+Section 7, pictures
+- [x] A record for every asset in `src/data/assets.json` (all drawing files, share images, and now the two fonts).
+- [x] No picture from a search engine, game, film or album: every picture is drawn by code in this repository.
+- [n/a] Project screenshots: none yet.
+- [x] Nothing from polecat.agency in the site; the repository mentions it only in words.
+- [x] Every drawing original and listed.
+- [x] Headset and model kit are not copies (judged by eye from the screenshots).
+
+Section 7, people
+- [ ] Teammates agreed: needs Shreya. No names are on the site.
+- [ ] Trinity coursework rules: needs Shreya.
+- [ ] Employers and confidentiality: the text matches DESIGN 13.4; any agreement needs Shreya.
+- [x] No photos at all, so no faces, addresses or location data.
+
+Privacy check: the phone number (read from the old PDF only to search for it) is in no tracked file, not in `dist/`, and not in the history of `main` or `build`. No street address found. It is in the `old-site` tag's PDF (see Needs a person).
+
+### DESIGN 16
+
+Look
+- [ ] Same set as the style sample: the art is pixel art at Sai's request, so it shares the palette and outlines but not the smooth style. See Questions.
+- [ ] 25 to 40 elements, no bare patch: every island has 56 or more (deliberately over, see Decisions); no bare patch seen.
+- [ ] Landmark, pins and moves: landmarks and pins yes. Missing moves: billboard shimmer, star turn, clock hands (and the click eggs other than the Arcade).
+- [x] Sea has everything in section 7: counted from `src/data/sea.js` (4 ferries, 5 sailing boats, rowing and cargo boats, 10 buoys, 60 waves, 3 fish, whale, 14 clouds, 12 birds, blimp, balloon, satellite, 2 planes).
+- [ ] Beside polecat.agency: needs a person.
+- [x] No gradients (after this step), glows, blur, stock or generated pictures, emoji, logos: grep of built CSS and HTML.
+- [x] One filled button per screen: counted on every page, the headset, the world and all 40 panels; never more than one.
+
+Craft
+- [ ] 18.7 on every page and island: see below.
+
+Behaviour
+- [x] Loader, headset, reveal, world, island, panel, take off work and can be interrupted (`intro.spec.js`; a key during the reveal skips to its end).
+- [ ] Pan, zoom, pinch, inertia, bounds, fly-to, parallax feel smooth: 60 fps measured; pinch and "feel" need a person on a touch device.
+- [x] Every island, pin and control works with mouse, touch and keyboard (browser tests; touch is emulated).
+- [x] Every fact readable with JavaScript off and motion reduced.
+- [x] Deep links and Back/Forward (`map.spec.js`, `edges.spec.js`).
+- [x] Search finds the typo examples (`search.test.js`).
+- [x] Nothing stored (LEGAL 4.3).
+- [x] Resume, email, Quick Version one click from every screen: Quick Version is on every screen except under the tall phone sheet; it holds the email and the resume section.
+- [ ] Budgets met and written in the pull request: met here; step 15 copies them.
+
+Measured: JavaScript 38.4 KB compressed (limit 90), `/` 292 KB in all (600), overview 45 KB (400), largest island sprite 14 KB (60).
+
+Truth and safety
+- [ ] No `[SHREYA:` in the built site: launch only.
+- [x] Every number and claim in section 13 (checked as in LEGAL 7).
+- [ ] Everything in LEGAL and QUALITY ticked: not yet, see above.
+- [ ] Three people have tried it: needs a person.
+
+### DESIGN 18.7
+
+- [x] Cover the name: the map, headset, panels and Quick Version are still clearly hers (islands, signs, projects). Policy pages are plain legal text by design.
+- [x] Ban list: banned words, long dashes, emoji, `Math.random` in `src/`: none (the one in the built script is GSAP's own). The menu's island numbers look like ban 11 but DESIGN 8.3 asks for them, and earlier sections win.
+- [x] States: hover changes and a focus ring measured on labels, pins, pills, zoom, panel, menu and plain-page controls; pressed rules in CSS; loader is the loading state; search has an empty state. No control is disabled.
+- [x] Five questions: one filled button; leaving links say where they go (`GitHub ↗`); empty search offers three words; no form, so no errors to word; the phone keeps the same order.
+- [ ] Sizes, 200% text, real phones, nothing covers text: checked at 320 x 600 to 1920 x 1080 and at 200%; real phones need a person. At whole-map zoom on phones, labels can cover parts of the art.
+- [x] Privacy: requests to this site only, storage empty.
+
+### Web design guidelines
+
+Checked `src/` against `.claude/skills/web-design-guidelines/references/command.md` (local copy). Fixed: tap highlight and `touch-action: manipulation`, safe areas, hover states, Space on the link with a button role, sheet handle for assistive technology, `translate="no"` on the name and library names, curly apostrophes, current-page cue. Not followed on purpose: Title Case and second person (DESIGN.md wording and sentence case win). Left: the headset tilt reads the box on pointer move (not inside an animation frame).
+
+### Security diff review
+
+`main...build`, by hand against the areas in QUALITY 3, without the skill's packet and gate scripts. No finding of medium or higher.
+- Headers and CSP as in QUALITY 1; `default-src 'none'`, `script-src 'self'`. `'unsafe-inline'` styles are needed for the camera's inline transforms; `data:` images for the dot tiles.
+- URL values pass fixed lists; search text reaches the DOM only as `textContent`.
+- Workflows: the Pages build job had publish and token rights while running package scripts; fixed. Actions are GitHub's own, pinned by major tag (accepted).
+- Accepted, low: `scripts/serve.mjs` (local test server only) stops on a malformed `%` address.
+- `npm audit` and `npm audit --omit=dev`: 0.
+- Outside the diff: the `old-site` tag holds the old resume PDF (see Needs a person).
+

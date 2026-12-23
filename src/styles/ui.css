@@ -20,6 +20,9 @@ ul[class], ol[class] { list-style: none; padding: 0; }
 img, svg, video { display: block; max-width: 100%; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
+/* No double-tap zoom delay on controls, and a tap tint from our own palette. */
+a, button, summary, input, label { touch-action: manipulation; }
+html { -webkit-tap-highlight-color: rgba(232, 180, 90, 0.25); }
 [hidden] { display: none !important; }
 
 :focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
@@ -103,3 +106,5 @@ button { cursor: pointer; }
     scroll-behavior: auto !important;
   }
 }
+/* The current page is marked by more than colour. */
+.pill[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }

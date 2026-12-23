@@ -89,6 +89,6 @@ export function skills(meta) {
     ['planter', 1, (x, y) => planter(x, y), 12],
   ], { step: 21 });
 
-  i.pin('market-hall', 0, -288, marketHall(0, 0), 312, 216);
+  i.pin('market-hall', 0, -231, marketHall(0, 0), 312, 216);
   return i.render();
 }

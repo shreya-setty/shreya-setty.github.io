@@ -22,7 +22,7 @@ const tries = ['projects', 'coffee', 'resume'];
       <p class="visually-hidden" id="search-count" role="status"></p>
       <ul class="search-results" id="search-results" role="listbox" aria-label="Results" hidden></ul>
       <div class="search-empty" id="search-empty" hidden>
-        <p>Nothing called that on the map. Try 'projects', 'coffee' or 'resume'.</p>
+        <p>{ui.searchEmpty}</p>
         <p class="search-tries">
           {tries.map((word) => <button type="button" class="pill" data-try={word}>{word}</button>)}
         </p>

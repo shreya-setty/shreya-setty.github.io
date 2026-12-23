@@ -119,7 +119,8 @@ export function startPanel(app) {
     else if (moved > 30) { if (panel.classList.contains('tall')) setTall(false); else app.go({ type: 'close' }); }
     else setTall(!panel.classList.contains('tall'));
   });
-  handle.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setTall(!panel.classList.contains('tall')); } });
+  // Keyboard and screen readers activate with a click that has no pointer (detail is 0).
+  handle.addEventListener('click', (e) => { if (e.detail === 0) setTall(!panel.classList.contains('tall')); });
 
   // Focus is never hidden under the panel: if a focused pin sits under it, the camera moves.
   app.world.addEventListener('focusin', (e) => {

@@ -314,5 +314,11 @@ export const smallPrint = [
   { href: '/credits/', label: 'Credits' },
 ];
 
+// Words painted on drawn signs that appear nowhere else in the text (docs/QUALITY.md section 5).
+export const signs = {
+  projects: ['Noisy to clean', 'Lab to Star', 'Range 2'],
+  about: ['Cafe', 'Records', 'All Caps', 'Donuts', 'Books', 'Travels'],
+};
+
 /** True when a string is an open question for Shreya. */
 export const isOpen = (s) => typeof s === 'string' && s.startsWith('[SHREYA:');

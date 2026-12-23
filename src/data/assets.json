@@ -254,5 +254,21 @@
     "date": "2026-12-23",
     "licence": "own work",
     "creditNeeded": false
+  },
+  {
+    "file": "node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2",
+    "what": "Font: Bricolage Grotesque, latin subset",
+    "madeBy": "The Bricolage Grotesque Project Authors, https://github.com/ateliertriay/bricolage",
+    "date": "2026-12-23",
+    "licence": "SIL Open Font License 1.1",
+    "creditNeeded": true
+  },
+  {
+    "file": "node_modules/@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2",
+    "what": "Font: Atkinson Hyperlegible Next, latin subset",
+    "madeBy": "The Atkinson Hyperlegible Next Project Authors, https://github.com/googlefonts/atkinson-hyperlegible-next",
+    "date": "2026-12-23",
+    "licence": "SIL Open Font License 1.1",
+    "creditNeeded": true
   }
 ]

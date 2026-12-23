@@ -48,6 +48,9 @@
 .menu h3 { font-size: 0.9375rem; text-transform: none; margin-bottom: 8px; }
 .menu-recent ul, .menu-pages { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
 .menu-recent { margin-bottom: 28px; }
+.menu-recent a:hover, .menu-pages a:hover { text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.menu-recent a:active, .menu-pages a:active, .menu-islands a:active { transform: translateY(1px); }
+.menu-search input:hover { background: var(--moon); }
 .menu-recent a, .menu-pages a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-underline-offset: 4px; }
 .menu-foot { display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: start; }
 @media (max-width: 767px) { .menu-foot { grid-template-columns: 1fr; } }

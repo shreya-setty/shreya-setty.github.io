@@ -167,11 +167,11 @@ export function about(meta) {
     ['cup stand', 0.5, (x, y) => cup(x, y), 12],
   ], { step: 39 });
 
-  i.label('Café Corner', 0, -381);
-  i.label('Record Shop', -333, -228);
-  i.label('Reading Nook and Cinema', 321, -243);
+  i.label('Café Corner', -171, -390);
+  i.label('Record Shop', -333, -126);
+  i.label('Reading Nook and Cinema', 330, -402);
   i.label('Garage and Pool', -285, 300);
-  i.label('Model Workshop', -3, 318);
+  i.label('Model Workshop', -3, 387);
   i.label('Physics and Travel Dock', 291, 318);
 
   i.pin('espresso', 0, -357, espressoMachine(0, 0), 312, 264);

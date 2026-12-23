@@ -39,6 +39,7 @@ export function startApp() {
     stage.dataset.state = state;
     map.inert = state === 'loading' || state === 'headset';
     for (const isle of world.querySelectorAll('.isle')) isle.classList.toggle('current', inIsland && isle.dataset.island === island);
+    $('skip-pins').hidden = !inIsland;
     $('island-bar').hidden = !inIsland;
     $('island-steps').hidden = !inIsland;
     if (inIsland) $('island-name').textContent = bySlug(island).name;
@@ -138,6 +139,16 @@ export function startApp() {
   $('back-to-map').addEventListener('click', () => { go({ type: 'leave' }); map.focus({ preventScroll: true }); });
   $('prev-island').addEventListener('click', () => go({ type: 'enter', island: neighbour(current.island, -1) }));
   $('next-island').addEventListener('click', () => go({ type: 'enter', island: neighbour(current.island, 1) }));
+  // The panel's controls when it is open, the island controls when it is not.
+  $('skip-pins').addEventListener('click', (e) => {
+    e.preventDefault();
+    $(current.state === 'panel' ? 'panel-close' : 'prev-island').focus({ preventScroll: true });
+  });
+  // "Skip to Content" leads to whatever is on screen: the headset button or the map.
+  document.querySelector('a.skip[href="#map"]')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    (current.state === 'headset' ? $('put-on') : map).focus({ preventScroll: true });
+  });
 
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || app.escapeBlocked?.()) return;

@@ -59,8 +59,13 @@
 .site-footer ul { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 16px; }
 .site-footer a { display: inline-block; padding: 10px 0; }
 
+.plain-header, .plain-main, .site-footer {
+  padding-left: max(24px, env(safe-area-inset-left)); padding-right: max(24px, env(safe-area-inset-right));
+}
 @media (max-width: 359px) {
-  .plain-header, .plain-main, .site-footer { padding-left: 16px; padding-right: 16px; }
+  .plain-header, .plain-main, .site-footer {
+    padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right));
+  }
 }
 
 /* Plain page pieces (Step 9). Buttons inside running text keep their own colours. */
@@ -119,7 +124,8 @@
 
 .stats dd { margin: 0; }
 .stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; }
-.stats .value { font-variant-numeric: tabular-nums; }
+.stats > div { min-width: 0; max-width: 100%; }
+.stats .value { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 
 .timeline { list-style: none; padding: 0; }
 .timeline li {

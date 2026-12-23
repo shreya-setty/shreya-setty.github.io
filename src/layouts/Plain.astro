@@ -9,7 +9,7 @@ const { page, structured = [], crumbs = [] } = Astro.props;
 ---
 <Base page={page} structured={structured}>
   <header class="plain-header">
-    <a class="pill" href="/?view=world" aria-label={`${profile.name}: back to the map`}>{profile.name}</a>
+    <a class="pill" href="/?view=world" translate="no" aria-label={`${profile.name}: back to the map`}>{profile.name}</a>
     <nav aria-label="Main">
       <ul>
         <li><a class="pill" href="/?view=world">The Map</a></li>

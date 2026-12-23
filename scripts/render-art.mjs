@@ -1,7 +1,7 @@
 // Turns every drawing into pixel sprites. Runs before `astro dev` and `astro build`.
 //
 // The drawings are hand-written SVG (src/art/). Each is rendered with hard edges at one
-// sprite pixel per PX world units, saved as a small PNG in public/art/, and shown scaled
+// sprite pixel per PX world units, saved as a small lossless WebP in public/art/, and shown scaled
 // up with `image-rendering: pixelated`, like an old game. src/data/art.json records where
 // each sprite goes.
 import sharp from 'sharp';
@@ -36,15 +36,17 @@ async function sprite(name, body, box, px = PX) {
   const h = Math.ceil((box[1] + box[3] - y) / px);
   const svg =
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w * px} ${h * px}" width="${w}" height="${h}" shape-rendering="crispEdges">${inked(body)}</svg>`;
+  // Reduced to 128 colours first, then stored as lossless WebP so no pixel changes again.
   const png = await sharp(Buffer.from(svg), { density: 72 })
-    .png({ palette: true, colours: 128, dither: 0, compressionLevel: 9, effort: 10 })
+    .png({ palette: true, colours: 128, dither: 0 })
     .toBuffer();
-  const hash = createHash('sha256').update(png).digest('hex').slice(0, 8);
-  const file = `${name}.${hash}.png`;
-  await writeFile(OUT + file, png);
-  bytes += png.length;
+  const webp = await sharp(png).webp({ lossless: true, effort: 6 }).toBuffer();
+  const hash = createHash('sha256').update(webp).digest('hex').slice(0, 8);
+  const file = `${name}.${hash}.webp`;
+  await writeFile(OUT + file, webp);
+  bytes += webp.length;
   files += 1;
-  return { src: `/art/${file}`, x, y, w: w * px, h: h * px, bytes: png.length };
+  return { src: `/art/${file}`, x, y, w: w * px, h: h * px, bytes: webp.length };
 }
 
 const art = { px: PX, islands: {}, sea: {}, headset: {}, sheets: {} };

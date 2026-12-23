@@ -9,10 +9,10 @@ import { profile, ui } from '../data/content.js';
   <a class="pill" href={profile.resumeHref}>{ui.resume}</a>
 </div>
 <div class="hud hud-top-left">
-  <button type="button" class="pill" id="take-off" aria-label={`${profile.name}: back to the headset`}>{profile.name}</button>
+  <button type="button" class="pill" id="take-off" translate="no" aria-label={`${profile.name}: back to the headset`}>{profile.name}</button>
 </div>
 <div class="hud hud-top-right">
-  <a class="pill" href="/info/" id="menu-button">MENU <span aria-hidden="true">=</span></a>
+  <a class="pill" href="/info/" id="menu-button"><span class="upper">Menu</span> <span aria-hidden="true">=</span></a>
 </div>
 <div class="hud hud-top-centre" id="island-bar" hidden>
   <p class="pill heading-pill"><span id="island-name"></span></p>

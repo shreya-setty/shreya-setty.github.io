@@ -3,6 +3,7 @@
 import gsap from 'gsap';
 import { search } from './search.js';
 import { SLUGS, bySlug } from '../data/islands.js';
+import { ui } from '../data/content.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -43,6 +44,7 @@ export function startMenu(app) {
     button.focus({ preventScroll: true });
   });
   button.addEventListener('click', (e) => { e.preventDefault(); open(); });
+  button.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); open(); } });
   $('menu-close').addEventListener('click', close);
   // On phones the pinned bar's Islands button opens the menu at the islands list.
   $('islands-button').addEventListener('click', () => {
@@ -149,7 +151,7 @@ export function startMenu(app) {
     seenIslands.add(entry.slug);
     if (!thanked && SLUGS.every((slug) => seenIslands.has(slug))) {
       thanked = true;
-      toast('You’ve seen every island. Thanks for exploring.');
+      toast(ui.allSeen);
     }
   });
 

@@ -5,8 +5,8 @@
 .loader, .headset-screen {
   position: absolute; inset: 0;
   background-color: var(--night);
-  background-image: radial-gradient(var(--night-3) 1.5px, transparent 1.6px);
-  background-size: 28px 28px;
+  /* The dot grid as a tile of flat circles: no gradient (DESIGN.md 11.3, 18.1). */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='14' cy='14' r='1.5' fill='%232F2C3B'/%3E%3C/svg%3E");
 }
 .loader {
   z-index: 60; flex-direction: column; justify-content: space-between;
@@ -66,11 +66,23 @@
 .js .stage[data-state="headset"] .hud-bottom-centre, .js .stage.revealing .hud-bottom-right { display: none; }
 .js .stage[data-state="headset"] .hud { z-index: 22; }
 .stage.has-panel .hud-top-right { z-index: 31; }
+/* The headset screen keeps Quick Version and Resume in the corner (DESIGN.md 4.2). */
+@media (max-width: 1023px) {
+  .js .stage[data-state="headset"] .hud-bottom-left { display: flex; }
+  .js .stage[data-state="headset"] .hud-bottom-left .pill { display: inline-flex; }
+  .js .stage[data-state="headset"] #islands-button { display: none; }
+}
+@media (max-width: 767px) {
+  .js .stage[data-state="headset"] .hud-bottom-left { left: 50%; transform: translateX(-50%); width: max-content; }
+}
+
+@media (max-width: 1279px), (max-height: 650px) {
+  .hint { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 6.25rem); }
+}
 
 @media (max-width: 767px) {
   .headset-move { width: 88vw; }
-  .put-on { position: absolute; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom)); transform: translateX(-50%); }
-  .put-on:active { transform: translateX(-50%) translateY(1px); }
+  .put-on { position: absolute; left: 0; right: 0; margin-inline: auto; width: max-content; bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
   .loader-foot { flex-direction: column; align-items: flex-start; }
   .hint { font-size: 0.8125rem; border-radius: 16px; bottom: calc(max(16px, env(safe-area-inset-bottom)) + 136px); }
 }

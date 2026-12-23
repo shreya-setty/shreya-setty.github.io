@@ -4,8 +4,8 @@
 .sheet p { color: var(--text-soft); margin-bottom: 16px; max-width: 80ch; font-size: 0.875rem; }
 .cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; align-items: start; }
 .cells.wide { grid-template-columns: minmax(0, 900px); }
-.cells figure { border-radius: 10px; overflow: hidden; background-color: var(--sea); background-image: radial-gradient(var(--sea-dot) 2px, transparent 2.5px); background-size: 22px 22px; }
-.cells figure.night { background-color: var(--night); background-image: radial-gradient(var(--night-3) 2px, transparent 2.5px); }
+.cells figure { border-radius: 10px; overflow: hidden; background-color: var(--sea); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='2' fill='%233A4766'/%3E%3C/svg%3E"); }
+.cells figure.night { background-color: var(--night); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='2' fill='%232F2C3B'/%3E%3C/svg%3E"); }
 .cells figure.ground { background: var(--projects); }
 .cells img { width: 100%; height: auto; image-rendering: pixelated; }
 .cells figcaption { background: var(--night-2); color: var(--text-soft); font-size: 0.75rem; padding: 4px 8px; }

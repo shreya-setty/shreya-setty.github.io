@@ -1,6 +1,7 @@
 // Small moving life that CSS alone cannot do: the train on its loop and the barrier.
 // Runs on the shared GSAP ticker and only while its island is on screen.
 import gsap from 'gsap';
+import { ui } from '../data/content.js';
 
 const LAP = 40; // seconds for one lap (DESIGN.md 6.3)
 
@@ -11,7 +12,7 @@ export function startLife(app) {
     if (target.classList.contains('hit')) return;
     target.classList.add('hit');
     hits += 1;
-    if (hits === 5) app.menu?.toast('5 for 5. Nice aim.');
+    if (hits === 5) app.menu?.toast(ui.arcadeEgg);
   };
 
   const art = app.world.querySelector('.island-art[data-art="experience"]');

@@ -21,8 +21,9 @@ export function fitCamera(vw, vh) {
 
 /** The camera that frames one island at about 80% of the shorter screen side. */
 export function islandCamera(island, vw, vh) {
-  const z = clamp(Math.min((vw * 0.86) / island.w, (vh * 0.78) / island.h), minZoom(vw, vh), MAX_ZOOM);
-  return { x: island.x, y: island.y - 10, z };
+  const z = clamp(Math.min((vw * 0.86) / island.w, (vh * 0.72) / island.h), minZoom(vw, vh), MAX_ZOOM);
+  // A little low on the screen, so the top row of pins stays clear of the island's heading.
+  return { x: island.x, y: island.y - 10 - 40 / z, z };
 }
 
 /** Keep the zoom in range and the centre inside the world box. */

@@ -208,7 +208,7 @@ export function projects(meta) {
 
   // District labels and pins. Pin positions sit just above what they describe.
   i.label('Splat Lab', -378, -351);
-  i.label('Star Harbour', 366, -339);
+  i.label('Star Harbour', 366, -291);
   i.label('The Arcade', 15, 402);
   i.pin('splat-lab', -51, -321, billboard(0, 0), 342, 252);
   i.pin('tripod', -432, -30, captureRig(0, 0), 180, 156);

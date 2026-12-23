@@ -6,6 +6,7 @@ import { ISLANDS, WORLD } from '../data/islands.js';
 import { pinsFor } from '../data/pins.js';
 import { seeded } from '../lib/seeded.js';
 import PinBody from './PinBody.astro';
+import { signs } from '../data/content.js';
 import { sandbar, seaLife, skyLife } from '../data/sea.js';
 import { SMALL_PRINT } from '../data/pins.js';
 import { TRACK_LENGTH, trackAt } from '../art/experience.js';
@@ -41,6 +42,7 @@ const bar = art.sea.sandbar;
     Drag to move the map, or use the arrow keys. Plus and minus zoom in and out. 0 shows the whole map.
     Square brackets go to the previous and next island. Escape goes back.
   </p>
+  <a class="skip pill" href="#panel" id="skip-pins" hidden>Skip to Panel Controls</a>
   <div class="world" id="world" style={`width:${WORLD.w}px;height:${WORLD.h}px`}>
     <div class="sea" aria-hidden="true" style={`background-image:url(${art.tiles.sea.src})`}>
       <img class="sprite routes" src={art.routes.src} width={art.routes.w} height={art.routes.h} alt="" draggable="false" />
@@ -72,6 +74,7 @@ const bar = art.sea.sandbar;
               <span class="visually-hidden">{i + 1} of {ISLANDS.length}: </span>{meta.name}<span class="visually-hidden"> island</span>
             </button>
           </h2>
+          {signs[meta.slug] && <p class="visually-hidden">Signs on this island: {signs[meta.slug].join(', ')}.</p>}
           {art.islands[meta.slug].labels.map((label) => (
             <p class="mark district" style={place(meta.x + label.x, meta.y + label.y)}><span class="district-pill">{label.text}</span></p>
           ))}

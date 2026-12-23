@@ -44,6 +44,7 @@
   box-shadow: 0 4px 0 var(--shadow); overflow: hidden;
 }
 .panel-top, .panel-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px; }
+.panel-top { flex-wrap: wrap; }
 .panel-top-buttons { display: flex; gap: 8px; }
 .panel-bottom { border-top: 2px solid var(--night-3); }
 .panel-bottom .pill { max-width: 48%; }
@@ -122,13 +123,19 @@ p.small-pill { min-height: 36px; border-color: var(--night-3); color: var(--text
     padding-bottom: env(safe-area-inset-bottom);
   }
   .panel.tall { height: 92dvh; }
-  .stage.has-panel .hud-bottom-left, .stage.has-panel .hud-bottom-right, .stage.has-panel .hud-bottom-centre { display: none; }
+  .stage.has-panel .hud-bottom-right, .stage.has-panel .hud-bottom-centre { display: none; }
+  /* Above the sheet, Quick Version alone (rule 2.2). The tall sheet covers it. */
+  .stage.has-panel .hud-bottom-left { bottom: calc(55dvh + 10px); }
+  .stage.has-panel .hud-bottom-left .pill:not(#quick-link) { display: none; }
+  .stage.has-panel:has(.panel.tall) .hud-bottom-left { display: none; }
   #panel-expand { display: inline-flex; }
   .sheet-handle {
     display: grid; place-items: center; width: 100%; height: 28px; padding: 0; border: 0; background: transparent;
     cursor: grab; touch-action: none;
   }
   .sheet-handle span { width: 56px; height: 6px; border-radius: 3px; background: var(--line); }
+  .sheet-handle:hover span, .sheet-handle:focus-visible span { background: var(--text); width: 72px; }
+  .sheet-handle:active span { background: var(--lamp); }
   .panel-top { padding-top: 2px; }
   .panel { transition: height 220ms var(--ease); }
   .reduced .panel { transition: none; }

@@ -27,7 +27,7 @@ const teams = projects.filter((p) => p.teamShort);
         <ul>
           {list.map((x) => (
             <li>
-              <a href={x.href}><span translate="no">{x.name}</span></a> by {x.by}. Licence: {x.licenceHref ? <a href={x.licenceHref}>{x.licence}</a> : x.licence}.
+              <a href={x.href}><span translate="no">{x.name}</span> ↗</a> by {x.by}. Licence: {x.licenceHref ? <a href={x.licenceHref}>{x.licence}</a> : x.licence}.
             </li>
           ))}
         </ul>
