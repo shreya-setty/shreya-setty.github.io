@@ -1,0 +1,11 @@
+---
+import CaseStudy from '../../components/plain/CaseStudy.astro';
+import { projects } from '../../data/content.js';
+
+const p = projects.find((project) => project.slug === 'gallery');
+---
+<CaseStudy slug="gallery" alt="An arcade shooting booth with a striped awning and two rows of round targets.">
+  <h2>Team and my part</h2>
+  <p>{p.team}</p>
+  <p>{p.how}</p>
+</CaseStudy>

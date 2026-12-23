@@ -1,0 +1,19 @@
+---
+// The panel (DESIGN.md 8.1): a non-modal aside. It never traps focus, so the map stays usable.
+---
+<aside class="panel" id="panel" hidden>
+  <button type="button" class="sheet-handle" id="panel-handle" aria-label="Resize panel"><span aria-hidden="true"></span></button>
+  <div class="panel-top">
+    <p class="pill small-pill" id="panel-island"></p>
+    <div class="panel-top-buttons">
+      <button type="button" class="pill small-pill" id="panel-expand" hidden>Expand</button>
+      <button type="button" class="pill small-pill" id="panel-close" aria-label="Close panel">Close <span aria-hidden="true">×</span></button>
+    </div>
+  </div>
+  <div class="panel-scroll" id="panel-content"></div>
+  <div class="panel-bottom">
+    <button type="button" class="pill small-pill" id="panel-prev"><span aria-hidden="true">←</span> <span class="visually-hidden">Previous: </span><span id="panel-prev-name"></span></button>
+    <button type="button" class="pill small-pill" id="panel-next"><span class="visually-hidden">Next: </span><span id="panel-next-name"></span> <span aria-hidden="true">→</span></button>
+  </div>
+</aside>
+<p class="toast" id="toast" hidden></p>

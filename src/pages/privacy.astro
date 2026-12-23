@@ -1,0 +1,54 @@
+---
+// The exact text of docs/LEGAL.md section 3. Change the words there first.
+import Plain from '../layouts/Plain.astro';
+import Placeholder from '../components/Placeholder.astro';
+import Email from '../components/plain/Email.astro';
+import Updated from '../components/plain/Updated.astro';
+import { pages } from '../data/pages.js';
+
+const head = ['What', 'When', 'Why', 'Legal reason', 'Kept for'];
+const rows = [
+  ['Your email address, your message, and your name if you give it', 'When you send the contact form', 'To read and answer your message', 'Your consent', 'Up to 12 months after our last message, then deleted'],
+  ['The same details', 'When you email me directly', 'To read and answer your message', 'My legitimate interest in answering people who write to me', 'Up to 12 months after our last message, then deleted'],
+  ['Technical details such as IP address, browser and the page requested', 'When any page loads', 'To deliver the site and protect it from attacks', 'My legitimate interest in running a secure site', 'Handled by Cloudflare under its own retention periods. I don’t keep a copy'],
+];
+---
+<Plain page={pages.privacy}>
+  <div class="hero"><h1>Privacy Policy</h1></div>
+  <div class="prose policy">
+    <Updated />
+    <p class="lead"><strong>In short:</strong> you can look around without telling me who you are. If you write to me, I use your details to reply. I don’t sell data, show adverts or track you across websites.</p>
+
+    <h2>Who is responsible</h2>
+    <p>This site is run by Shreya Setty, an individual in Dublin, Ireland. I am the data controller. Contact: <Email />.</p>
+
+    <h2>What I collect, and why</h2>
+    <table class="stack">
+      <thead><tr>{head.map((h) => (<th scope="col">{h}</th>))}</tr></thead>
+      <tbody>
+        {rows.map((row) => (<tr>{row.map((cell, i) => (<td data-label={head[i]}>{cell}</td>))}</tr>))}
+      </tbody>
+    </table>
+    <p>The contact form briefly uses your IP address to limit repeated messages. I don’t store it with your message.</p>
+    <p>You don’t have to give me anything. Without an email address, I can’t reply.</p>
+    <p>Please don’t send sensitive information, such as health details or ID numbers.</p>
+
+    <h2>Who else handles it</h2>
+    <ul>
+      <li><strong>Cloudflare</strong> hosts this site, runs the contact form and delivers the message to my inbox.</li>
+      <li><strong><Placeholder text="[SHREYA: email provider]" /></strong> provides my email inbox.</li>
+    </ul>
+    <p>They may handle data outside the European Economic Area. <Placeholder text="[SHREYA: confirm each provider’s transfer safeguard, such as an adequacy decision or standard contractual clauses, and link to it]" /></p>
+    <p>I would share information if the law required it. I don’t sell it or use it for advertising, and I don’t use it to make automated decisions about you.</p>
+
+    <h2>Your rights</h2>
+    <p>You can ask me for a copy of your data, or ask me to correct it, delete it, limit how I use it, or give it to you in a portable form. You can object to uses based on legitimate interest. You can withdraw consent at any time, which doesn’t affect what happened before. Email me, and I will answer within one month.</p>
+    <p>You can also complain to the Data Protection Commission: <a href="https://www.dataprotection.ie/en/contact/how-contact-us">dataprotection.ie</a>, 6 Pembroke Row, Dublin 2, D02 X963, Ireland. If you live elsewhere in the EEA, you can contact your own authority.</p>
+
+    <h2>Children</h2>
+    <p>This site is meant for people looking at my work. It isn’t aimed at children, and I don’t knowingly collect their details.</p>
+
+    <h2>Links and changes</h2>
+    <p>Sites I link to have their own policies. If this policy changes, I will update this page and its date.</p>
+  </div>
+</Plain>

@@ -1,0 +1,27 @@
+# Shreya Setty
+
+> Portfolio of Shreya Setty: XR, graphics and computer vision. MSc Augmented & Virtual Reality at Trinity College Dublin. Looking for XR, graphics and vision internships for 2027.
+
+Personal portfolio of an individual in Dublin, Ireland.
+
+## Pages
+- [Quick Version](/info/): projects, experience, education, skills, leadership and contact details on one page
+- [Contact](/contact/): email address and profile links
+
+## Projects
+- [Robust Few-Shot Gaussian Splatting](/work/splats/): two-person research project. Mean PSNR rose by 1.5 dB on noisy and 2.6 dB on low-light images. Python, PyTorch, OpenCV.
+- [Celestial Constellation Harbour](/work/harbour/): an interactive harbour in space where animated cranes rearrange a constellation. C++, OpenGL, GLSL.
+- [TCD Shooting Gallery](/work/gallery/): a first-person game with simulated ballistics, made by a four-person team. Unreal Engine 5, Blueprints, Python.
+
+## Elsewhere
+- [GitHub](https://github.com/shreya-setty)
+- [LinkedIn](https://www.linkedin.com/in/shreya-setty-09710b254)
+- Email: settys@tcd.ie
+
+## Optional
+- [Privacy Policy](/privacy/)
+- [Cookie Policy](/cookies/)
+- [Terms and Conditions](/terms/)
+- [Refund Policy](/refunds/)
+- [Accessibility](/accessibility/)
+- [Credits](/credits/)

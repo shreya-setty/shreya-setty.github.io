@@ -1,0 +1,44 @@
+---
+// docs/LEGAL.md section 6.4. Names and licences were read from each package's own files.
+import Plain from '../layouts/Plain.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { projects } from '../data/content.js';
+import { pages } from '../data/pages.js';
+
+const fonts = [
+  { name: 'Bricolage Grotesque', by: 'The Bricolage Grotesque Project Authors', href: 'https://github.com/ateliertriay/bricolage', licence: 'SIL Open Font License 1.1' },
+  { name: 'Atkinson Hyperlegible Next', by: 'The Atkinson Hyperlegible Next Project Authors', href: 'https://github.com/googlefonts/atkinson-hyperlegible-next', licence: 'SIL Open Font License 1.1' },
+];
+const software = [
+  { name: 'GSAP', by: 'GreenSock', href: 'https://gsap.com', licence: 'GreenSock’s own Standard License, not an open-source one', licenceHref: 'https://gsap.com/standard-license' },
+  { name: 'Astro', by: 'withastro', href: 'https://astro.build', licence: 'MIT' },
+  { name: '@astrojs/sitemap', by: 'withastro', href: 'https://docs.astro.build/en/guides/integrations-guide/sitemap/', licence: 'MIT' },
+  { name: 'sharp', by: 'Lovell Fuller', href: 'https://sharp.pixelplumbing.com', licence: 'Apache-2.0' },
+];
+const groups = [['Fonts', fonts], ['Software', software]];
+const teams = projects.filter((p) => p.teamShort);
+---
+<Plain page={pages.credits}>
+  <div class="hero"><h1>Credits</h1></div>
+  <div class="prose policy">
+    {groups.map(([title, list]) => (
+      <Fragment>
+        <h2>{title}</h2>
+        <ul>
+          {list.map((x) => (
+            <li>
+              <a href={x.href}><span translate="no">{x.name}</span> ↗</a> by {x.by}. Licence: {x.licenceHref ? <a href={x.licenceHref}>{x.licence}</a> : x.licence}.
+            </li>
+          ))}
+        </ul>
+      </Fragment>
+    ))}
+    <h2>Drawings</h2>
+    <p>The drawings, the pixel letters, the icons and the sharing picture are original to this site.</p>
+    <p><Placeholder text="[SHREYA: how to credit the drawings, which the asset record lists as made by Claude Fable from DESIGN.md]" /></p>
+    <p>This site uses no sounds, 3D models, photos or datasets.</p>
+    <h2>Team projects</h2>
+    <ul>{teams.map((p) => (<li>{p.title}: {p.teamShort}.</li>))}</ul>
+    <p><Placeholder text="[SHREYA: teammates who agreed to be named]" /></p>
+  </div>
+</Plain>

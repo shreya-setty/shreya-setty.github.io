@@ -1,0 +1,30 @@
+---
+// Corner controls. Every icon has a visible text label (DESIGN.md 8.4).
+import { profile, ui } from '../data/content.js';
+---
+<div class="phone-bar" aria-hidden="true"></div>
+<div class="hud hud-bottom-left">
+  <button type="button" class="pill phone-only" id="islands-button">Islands</button>
+  <a class="pill" href="/info/" id="quick-link">{ui.quickShort}</a>
+  <a class="pill" href={profile.resumeHref}>{ui.resume}</a>
+</div>
+<div class="hud hud-top-left">
+  <button type="button" class="pill" id="take-off" translate="no" aria-label={`${profile.name}: back to the headset`}>{profile.name}</button>
+</div>
+<div class="hud hud-top-right">
+  <a class="pill" href="/info/" id="menu-button"><span class="upper">Menu</span> <span aria-hidden="true">=</span></a>
+</div>
+<div class="hud hud-top-centre" id="island-bar" hidden>
+  <p class="pill heading-pill"><span id="island-name"></span></p>
+  <button type="button" class="pill" id="back-to-map">Back to Map <span aria-hidden="true">×</span></button>
+</div>
+<div class="hud hud-bottom-centre" id="island-steps" hidden>
+  <button type="button" class="pill" id="prev-island"><span aria-hidden="true">←</span> Previous Island</button>
+  <button type="button" class="pill" id="next-island">Next Island <span aria-hidden="true">→</span></button>
+</div>
+<div class="hud hud-bottom-right" role="group" aria-label="Map zoom">
+  <button type="button" class="tool" id="zoom-in"><span class="glyph" aria-hidden="true">+</span><span class="tool-label">Zoom in</span></button>
+  <button type="button" class="tool" id="zoom-out"><span class="glyph" aria-hidden="true">−</span><span class="tool-label">Zoom out</span></button>
+  <button type="button" class="tool" id="zoom-fit"><span class="glyph" aria-hidden="true">▢</span><span class="tool-label">Whole map</span></button>
+</div>
+<p class="visually-hidden" id="announce" aria-live="polite"></p>

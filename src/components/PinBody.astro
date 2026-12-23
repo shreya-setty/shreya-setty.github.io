@@ -1,0 +1,69 @@
+---
+// The inside of one pin's panel (DESIGN.md 8.1). It is written once here, in the page's
+// HTML, and moved into the panel when its pin is opened, so there is one copy of the text.
+import Placeholder from './Placeholder.astro';
+import { DENOISE, denoiseDots } from '../data/denoise.js';
+import { profile, projects, ui } from '../data/content.js';
+
+const { pin, shot, island } = Astro.props;
+const dots = pin.slider ? denoiseDots() : [];
+const measured = pin.slider ? projects.find((p) => p.item === pin.item)?.measured : null;
+const c = DENOISE.cell;
+---
+<div class="pin-body" data-island-name={island}>
+  {pin.slider ? (
+    <div class="shot denoise" data-denoise>
+      <svg viewBox={`0 0 ${DENOISE.cols * c} ${DENOISE.rows * c}`} role="img" aria-label="A vase of flowers and two pieces of fruit, drawn as dots. The slider moves them from scattered and dull to clean and bright." shape-rendering="crispEdges">
+        {dots.map((d) => (
+          <rect x={d.nx * c} y={d.ny * c} width={c} height={c} fill={d.nc} data-c={`${d.cx * c},${d.cy * c},${d.cc}`} data-n={`${d.nx * c},${d.ny * c},${d.nc}`} />
+        ))}
+      </svg>
+    </div>
+  ) : shot ? (
+    <div class="shot"><img class="pixel" src={shot.src} width={shot.w} height={shot.h} alt={`Drawing: ${pin.title}`} loading="lazy" /></div>
+  ) : null}
+  {pin.kicker && <p class="kicker">{pin.kicker}</p>}
+  <h3 class="panel-title" tabindex="-1">{pin.title}</h3>
+  {pin.paras.map((text) => <p>{text}</p>)}
+  {pin.sign && <p class="board-row">{pin.sign}</p>}
+  {pin.email && <p><a class="text-link" href={`mailto:${pin.email}`}>{pin.email}</a></p>}
+  {pin.slider && (
+    <div class="slider">
+      <label for={`denoise-${pin.item}`}>{ui.sliderLabel}</label>
+      <input type="range" id={`denoise-${pin.item}`} min="0" max="100" step="5" value="0" data-denoise-input />
+      <p class="fixed-result">{measured}</p>
+      <p class="soft small">{ui.sliderNote}</p>
+    </div>
+  )}
+  {pin.stats && (
+    <dl class="panel-stats">
+      {pin.stats.map((s) => (<div><dt>{s.label}</dt><dd>{s.value}</dd></div>))}
+    </dl>
+  )}
+  {pin.list && (
+    <ul class="panel-list" aria-label={pin.list.label}>
+      {pin.list.items.map((item) => <li>{item}</li>)}
+    </ul>
+  )}
+  {pin.groups && pin.groups.map((group) => (
+    <div class="panel-group">
+      <h4>{group.group}</h4>
+      <p>{group.items.join(' · ')}</p>
+    </div>
+  ))}
+  {pin.pageLinks && (
+    <ul class="panel-list plain">
+      {pin.pageLinks.map((link) => <li><a class="text-link" href={link.href}>{link.label}</a></li>)}
+    </ul>
+  )}
+  {pin.tags && <p class="tags">{pin.tags.join(' · ')}</p>}
+  {pin.open.map((text) => <p><Placeholder text={text} /></p>)}
+  {(pin.primary || pin.links) && (
+    <div class="panel-actions">
+      {pin.primary && <a class="btn" href={pin.primary.href}>{pin.primary.label}</a>}
+      {pin.links && pin.links.map((link) => (
+        <a class="pill" href={link.href} rel={link.external ? 'noopener' : undefined}>{link.label}</a>
+      ))}
+    </div>
+  )}
+</div>

@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import World from '../components/World.astro';
+import Controls from '../components/Controls.astro';
+import Panel from '../components/Panel.astro';
+import Intro from '../components/Intro.astro';
+import Menu from '../components/Menu.astro';
+import '../styles/world.css';
+import '../styles/panel.css';
+import '../styles/intro.css';
+import '../styles/movers.css';
+import '../styles/menu.css';
+import '../styles/nojs.css';
+import art from '../data/art.json';
+import { pages } from '../data/pages.js';
+import { profile } from '../data/content.js';
+import { ISLANDS } from '../data/islands.js';
+---
+<Base page={pages.home} skipTo="#map" bodyClass="home">
+  <script is:inline src="/js-on.js" slot="head"></script>
+  <link rel="preload" as="image" href={art.tiles.sea.src} slot="head" />
+  <link rel="preload" as="image" href={art.headset.visor.src} slot="head" />
+  <main id="main" class="stage">
+    <h1 class="visually-hidden" tabindex="-1">{profile.heading}</h1>
+    <img class="overview" src={art.overview.src} width={art.overview.w} height={art.overview.h} loading="lazy" decoding="async"
+      alt={`A pixel-art map of a dark sea with eight islands: ${ISLANDS.map((i) => i.name).join(', ')}.`} />
+    <Controls />
+    <World />
+    <Panel />
+    <Intro />
+    <Menu />
+  </main>
+  <script>
+    import '../scripts/main.js';
+  </script>
+</Base>

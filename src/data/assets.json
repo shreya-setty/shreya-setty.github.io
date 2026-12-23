@@ -1,0 +1,274 @@
+[
+  {
+    "file": "src/art/draw.js",
+    "what": "Drawing helpers",
+    "madeBy": "Claude Fable, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/people.js",
+    "what": "Small people in eight poses",
+    "madeBy": "Claude Fable, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/nature.js",
+    "what": "Trees, bushes, pond, rocks, planter",
+    "madeBy": "Claude Fable, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/props.js",
+    "what": "Lamp, bench, bike, crates, bin, cart, flag, table, board, bunting",
+    "madeBy": "Claude Fable, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/buildings.js",
+    "what": "House, shop, tower, block, stall",
+    "madeBy": "Claude Fable, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/sea.js",
+    "what": "Ferry, sailing boat, rowing boat, tug, buoy, wave",
+    "madeBy": "Claude Fable, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/sky.js",
+    "what": "Clouds, birds, gull, blimp, balloon, satellite, paper plane",
+    "madeBy": "Claude Fable, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/headset.js",
+    "what": "The headset with its lens peek and stickers",
+    "madeBy": "Claude Fable, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/about.js",
+    "what": "About drawings",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/contact.js",
+    "what": "Contact drawings",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/earlier.js",
+    "what": "Earlier drawings",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/education.js",
+    "what": "Education drawings",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/experience.js",
+    "what": "Experience drawings",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/island.js",
+    "what": "Island shapes",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/leadership.js",
+    "what": "Leadership drawings",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/letters.js",
+    "what": "Pixel letters for words on signs",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/projects.js",
+    "what": "Projects drawings",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/sheets.js",
+    "what": "Contact sheets",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/skills.js",
+    "what": "Skills drawings",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/world.js",
+    "what": "Sea and sky sprites list",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/islands/about.js",
+    "what": "About island",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/islands/contact.js",
+    "what": "Contact island",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/islands/earlier.js",
+    "what": "Earlier island",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/islands/education.js",
+    "what": "Education island",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/islands/experience.js",
+    "what": "Experience island",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/islands/leadership.js",
+    "what": "Leadership island",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/islands/projects.js",
+    "what": "Projects island",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/islands/skills.js",
+    "what": "Skills island",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "public/og.png",
+    "what": "Sharing picture, composed from the headset sprite",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "public/icon.svg",
+    "what": "Icon: the headset",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "public/favicon.ico",
+    "what": "Icon: the headset",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "public/apple-touch-icon.png",
+    "what": "Icon: the headset",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2",
+    "what": "Font: Bricolage Grotesque, latin subset",
+    "madeBy": "The Bricolage Grotesque Project Authors, https://github.com/ateliertriay/bricolage",
+    "date": "2026-12-23",
+    "licence": "SIL Open Font License 1.1",
+    "creditNeeded": true
+  },
+  {
+    "file": "node_modules/@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2",
+    "what": "Font: Atkinson Hyperlegible Next, latin subset",
+    "madeBy": "The Atkinson Hyperlegible Next Project Authors, https://github.com/googlefonts/atkinson-hyperlegible-next",
+    "date": "2026-12-23",
+    "licence": "SIL Open Font License 1.1",
+    "creditNeeded": true
+  }
+]

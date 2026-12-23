@@ -1,0 +1,54 @@
+---
+// The loader (DESIGN.md 4.1) and the headset screen (4.2, 6.1). Both need JavaScript;
+// without it they are never shown and the page is the plain map and its lists.
+import art from '../data/art.json';
+import { ui } from '../data/content.js';
+
+const h = art.headset;
+const pct = (v, of) => `${((v / of) * 100).toFixed(3)}%`;
+const lens = ([cx, cy]) => `left:${pct(cx - h.r, h.w)};top:${pct(cy - h.r, h.h)};width:${pct(h.r * 2, h.w)};height:${pct(h.r * 2, h.h)}`;
+const peeks = (side) => h.peek.filter((p) => p.lens === side);
+const inLens = (p) => `left:${pct(h.r + p.x, h.r * 2)};top:${pct(h.r + p.y, h.r * 2)};width:${pct(p.w, h.r * 2)}`;
+const tile = `background-image:url(${art.tiles.sea.src})`;
+---
+<section class="headset-screen" id="headset-screen" aria-label="The headset" hidden>
+  <div class="headset-move" id="headset-move">
+    <div class="headset-tilt" id="headset-tilt">
+      <div class="headset" id="headset" role="img" aria-label="A cartoon VR headset. Put it on to enter Shreya’s world." style={`aspect-ratio:${h.w}/${h.h}`}>
+        <span class="headset-shadow"></span>
+        <img class="layer strap" src={h.strap.src} width={h.w} height={h.h} alt="" fetchpriority="high" />
+        {[['L', h.lensL], ['R', h.lensR]].map(([side, at]) => (
+          <span class="lens" data-lens={side} style={`${lens(at)};${tile}`}>
+            {peeks(side).map((p, n) => (
+              <img class="peek" src={p.src} width={p.w} height={p.h} alt="" style={`${inLens(p)};--n:${n}`} />
+            ))}
+          </span>
+        ))}
+        <img class="layer" src={h.visor.src} width={h.w} height={h.h} alt="" fetchpriority="high" />
+        <img class="layer dark" id="headset-dark" src={h.dark.src} width={h.w} height={h.h} alt="" />
+        <span class="lens merge" data-merge="L" style={`${lens(h.lensL)};${tile}`}></span>
+        <span class="lens merge" data-merge="R" style={`${lens(h.lensR)};${tile}`}></span>
+      </div>
+    </div>
+  </div>
+  <button type="button" class="btn put-on" id="put-on">{ui.putOn}</button>
+</section>
+
+<div class="loader" id="loader">
+  <p class="loader-title">
+    <span class="visually-hidden">{ui.loader}</span>
+    <span aria-hidden="true" id="loader-letters">{ui.loader}</span>
+  </p>
+  <div class="loader-foot">
+    <div>
+      <p class="loader-count" id="loader-count" aria-hidden="true">0%</p>
+      <p class="loader-slow" id="loader-slow" hidden>{ui.slowLoad}</p>
+    </div>
+    <div class="loader-actions">
+      <button type="button" class="pill" id="skip-intro">{ui.skip}</button>
+      <a class="pill" href="/info/">{ui.quick}</a>
+    </div>
+  </div>
+  <p class="visually-hidden" role="status" id="loader-status"></p>
+</div>
+<p class="hint" id="hint" hidden>{ui.hint}</p>

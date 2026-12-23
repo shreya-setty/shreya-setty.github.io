@@ -1,0 +1,6 @@
+---
+// The dashed box for a fact only Shreya can supply. DESIGN.md section 15.
+// Impossible to miss in a preview; `npm run check:content` fails while any remain.
+const { text, id } = Astro.props;
+---
+<span class="open-item" id={id}>{text}</span>

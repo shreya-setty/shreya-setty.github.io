@@ -1,0 +1,19 @@
+---
+// The exact text of docs/LEGAL.md section 6.3. The bracketed parts are Shreya's to fill in
+// after real testing, so they are placeholders that block launch.
+import Plain from '../layouts/Plain.astro';
+import Placeholder from '../components/Placeholder.astro';
+import Email from '../components/plain/Email.astro';
+import Updated from '../components/plain/Updated.astro';
+import { pages } from '../data/pages.js';
+---
+<Plain page={pages.accessibility}>
+  <div class="hero"><h1>Accessibility</h1></div>
+  <div class="prose policy">
+    <Updated />
+    <p>I want everyone to be able to use this site. It is designed to meet WCAG 2.2 level AA. It was tested with <Placeholder text="[SHREYA: what was really tested, for example keyboard, NVDA with Firefox, 200% text size]" /> on <Placeholder text="[SHREYA: date of that test]" />.</p>
+    <p>You can turn off movement in your device settings, and the site will follow. A plain version of everything is on the <a href="/info/">Quick Version</a> page.</p>
+    <p><strong>Known problems:</strong> <Placeholder text="[SHREYA: known problems, listed honestly, or “None that I know of.”]" /></p>
+    <p>If something doesn’t work for you, email <Email />. I will try to fix it, or send you the information another way.</p>
+  </div>
+</Plain>

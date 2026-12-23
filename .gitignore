@@ -5,3 +5,7 @@ dist
 .env
 .env.*
 .dev.vars*
+test-results
+playwright-report
+public/art/
+src/data/art.json

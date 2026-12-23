@@ -1,0 +1,137 @@
+/* Moving parts of the islands. Each sprite has its pivot as transform-origin, a seeded
+   delay (--d) and a seeded period (--t) set in World.astro, so nothing moves in step.
+   Distances are in world units. Pixel art moves in steps where that reads better. */
+.mover.blink { animation: blink var(--t, 4s) steps(1) var(--d, 0s) infinite; }
+.mover.roll { animation: roll 4s ease-in-out var(--d, 0s) infinite alternate; }
+.mover.roll.back { animation-direction: alternate-reverse; }
+.mover.point { animation: point 3s ease-in-out var(--d, 0s) infinite alternate; }
+.mover.wave { animation: wave 6s ease-in-out infinite; }
+.mover.toggle { opacity: 0; animation: toggle 12s steps(1) infinite; }
+.mover.pulse { animation: pulse 1.5s steps(3) var(--d, 0s) infinite alternate; }
+.mover.wire { animation: bob2 4s ease-in-out var(--d, 0s) infinite alternate; }
+.mover.printhead { animation: slide12 2s steps(8) var(--d, 0s) infinite alternate; }
+.mover.barrier { transition: transform 600ms var(--ease); }
+.mover.barrier.up { transform: rotate(-80deg); }
+.mover.bob { animation: bob3 3s ease-in-out var(--d, 0s) infinite alternate; }
+.mover.loop { animation: loop-x 6s ease-in-out infinite alternate, loop-y 6s ease-in-out -3s infinite alternate; }
+.mover.flutter { animation: flutter 1.5s steps(2) var(--d, 0s) infinite alternate; }
+.mover.pour { opacity: 0; }
+.mover.pour.on { opacity: 1; }
+.mover.steam { animation: steam 3s linear var(--d, 0s) infinite; }
+.mover.steam.late { animation-delay: -1.5s; }
+.mover.spin { animation: spin 4s steps(16) infinite; }
+.mover.lengths { animation: lengths 8s linear infinite; }
+.mover.ride { animation: ride 6s ease-in-out var(--d, 0s) infinite alternate; }
+.mover.sway { animation: sway20 2.4s ease-in-out infinite alternate; }
+.mover.tail { animation: tail var(--t, 5s) ease-in-out var(--d, 0s) infinite; }
+.mover.bell { animation: bell 15s ease-in-out var(--d, 0s) infinite; }
+.mover.page-turn { animation: page-turn 6s ease-in-out var(--d, 0s) infinite; }
+.mover.paddle { animation: paddle var(--t, 5s) ease-in-out var(--d, 0s) infinite alternate; }
+.mover.lift { animation: lift 4s ease-in-out infinite; }
+.mover.cradle { transition: transform 300ms ease-in-out; }
+
+@keyframes blink { 0%, 55% { opacity: 1; } 60%, 100% { opacity: 0.25; } }
+@keyframes roll { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
+@keyframes point { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+@keyframes wave { 0%, 12%, 100% { transform: rotate(0); } 3%, 9% { transform: rotate(10deg); } 6% { transform: rotate(-4deg); } }
+@keyframes toggle { 0%, 3% { opacity: 0; } 4%, 53% { opacity: 1; } 54%, 100% { opacity: 0; } }
+@keyframes pulse { from { opacity: 1; } to { opacity: 0.3; transform: translateX(4px); } }
+@keyframes bob2 { from { transform: translateY(0); } to { transform: translateY(2px); } }
+@keyframes bob3 { from { transform: translateY(-2px); } to { transform: translateY(2px); } }
+@keyframes slide12 { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
+@keyframes loop-x { from { translate: -45px 0; } to { translate: 45px 0; } }
+@keyframes loop-y { from { transform: translateY(-20px); } to { transform: translateY(20px); } }
+@keyframes flutter { from { transform: scaleY(1); } to { transform: scaleY(1.12); } }
+@keyframes steam { from { transform: translateY(0); opacity: 0.85; } to { transform: translateY(-24px); opacity: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes lengths {
+  0% { transform: translateX(-36px) scaleX(1); } 49.9% { transform: translateX(36px) scaleX(1); }
+  50% { transform: translateX(36px) scaleX(-1); } 100% { transform: translateX(-36px) scaleX(-1); }
+}
+@keyframes ride { from { transform: translate(-18px, 6px); } to { transform: translate(18px, -6px); } }
+@keyframes sway20 { from { transform: rotate(-20deg); } to { transform: rotate(20deg); } }
+@keyframes tail { 0%, 78%, 100% { transform: rotate(0); } 84% { transform: rotate(15deg); } 92% { transform: rotate(-15deg); } }
+@keyframes bell { 0%, 12%, 100% { transform: rotate(0); } 2%, 6%, 10% { transform: rotate(15deg); } 4%, 8% { transform: rotate(-15deg); } }
+@keyframes page-turn { 0%, 80%, 100% { transform: scaleX(1); } 90% { transform: scaleX(-1); } }
+@keyframes paddle { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
+@keyframes lift { 0%, 40%, 100% { transform: translateY(0); } 55%, 85% { transform: translateY(-12px); } }
+
+/* Idle loops only run on the island you are looking at, and never under reduced motion. */
+.isle-art-idle .mover { animation-play-state: paused; }
+.paused .mover, .reduced .mover { animation: none; }
+
+/* ---- Sea and sky life (DESIGN.md section 7) ---- */
+.sea-life { position: absolute; left: 3000px; top: 3000px; }
+.sea-life > *, .sky > * { position: absolute; }
+.life.fade { animation: fade var(--t, 6s) ease-in-out var(--d, 0s) infinite alternate; }
+.life.bob { animation: bob3 3s ease-in-out var(--d, 0s) infinite alternate; }
+.life.ferry { animation: ferry var(--t, 60s) linear var(--d, 0s) infinite; }
+.life.drift { animation: drift-x var(--t, 30s) ease-in-out var(--d, 0s) infinite alternate, drift-y var(--t, 30s) ease-in-out calc(var(--d, 0s) - var(--t, 30s) / 2) infinite alternate; }
+.life.jump { animation: jump var(--t, 10s) ease-in-out var(--d, 0s) infinite; }
+.life.breach { animation: breach 30s ease-in-out infinite; }
+.life.cloud { animation: cloud var(--t, 300s) linear var(--d, 0s) infinite; transition: opacity 300ms ease; }
+.map.near .life.cloud { opacity: 0.3; }
+.life.circle { animation: drift-x var(--t, 18s) ease-in-out var(--d, 0s) infinite alternate, drift-y var(--t, 18s) ease-in-out calc(var(--d, 0s) - var(--t, 18s) / 2) infinite alternate; }
+.life.cross { animation: cross 40s linear infinite; }
+.life.rise { animation: rise 11s ease-in-out infinite alternate; }
+.life.orbit { animation: orbit 90s linear infinite alternate; }
+.life.mail { animation: mail var(--t, 24s) ease-in-out var(--d, 0s) infinite; }
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ferry {
+  0%, 4% { transform: translate(0, 0) scaleX(var(--f, 1)); }
+  46%, 49.9% { transform: translate(var(--dx), var(--dy)) scaleX(var(--f, 1)); }
+  50%, 54% { transform: translate(var(--dx), var(--dy)) scaleX(calc(var(--f, 1) * -1)); }
+  96%, 99.9% { transform: translate(0, 0) scaleX(calc(var(--f, 1) * -1)); }
+  100% { transform: translate(0, 0) scaleX(var(--f, 1)); }
+}
+@keyframes drift-x { from { translate: calc(var(--r, 40px) * -1) 0; } to { translate: var(--r, 40px) 0; } }
+@keyframes drift-y { from { transform: translateY(calc(var(--r, 40px) * -0.45)); } to { transform: translateY(calc(var(--r, 40px) * 0.45)); } }
+@keyframes jump {
+  0%, 86%, 100% { transform: translateY(6px) rotate(0); opacity: 0; }
+  88% { transform: translateY(0) rotate(-40deg); opacity: 1; }
+  93% { transform: translate(15px, -24px) rotate(0); opacity: 1; }
+  98% { transform: translate(30px, 0) rotate(50deg); opacity: 1; }
+}
+@keyframes breach {
+  0%, 82%, 100% { transform: translateY(24px); opacity: 0; }
+  86%, 94% { transform: translateY(0); opacity: 1; }
+  90% { transform: translateY(-6px) rotate(6deg); opacity: 1; }
+}
+@keyframes cloud { from { transform: translateX(0); } to { transform: translateX(var(--w)); } }
+@keyframes cross { from { transform: translateX(0); } to { transform: translateX(var(--w)); } }
+@keyframes rise { from { transform: translateY(18px); } to { transform: translateY(-30px); } }
+@keyframes orbit { from { transform: translateX(0); } to { transform: translateX(var(--w)); } }
+@keyframes mail {
+  0% { transform: translate(0, 0) scaleX(var(--f, 1)); opacity: 0; }
+  4% { opacity: 1; }
+  40% { transform: translate(calc(var(--dx) * 0.5), calc(var(--dy) * 0.5 - 90px)) scaleX(var(--f, 1)); opacity: 1; }
+  76% { transform: translate(var(--dx), var(--dy)) scaleX(var(--f, 1)); opacity: 1; }
+  80%, 100% { transform: translate(var(--dx), var(--dy)) scaleX(var(--f, 1)); opacity: 0; }
+}
+.paused .life, .reduced .life { animation: none; }
+/* Still versions: things that are normally only glimpsed stay hidden when nothing moves. */
+.paused .life.jump, .reduced .life.jump, .paused .life.breach, .reduced .life.breach, .paused .life.mail, .reduced .life.mail { opacity: 0; }
+.reduced .life.cloud, .paused .life.cloud { transform: translateX(calc(var(--w) * var(--p, 0.5))); }
+
+/* The Small Print sandbar: a pin that is always shown and unfolds its links in place. */
+.pin.sandbar-pin { display: block; }
+.pin.sandbar-pin > nav { display: none; }
+.pin.sandbar-pin[open] > nav {
+  display: block; position: absolute; left: 50%; bottom: calc(100% + 12px); transform: translateX(-50%);
+  min-width: 180px; padding: 12px 16px; background: var(--night-2); border: 2.5px solid var(--line); border-radius: 14px;
+  box-shadow: 0 4px 0 var(--shadow);
+}
+.sandbar-list ul { list-style: none; margin: 0; padding: 0; }
+.sandbar-list li + li { margin-top: 4px; }
+.sandbar-list a { display: block; padding: 6px 0; min-height: 32px; font-weight: 700; }
+.js .stage[data-state="island"] .sandbar-pin, .js .stage[data-state="panel"] .sandbar-pin { display: none; }
+
+/* Budgets (DESIGN.md 9.3, 11.8): islands off screen are not drawn; far out, only the big
+   movers keep going (boats, clouds, train, cranes, lighthouse beams). */
+.island-art.off { display: none; }
+.map.far .mover:not(.swing):not(.sweep):not(.train), .map.far .life.fade, .map.far .life.bob,
+.map.far .life.jump, .map.far .life.circle { animation-play-state: paused; }
+
+/* A knocked-down target stays down, also when nothing else moves. */
+.reduced .mover.target.hit, .paused .mover.target.hit { transform: scaleY(0.08); }

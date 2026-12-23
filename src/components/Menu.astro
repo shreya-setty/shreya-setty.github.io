@@ -1,0 +1,68 @@
+---
+// The menu (DESIGN.md 8.3): a modal dialog with search, the islands, recently viewed
+// pins, the pages and Pause animations. Without JavaScript the MENU pill is a link to
+// the Quick Version, which lists everything.
+import { ISLANDS } from '../data/islands.js';
+import { profile, projects, smallPrint, ui } from '../data/content.js';
+import { searchIndex } from '../data/search-index.js';
+
+const index = JSON.stringify(searchIndex());
+const tries = ['projects', 'coffee', 'resume'];
+---
+<dialog class="menu" id="menu" aria-labelledby="menu-title">
+  <div class="menu-top">
+    <h2 id="menu-title" class="menu-title">Menu</h2>
+    <button type="button" class="pill menu-close" id="menu-close" aria-label="Close menu">Close <span aria-hidden="true">×</span></button>
+  </div>
+  <div class="menu-body">
+    <form class="menu-search" id="menu-search" role="search" data-index={index}>
+      <label for="search-input">Search the map</label>
+      <input type="search" id="search-input" name="q" autocomplete="off" spellcheck="false" enterkeyhint="search"
+        role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" />
+      <p class="visually-hidden" id="search-count" role="status"></p>
+      <ul class="search-results" id="search-results" role="listbox" aria-label="Results" hidden></ul>
+      <div class="search-empty" id="search-empty" hidden>
+        <p>{ui.searchEmpty}</p>
+        <p class="search-tries">
+          {tries.map((word) => <button type="button" class="pill" data-try={word}>{word}</button>)}
+        </p>
+      </div>
+    </form>
+
+    <nav class="menu-islands" aria-label="Islands">
+      <ol>
+        {ISLANDS.map((island, n) => (
+          <li>
+            <a href={`/?island=${island.slug}`} data-menu-island={island.slug}>
+              <span class="num">{String(n + 1).padStart(2, '0')}</span>
+              <span class="word">{island.name}</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <section class="menu-recent" id="menu-recent" aria-labelledby="recent-title" hidden>
+      <h3 id="recent-title">Recently viewed</h3>
+      <ul id="recent-list"></ul>
+    </section>
+
+    <div class="menu-foot">
+      <nav aria-labelledby="pages-title">
+        <h3 id="pages-title">Pages</h3>
+        <ul class="menu-pages">
+          <li><a href="/info/">{ui.quick}</a></li>
+          {projects.map((p) => <li><a href={p.caseHref}>{p.caseButton.replace(/^Read the /, '')}</a></li>)}
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href={profile.resumeHref}>{ui.resume}</a></li>
+          {smallPrint.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+        </ul>
+      </nav>
+      <div>
+        <h3>Motion</h3>
+        <button type="button" class="pill" id="pause-animations" aria-pressed="false">Pause animations</button>
+      </div>
+    </div>
+  </div>
+</dialog>

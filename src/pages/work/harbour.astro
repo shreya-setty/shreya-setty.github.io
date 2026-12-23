@@ -1,0 +1,10 @@
+---
+import CaseStudy from '../../components/plain/CaseStudy.astro';
+import { projects } from '../../data/content.js';
+
+const p = projects.find((project) => project.slug === 'harbour');
+---
+<CaseStudy slug="harbour" alt="A tall red crane lifting a glowing star.">
+  <h2>How it worked</h2>
+  <p>{p.how}</p>
+</CaseStudy>

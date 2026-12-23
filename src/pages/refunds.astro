@@ -1,0 +1,15 @@
+---
+// The exact text of docs/LEGAL.md section 6.2.
+import Plain from '../layouts/Plain.astro';
+import Email from '../components/plain/Email.astro';
+import Updated from '../components/plain/Updated.astro';
+import { pages } from '../data/pages.js';
+---
+<Plain page={pages.refunds}>
+  <div class="hero"><h1>Refund Policy</h1></div>
+  <div class="prose policy">
+    <Updated />
+    <p>Nothing is sold on this website, and it doesn’t take payments, so there is nothing to refund. If someone has asked you for money in my name through this site, please don’t pay, and tell me at <Email />.</p>
+    <p>If I ever sell something here, I will publish full prices, delivery details, cancellation rights and refund terms before taking any order.</p>
+  </div>
+</Plain>

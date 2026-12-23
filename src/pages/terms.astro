@@ -1,0 +1,22 @@
+---
+// The exact text of docs/LEGAL.md section 6.1.
+import Plain from '../layouts/Plain.astro';
+import Email from '../components/plain/Email.astro';
+import Updated from '../components/plain/Updated.astro';
+import { pages } from '../data/pages.js';
+---
+<Plain page={pages.terms}>
+  <div class="hero"><h1>Terms and Conditions</h1></div>
+  <div class="prose policy">
+    <Updated />
+    <p><strong>About this site.</strong> This is the personal portfolio of Shreya Setty, an individual in Dublin, Ireland. It is not a shop or a company. Contact: <Email />.</p>
+    <p><strong>Using it.</strong> You’re welcome to browse, share links and play. Please don’t try to break it, overload it, or use the contact form for spam or anything unlawful.</p>
+    <p><strong>Who owns what.</strong> Unless the Credits page says otherwise, the writing, drawings and design here belong to me. Team projects also belong to the people who worked on them. Please ask before reusing anything beyond what the law allows. Open-source software keeps its own licence.</p>
+    <p><strong>Other people’s names.</strong> Product, company and artist names belong to their owners. Mentioning them doesn’t mean they are connected with this site or endorse it.</p>
+    <p><strong>Accuracy.</strong> I try to keep everything correct. Project results describe specific tests and may not repeat in other conditions. Nothing here is professional advice.</p>
+    <p><strong>Links.</strong> I don’t control other websites and am not responsible for what they publish.</p>
+    <p><strong>Availability.</strong> The site is free and may change or go offline.</p>
+    <p><strong>Your rights.</strong> Nothing in these terms removes rights or limits responsibility where the law doesn’t allow it.</p>
+    <p><strong>Law.</strong> Irish law applies. If you are a consumer in another country, you keep any protection its law gives you.</p>
+  </div>
+</Plain>
