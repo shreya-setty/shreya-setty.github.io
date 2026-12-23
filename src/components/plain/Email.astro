@@ -1,0 +1,7 @@
+---
+// The contact address inside a policy: the address in use, then the open question
+// about a long-term one (DESIGN.md section 15, item 2; docs/LEGAL.md sections 3 and 6).
+import Placeholder from '../Placeholder.astro';
+import { profile } from '../../data/content.js';
+---
+<a href={`mailto:${profile.email}`}>{profile.email}</a> <Placeholder text={profile.emailOpen} />

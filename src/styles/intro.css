@@ -1,6 +1,6 @@
 /* Loader, headset screen, reveal and hint. DESIGN.md 4.1 to 4.3. */
 .loader, .headset-screen { display: none; }
-.js .loader, .js .headset-screen:not([hidden]) { display: flex; }
+.js .loader, .js .headset-screen:not([hidden]), .js.from-start .headset-screen { display: flex; }
 
 .loader, .headset-screen {
   position: absolute; inset: 0;

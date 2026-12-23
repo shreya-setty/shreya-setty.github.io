@@ -1,12 +1,18 @@
 ---
 import Plain from '../layouts/Plain.astro';
+import art from '../data/art.json';
 import { pages } from '../data/pages.js';
 import { ui } from '../data/content.js';
+
+const boat = art.sea.ferry;
 ---
 <Plain page={pages.notFound}>
-  <h1>Page not found</h1>
-  <div class="prose">
-    <p class="lead">{ui.notFound}</p>
+  <div class="hero lost">
+    <div class="sea-frame">
+      <img class="pixel" src={boat.src} width={boat.w * 2} height={boat.h * 2} alt="A small boat, lost at sea." />
+    </div>
+    <h1>Page not found</h1>
+    <p class="statement">{ui.notFound}</p>
     <div class="actions">
       <a class="btn" href="/">Back to the Map</a>
       <a class="pill" href="/info/">{ui.quickShort}</a>

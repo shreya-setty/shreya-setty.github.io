@@ -73,8 +73,25 @@ export function startApp() {
     const under = islandAt(ISLANDS, cam.x, cam.y);
     if (under) go({ type: 'enter', island: under.slug }, { fly: false });
   });
-  // Clouds thin out when you are close, so they never hide pins (DESIGN.md 7.2).
-  listeners.push((cam) => map.classList.toggle('near', cam.z > 2.5));
+  // Clouds thin out when you are close, so they never hide pins (DESIGN.md 7.2). Far out,
+  // the smallest loops pause so at most about 60 things move at once (9.3).
+  const arts = ISLANDS.map((i) => ({ i, el: world.querySelector(`.island-art[data-art="${i.slug}"]`), off: false }));
+  let lastCull = '';
+  listeners.push((cam) => {
+    map.classList.toggle('near', cam.z > 2.5);
+    map.classList.toggle('far', cam.z < 0.6);
+    // Islands fully off screen are not drawn or animated (11.8). Checked when the camera
+    // has moved a noticeable amount, not on every frame.
+    const key = `${Math.round(cam.x / 40)},${Math.round(cam.y / 40)},${cam.z.toFixed(2)}`;
+    if (key === lastCull) return;
+    lastCull = key;
+    const halfW = camera.vw / 2 / cam.z + 420;
+    const halfH = camera.vh / 2 / cam.z + 420;
+    for (const a of arts) {
+      const off = Math.abs(a.i.x - cam.x) > halfW + a.i.w / 2 || Math.abs(a.i.y - cam.y) > halfH + a.i.h / 2;
+      if (off !== a.off) { a.off = off; a.el.classList.toggle('off', off); }
+    }
+  });
   // While panning, the URL keeps up without adding history entries.
   let urlTimer = null;
   listeners.push(() => {

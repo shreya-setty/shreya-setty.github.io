@@ -1,10 +1,16 @@
 ---
+// The text of docs/LEGAL.md section 4.2. The sentence about a Cloudflare security cookie is
+// left out, as its builder note says, until the test in 4.3 finds one or bot protection is on.
 import Plain from '../layouts/Plain.astro';
+import Updated from '../components/plain/Updated.astro';
 import { pages } from '../data/pages.js';
 ---
 <Plain page={pages.cookies}>
-  <h1>Cookie Policy</h1>
-  <div class="prose">
-    <p class="soft">This page is being built.</p>
+  <div class="hero"><h1>Cookie Policy</h1></div>
+  <div class="prose policy">
+    <Updated />
+    <p class="lead"><strong>In short:</strong> this site doesn’t store anything on your device. No cookies, no local storage, no analytics, no advertising. That’s why there is no cookie banner.</p>
+    <p>Things like which places you’ve already opened on the map are remembered only while the page is open, and forgotten when you close or reload it.</p>
+    <p>If I ever want to use optional cookies, I will ask first, and saying no will be as easy as saying yes.</p>
   </div>
 </Plain>

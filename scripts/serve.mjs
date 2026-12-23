@@ -1,6 +1,7 @@
 // A small static server for dist/, used by the browser tests and screenshots.
 // It sends the headers in public/_headers, so the Content Security Policy is tested too,
 // and answers missing pages with 404.html and a real 404 status.
+import { gzipSync } from 'node:zlib';
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
@@ -57,8 +58,18 @@ createServer(async (request, response) => {
   }
   if (!file) { file = join(DIST, '404.html'); status = 404; }
   try {
-    const body = await readFile(file);
-    response.writeHead(status, { ...base, 'Content-Type': TYPES[extname(file)] || 'application/octet-stream' });
+    let body = await readFile(file);
+    const type = TYPES[extname(file)] || 'application/octet-stream';
+    const extra = {};
+    // Text is sent compressed, as every real host does, so measurements here are honest.
+    if (/^(text\/|application\/(javascript|json|xml)|image\/svg)/.test(type) && /\bgzip\b/.test(request.headers['accept-encoding'] || '')) {
+      body = gzipSync(body);
+      extra['Content-Encoding'] = 'gzip';
+      extra.Vary = 'Accept-Encoding';
+    }
+    // Files with a hash in their name never change.
+    if (/\.[0-9a-f]{8}\.|\/_astro\//i.test(file)) extra['Cache-Control'] = 'public, max-age=31536000, immutable';
+    response.writeHead(status, { ...base, ...extra, 'Content-Type': type });
     response.end(body);
   } catch {
     response.writeHead(500, { 'Content-Type': 'text/plain' });

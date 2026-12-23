@@ -1,10 +1,19 @@
 ---
-import Plain from '../../layouts/Plain.astro';
-import { pages } from '../../data/pages.js';
+import CaseStudy from '../../components/plain/CaseStudy.astro';
+import { projects } from '../../data/content.js';
+
+const p = projects.find((project) => project.slug === 'splats');
+// The first sentence of `how` is what showed the problem; the second is the method.
+const [finding, pipeline] = p.how.split(/(?<=\.) /);
 ---
-<Plain page={pages.splats}>
-  <h1>Robust Few-Shot Gaussian Splatting</h1>
-  <div class="prose">
-    <p class="soft">This page is being built.</p>
-  </div>
-</Plain>
+<CaseStudy slug="splats" alt="A billboard reading noisy to clean: a vase of flowers and fruit drawn as scattered dots, then as clean shapes.">
+  <h2>The problem</h2>
+  <p>{p.summary}</p>
+  <p>{finding}</p>
+  <h2>Team</h2>
+  <p>{p.team}</p>
+  <h2>How it worked</h2>
+  <p>{pipeline}</p>
+  <h2>The result and how it was measured</h2>
+  <p>{p.measured}</p>
+</CaseStudy>

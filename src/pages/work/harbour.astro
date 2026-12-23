@@ -1,10 +1,10 @@
 ---
-import Plain from '../../layouts/Plain.astro';
-import { pages } from '../../data/pages.js';
+import CaseStudy from '../../components/plain/CaseStudy.astro';
+import { projects } from '../../data/content.js';
+
+const p = projects.find((project) => project.slug === 'harbour');
 ---
-<Plain page={pages.harbour}>
-  <h1>Celestial Constellation Harbour</h1>
-  <div class="prose">
-    <p class="soft">This page is being built.</p>
-  </div>
-</Plain>
+<CaseStudy slug="harbour" alt="A tall red crane lifting a glowing star.">
+  <h2>How it worked</h2>
+  <p>{p.how}</p>
+</CaseStudy>

@@ -68,6 +68,7 @@ export function startIntro(app, target) {
   function leaveLoader(to) {
     clearTimeout(slowTimer);
     status.textContent = 'Loaded.';
+    document.documentElement.classList.remove('from-start');
     const gone = () => { loader.remove(); window.__app = app; };
     if (to === 'headset') {
       app.go({ type: 'loaded' }, { push: false, fly: false });

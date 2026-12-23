@@ -124,3 +124,46 @@ Escape closes the panel, then the menu, then leaves the island for the world. Ba
 - `MENU` pill on the headset screen comes with step 10.
 - Ran: build, unit tests (29 pass), browser tests (35 pass: the journey by mouse, by keyboard, by wheel, with reduced motion, by deep link, on a held-back connection, and with JavaScript off).
 - Not checked: swipe up on a real phone (the code path is the same pointer handler; needs a person with a phone).
+
+## Step 9 notes (words and plain pages)
+
+**Built**
+- Quick Version, three case studies, contact page without a form, 404 and the six policy pages, all on the `Plain` layout. Shared pieces in `src/components/plain/`, page styles in `src/styles/plain.css`.
+- JSON-LD (`src/data/structured.js`): `WebSite` and `Person` on `/` (added by `Base.astro`), `BreadcrumbList` and `CreativeWork` on case studies. It is a data block, so `script-src 'self'` does not block it; no header change. `contributor` is used rather than `author`, because two projects are team work.
+- `public/og.png` (1200 × 630), `icon.svg`, `favicon.ico`, `apple-touch-icon.png`, made by `scripts/make-share-images.mjs` from our own art (run `npm run art` first). Full `public/llms.txt`. `src/data/assets.json` now lists all the art files and the images.
+- `scripts/shots.mjs`: a page taller than WebP allows is now scaled down instead of crashing.
+
+**Readings chosen (LEGAL, then QUALITY, DESIGN, BUILD-PROMPTS)**
+- `/privacy/` and `/terms/` use the exact LEGAL.md words, which mention a contact form that is not built yet (DESIGN.md 15, item 8), and name Cloudflare as host. **Both statements must be true before launch:** either step 13 adds the form, or LEGAL.md and the pages change. GitHub Pages hosting would also need the change (see Questions for Shreya).
+- `/cookies/` leaves out the Cloudflare security cookie sentence, as LEGAL.md's builder note says. Repeat test 4.3 on the real host.
+- LEGAL.md's `[list …]` and `[date]` blanks on `/accessibility/` are written as `[SHREYA: …]` so `check:content` catches them.
+- "Ask Me About This Project" goes to `/contact/` (there is no form to prefill).
+- Case study sections with no facts ("what did not work", "what next", links, Harbour's problem and team, Gallery's problem, how it worked and result) are left out.
+- Headings are in sentence case as DESIGN.md writes them, not the Title Case of the web-design-guidelines skill.
+
+**Ran** (2026-12-23): `npm run build` passes; `npm test` 44 passed; `npm run check:links` 552 links, none broken; `npm run test:e2e` 108 passed (includes axe on every plain page with no serious or critical problems, no sideways scroll at 320 px, empty storage, no outside requests). Some earlier runs failed while other work was rebuilding `dist/` and editing `world.css`. `npm run check:content` fails as expected: the placeholders below, the `[date of launch]` markers and `example.invalid` (no domain yet). Screenshots: `docs/build-screens/step09-*`. No banned words, long dashes or emoji found in the built text.
+
+**Placeholders and the question to ask Shreya**
+| Placeholder (where) | Question |
+|---|---|
+| `[SHREYA: long-term email]` (privacy, terms, refunds, accessibility) | Which email address will you keep after college? |
+| `[SHREYA: resume PDF]` (Quick Version, map) | Can you send a resume PDF without your phone number or address? |
+| Splats: your part, teammate's name and permission, test scenes, images, code link | What was your part? May we name your teammate? Which test scenes? Before and after images? Code link? |
+| Harbour: recording, screenshots, code link, model licences, line count | Can you send a recording and screenshots, the code link, and each model's source and licence? Is "about 2,400 lines of C++" right? |
+| Gallery: video, screenshots, teammates, asset licences | Can you send gameplay video and screenshots? Did your teammates agree to be named? What licences do the assets have? |
+| NeuralWords: your contribution, original project | What did you add, and what is the original project's name and link? |
+| Certificates: confirm and issuers (Quick Version, map) | Do you want these six shown, and what are the exact issuer names? |
+| `[SHREYA: confirm or replace this sentence]` (tripod pin) | Is the sentence about phone-style captures true? |
+| `[SHREYA: rewrite]` × 12 (About Me pins) | What is a real memory for each of the twelve pins? |
+| `[SHREYA: email provider]` (privacy) | Who provides the inbox? |
+| Provider transfer safeguards (privacy) | For Cloudflare and the email provider, which safeguard applies, with a link? |
+| What was tested, test date, known problems (accessibility) | What did you or a tester really try, when, and what did not work? |
+| How to credit the drawings (credits) | The asset record says Claude made the drawings from DESIGN.md. What should the public page say? |
+| Teammates to be named (credits) | Who agreed to be named? |
+| `[date of launch]` (five policy pages) | What is the launch date? |
+
+**Needs a person**
+- Google's Rich Results Test on the live address (only a local shape check was run, `tests/unit/structured.test.js`).
+- Shreya reads every policy page; ask a solicitor or Trinity's student legal service where LEGAL.md says **Ask**.
+- Check the sharing preview on LinkedIn once there is a public address.
+- Before launch, re-check the font and library credits against the versions shipped.

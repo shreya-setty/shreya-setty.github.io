@@ -1,10 +1,11 @@
 ---
-import Plain from '../../layouts/Plain.astro';
-import { pages } from '../../data/pages.js';
+import CaseStudy from '../../components/plain/CaseStudy.astro';
+import { projects } from '../../data/content.js';
+
+const p = projects.find((project) => project.slug === 'gallery');
 ---
-<Plain page={pages.gallery}>
-  <h1>TCD Shooting Gallery</h1>
-  <div class="prose">
-    <p class="soft">This page is being built.</p>
-  </div>
-</Plain>
+<CaseStudy slug="gallery" alt="An arcade shooting booth with a striped awning and two rows of round targets.">
+  <h2>Team and my part</h2>
+  <p>{p.team}</p>
+  <p>{p.how}</p>
+</CaseStudy>

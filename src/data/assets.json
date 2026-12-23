@@ -62,5 +62,197 @@
     "date": "2026-12-23",
     "licence": "own work",
     "creditNeeded": false
+  },
+  {
+    "file": "src/art/about.js",
+    "what": "About drawings",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/contact.js",
+    "what": "Contact drawings",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/earlier.js",
+    "what": "Earlier drawings",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/education.js",
+    "what": "Education drawings",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/experience.js",
+    "what": "Experience drawings",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/island.js",
+    "what": "Island shapes",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/leadership.js",
+    "what": "Leadership drawings",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/letters.js",
+    "what": "Pixel letters for words on signs",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/projects.js",
+    "what": "Projects drawings",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/sheets.js",
+    "what": "Contact sheets",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/skills.js",
+    "what": "Skills drawings",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/world.js",
+    "what": "Sea and sky sprites list",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/islands/about.js",
+    "what": "About island",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/islands/contact.js",
+    "what": "Contact island",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/islands/earlier.js",
+    "what": "Earlier island",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/islands/education.js",
+    "what": "Education island",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/islands/experience.js",
+    "what": "Experience island",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/islands/leadership.js",
+    "what": "Leadership island",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/islands/projects.js",
+    "what": "Projects island",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/islands/skills.js",
+    "what": "Skills island",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "public/og.png",
+    "what": "Sharing picture, composed from the headset sprite",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "public/icon.svg",
+    "what": "Icon: the headset",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "public/favicon.ico",
+    "what": "Icon: the headset",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "public/apple-touch-icon.png",
+    "what": "Icon: the headset",
+    "madeBy": "Claude, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
   }
 ]

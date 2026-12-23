@@ -16,7 +16,7 @@ const tile = `background-image:url(${art.tiles.sea.src})`;
     <div class="headset-tilt" id="headset-tilt">
       <div class="headset" id="headset" role="img" aria-label="A cartoon VR headset. Put it on to enter Shreya's world." style={`aspect-ratio:${h.w}/${h.h}`}>
         <span class="headset-shadow"></span>
-        <img class="layer strap" src={h.strap.src} width={h.w} height={h.h} alt="" />
+        <img class="layer strap" src={h.strap.src} width={h.w} height={h.h} alt="" fetchpriority="high" />
         {[['L', h.lensL], ['R', h.lensR]].map(([side, at]) => (
           <span class="lens" data-lens={side} style={`${lens(at)};${tile}`}>
             {peeks(side).map((p, n) => (
@@ -24,7 +24,7 @@ const tile = `background-image:url(${art.tiles.sea.src})`;
             ))}
           </span>
         ))}
-        <img class="layer" src={h.visor.src} width={h.w} height={h.h} alt="" />
+        <img class="layer" src={h.visor.src} width={h.w} height={h.h} alt="" fetchpriority="high" />
         <img class="layer dark" id="headset-dark" src={h.dark.src} width={h.w} height={h.h} alt="" />
         <span class="lens merge" data-merge="L" style={`${lens(h.lensL)};${tile}`}></span>
         <span class="lens merge" data-merge="R" style={`${lens(h.lensR)};${tile}`}></span>

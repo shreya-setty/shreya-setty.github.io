@@ -126,3 +126,9 @@
 .sandbar-list li + li { margin-top: 4px; }
 .sandbar-list a { display: block; padding: 6px 0; min-height: 32px; font-weight: 700; }
 .js .stage[data-state="island"] .sandbar-pin, .js .stage[data-state="panel"] .sandbar-pin { display: none; }
+
+/* Budgets (DESIGN.md 9.3, 11.8): islands off screen are not drawn; far out, only the big
+   movers keep going (boats, clouds, train, cranes, lighthouse beams). */
+.island-art.off { display: none; }
+.map.far .mover:not(.swing):not(.sweep):not(.train), .map.far .life.fade, .map.far .life.bob,
+.map.far .life.jump, .map.far .life.circle { animation-play-state: paused; }

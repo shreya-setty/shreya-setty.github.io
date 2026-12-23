@@ -1,10 +1,154 @@
 ---
+// The Quick Version: everything a recruiter needs on one plain page (DESIGN.md section 3).
 import Plain from '../layouts/Plain.astro';
+import Placeholder from '../components/Placeholder.astro';
+import art from '../data/art.json';
+import {
+  earlier, education, jobs, leadership, loves, nextStop, profile, projects, skills, ui,
+} from '../data/content.js';
 import { pages } from '../data/pages.js';
+
+const shot = (item) => art.islands.projects.pins.find((p) => p.item === item).shot;
+const alts = {
+  splats: 'A billboard reading noisy to clean, with a vase of flowers and fruit drawn in dots.',
+  harbour: 'A tall red crane lifting a glowing star.',
+  gallery: 'An arcade shooting booth with two rows of round targets.',
+};
+const sections = [
+  ['projects', 'Projects'], ['experience', 'Experience'], ['education', 'Education'],
+  ['skills', 'Skills'], ['leadership', 'Leadership'], ['resume', 'Resume'],
+];
 ---
 <Plain page={pages.info}>
-  <h1>Quick Version</h1>
-  <div class="prose">
-    <p class="soft">This page is being built.</p>
+  <div class="hero">
+    <p class="kicker">{ui.quickShort}</p>
+    <h1>{profile.name}</h1>
+    <p class="statement">{profile.fields}</p>
+    <p class="intro">{profile.intro}</p>
+    <p class="goal">{profile.goal}</p>
+    <div class="actions">
+      <a class="btn" href={`mailto:${profile.email}`}>{ui.writeToMe}</a>
+      <a class="pill" href={profile.github}>GitHub ↗</a>
+      <a class="pill" href={profile.linkedin}>LinkedIn ↗</a>
+      <a class="pill" href="#resume">{ui.resume}</a>
+    </div>
+    <p class="soft">{profile.place} · <a class="text-link" href={`mailto:${profile.email}`}>{profile.email}</a></p>
   </div>
+
+  <nav class="jump" aria-label="On this page">
+    <ul>{sections.map(([id, label]) => (<li><a class="pill" href={`#${id}`}>{label}</a></li>))}</ul>
+  </nav>
+
+  <section aria-labelledby="projects">
+    <h2 id="projects" class="section-title">Projects</h2>
+    <ul class="project-list">
+      {projects.map((p) => (
+        <li class="card project">
+          <figure class="picture">
+            <img class="pixel" src={shot(p.item).src} width={shot(p.item).w} height={shot(p.item).h} alt={alts[p.slug]} loading="lazy" />
+          </figure>
+          <div class="prose">
+            <p class="kicker">{p.kicker}</p>
+            <h3>{p.title}</h3>
+            <p>{[p.team, p.summary].filter(Boolean).join(' ')}</p>
+            <p>{[p.how, p.result].filter(Boolean).join(' ')}</p>
+            <dl class="stats">
+              {p.stats.map((s) => (<div><dt class="label">{s.label}</dt><dd class="value">{s.value}</dd></div>))}
+            </dl>
+            <p class="soft">{p.tags.join(' · ')}</p>
+            <p><Placeholder text={p.open} /></p>
+            <p class="actions"><a class="pill" href={p.caseHref}>{p.caseButton}</a></p>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <h3 class="sub-title">Earlier work</h3>
+    <ul class="cards two">
+      {earlier.map((e) => (
+        <li class="card prose">
+          <p class="kicker">{e.kicker}</p>
+          <h4>{e.title}</h4>
+          <p>{e.text}</p>
+          {e.credit && <p>{e.credit}</p>}
+          <p class="soft">{e.tags.join(' · ')}</p>
+          {e.open && <p><Placeholder text={e.open} /></p>}
+          <p><a href={e.link}>{e.linkLabel}</a></p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="experience">
+    <h2 id="experience" class="section-title">Work experience</h2>
+    <ol class="timeline">
+      {jobs.map((j) => (
+        <li>
+          <p class="when">{j.when}</p>
+          <div>
+            <h3>{j.role}</h3>
+            <p class="where">{j.where}</p>
+            <p>{j.what}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="next">{nextStop}</p>
+  </section>
+
+  <section aria-labelledby="education">
+    <h2 id="education" class="section-title">Education</h2>
+    <div class="cards two">
+      <div class="card prose">
+        <h3>{education.msc.title}</h3>
+        <p class="soft">{education.msc.where} · {education.msc.when}</p>
+        <h4>Modules</h4>
+        <ul>{education.msc.modules.map((m) => (<li>{m}</li>))}</ul>
+      </div>
+      <div class="card prose">
+        <h3>{education.be.title}</h3>
+        <p class="soft">{education.be.where} · {education.be.when}</p>
+        <h4>Certificates</h4>
+        <ul>{education.certificates.map((c) => (<li>{c}</li>))}</ul>
+        <p><Placeholder text={education.certificatesOpen} /></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="skills">
+    <h2 id="skills" class="section-title">Skills</h2>
+    <dl class="skill-list">
+      {skills.map((s) => (
+        <div>
+          <dt>{s.group}</dt>
+          <dd><ul class="chips">{s.items.map((i) => (<li>{i}</li>))}</ul></dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section aria-labelledby="leadership">
+    <h2 id="leadership" class="section-title">Leadership and volunteering</h2>
+    <ul class="cards">
+      {leadership.map((l) => (
+        <li class="card prose">
+          <h3>{l.role}</h3>
+          <p class="soft">{l.where}</p>
+          <p>{l.what}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="about">
+    <h2 id="about" class="section-title">About me</h2>
+    <p class="reading">{loves}</p>
+  </section>
+
+  <section aria-labelledby="resume-title" id="resume">
+    <h2 id="resume-title" class="section-title">Resume</h2>
+    <p><Placeholder text={profile.resumeOpen} /></p>
+    <div class="actions">
+      <a class="pill" href="/contact/">Contact</a>
+    </div>
+  </section>
 </Plain>

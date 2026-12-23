@@ -55,7 +55,8 @@ try {
     if (option('--keys', '')) await page.waitForTimeout(wait);
     const png = await page.screenshot({ fullPage: args.includes('--full') });
     const file = `${OUT}${name}-${width}.webp`;
-    await sharp(png).webp({ quality: 80 }).toFile(file);
+    // WebP stops at 16383 px, which a long page at 2x can pass.
+    await sharp(png).resize({ width: 16383, height: 16383, fit: 'inside', withoutEnlargement: true }).webp({ quality: 80 }).toFile(file);
     console.log(file + (errors.length ? `\n  console errors: ${errors.join(' | ')}` : ''));
     await context.close();
   }

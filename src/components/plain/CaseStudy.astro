@@ -1,0 +1,58 @@
+---
+// One case study. DESIGN.md 13.2: result, problem, team, how it worked, result and how it
+// was measured, links. A section with no facts is not passed in, so it is not shown.
+import Plain from '../../layouts/Plain.astro';
+import Placeholder from '../Placeholder.astro';
+import art from '../../data/art.json';
+import { projects, ui } from '../../data/content.js';
+import { pages } from '../../data/pages.js';
+import { caseData } from '../../data/structured.js';
+
+const { slug, alt } = Astro.props;
+const project = projects.find((p) => p.slug === slug);
+const shot = art.islands.projects.pins.find((p) => p.item === project.item).shot;
+const others = projects.filter((p) => p.slug !== slug);
+const site = Astro.site ?? new URL('https://example.invalid');
+const crumbs = [{ href: '/info/', label: ui.quickShort }, { label: project.title }];
+---
+<Plain page={pages[slug]} structured={caseData(site, project)} crumbs={crumbs}>
+  <div class="hero">
+    <p class="kicker">{project.kicker}</p>
+    <h1 class="long">{project.title}</h1>
+    <p class="statement">{project.oneLine}</p>
+  </div>
+  <div class="case">
+    <div class="case-side">
+      <figure class="picture">
+        <img class="pixel" src={shot.src} width={shot.w} height={shot.h} alt={alt} />
+      </figure>
+      <dl class="stats">
+        {project.stats.map((s) => (
+          <div><dt class="label">{s.label}</dt><dd class="value">{s.value}</dd></div>
+        ))}
+      </dl>
+    </div>
+    <div class="prose">
+      <slot />
+      <h2>Built with</h2>
+      <p>{project.tags.join(' · ')}</p>
+      <p><Placeholder text={project.open} /></p>
+      <div class="actions">
+        <a class="btn" href="/contact/">Ask Me About This Project</a>
+        <a class="pill" href={`/?island=projects&item=${project.item}`}>Back to the Map</a>
+      </div>
+    </div>
+  </div>
+  <nav class="others" aria-labelledby="others">
+    <h2 id="others" class="section-title">Other case studies</h2>
+    <ul class="cards two">
+      {others.map((p) => (
+        <li class="card">
+          <p class="kicker">{p.kicker}</p>
+          <h3><a class="text-link" href={p.caseHref}>{p.title}</a></h3>
+          <p>{p.oneLine}</p>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</Plain>
