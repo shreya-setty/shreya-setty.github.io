@@ -1,7 +1,7 @@
 # Build log
 
 ## Status
-Current step: 6 (islands 6 to 8 are being drawn together)
+Current step: 14 (full review). Steps 0 to 13 are done; step 13 was skipped by its default (email only, no form).
 Last updated: 2026-12-23
 
 ## Steps
@@ -9,16 +9,16 @@ Last updated: 2026-12-23
 - [x] 1 Foundation
 - [x] 2 The art kit
 - [x] 3 Camera and input
-- [ ] 4 Loader, headset and reveal
-- [ ] 5 Projects island
-- [ ] 6 Work Experience and Earlier Work
-- [ ] 7 Education, Skills and Leadership
-- [ ] 8 About Me, Contact and the sea
-- [ ] 9 Words and plain pages
-- [ ] 10 Menu, search and controls
-- [ ] 11 Phones, keyboard and screen readers
-- [ ] 12 Performance and sound
-- [ ] 13 Contact form
+- [x] 4 Loader, headset and reveal
+- [x] 5 Projects island
+- [x] 6 Work Experience and Earlier Work
+- [x] 7 Education, Skills and Leadership
+- [x] 8 About Me, Contact and the sea
+- [x] 9 Words and plain pages
+- [x] 10 Menu, search and controls
+- [x] 11 Phones, keyboard and screen readers
+- [x] 12 Performance and sound
+- [x] 13 Contact form
 - [ ] 14 Full review
 - [ ] 15 Pull request
 
@@ -167,3 +167,69 @@ Escape closes the panel, then the menu, then leaves the island for the world. Ba
 - Shreya reads every policy page; ask a solicitor or Trinity's student legal service where LEGAL.md says **Ask**.
 - Check the sharing preview on LinkedIn once there is a public address.
 - Before launch, re-check the font and library credits against the versions shipped.
+
+## Steps 6 to 8 notes (the other seven islands, sea and sky)
+
+Element counts as drawn (`node scripts/preview-island.mjs <slug> out.png` prints them):
+
+| Island | Things | Kinds | Pins | Moving parts |
+|---|---|---|---|---|
+| Projects (redrawn in step 11 to match the others) | 312 | 56 | 9 | 12 |
+| Work Experience | 108 | 33 | 5 | 7 |
+| Earlier Work | 64 | 16 | 2 | 3 |
+| Education | 103 | 19 | 3 | 5 |
+| Skills | 56 | 14 | 1 | 15 |
+| Leadership | 103 | 31 | 5 | 8 |
+| About Me | 162 | 45 | 12 | 14 |
+| Contact | 62 | 28 | 3 | 3 |
+
+- All art is 151 sprites, about 100 KB in total. The largest island sprite is under 20 KB (limit 60 KB).
+- Sea (7.1): 4 ferries on the dotted routes, 5 sailing boats, a rowing boat, a cargo boat with STAR crates, a tug, 10 buoys, 60 waves, 3 jumping fish, a whale tail. Sky (7.2): 14 clouds, 9 bird flocks and 3 gulls, blimp with the banner, balloon near Education, satellite, 2 paper planes.
+- **Added beyond DESIGN 7: 14 small islets** in the widest gaps of sea (four drawings reused), so no empty patch of sea is larger than an island. Reason: Sai asked that the map never look empty.
+- Small Print sandbar (7.3) is a `<details>` pin that unfolds its six links in place, not a panel: it sits on no island, and the panel's address (`?island=&item=`) needs one. It works without JavaScript.
+- Shortened or changed on signs because the pixel letters are capitals only and wide: the departures board ("NEXT: XR GRAPHICS OR VISION 2027" for the full sentence, which the pin's panel shows unshortened), stall signs "UNREAL" and "SPLATTING", lab sign "SPLAT LAB".
+- Skills in 13.6 with no stall in the 6.6 table (GLFW, GLM, assimp, Flask and others) appear in the market hall's panel text and in search.
+- Not animated: the billboard's noisy-half shimmer, the star's slow turn on the crane, the clock hands. Easter eggs that need a click (train toot and fast lap, espresso pour, Newton's cradle, donut then cup, the waving hand answering the pointer, 5 targets) have their moving parts drawn and hooks in the code (`app.life.fastLap`, `.pour.on`, `.cradle`, `app.onTarget`) but are **not wired**. They are optional in DESIGN 6 ("optional fun, built in step 12"); listed under Needs a person as a follow-up.
+
+## Step 10 notes (menu, search, controls)
+
+- Menu is a `<dialog>` opened with `showModal()`: search, eight islands, recently viewed (memory only), pages, Pause animations. Without JavaScript the MENU pill is a link to the Quick Version.
+- Search index is built at build time from the same data as the map (`src/data/search-index.js`). Unit tests cover every typo in 8.5: gausian, gaussain, expresso, unreal5, constelation, pyhton, resme.
+- Reward pill after a pin has been opened on all eight islands. No sound toggle (section 15 item 10 default: no sound).
+
+## Step 11 notes (phones, keyboard, screen readers, no JavaScript)
+
+- Phones: bottom sheet at 55% with a "Resize panel" handle (click, keys or drag), Expand and Close; pinned bar with Islands, Quick Version, Zoom in, Zoom out ("Whole map" is left off the phone bar for room; Back to Map and zooming out cover it); double tap zooms 2x; Put It On pinned near the bottom.
+- Tablets: bottom-left pills are in the menu.
+- Without JavaScript: `overview.webp` (45 KB, built by `scripts/render-art.mjs`) with alt text naming the islands, then the eight sections with pins as `<details>`.
+- axe (`tests/e2e/axe.spec.js`): zero serious or critical on all 12 plain pages, the headset, world, island, open panel, menu, the phone sheet and the no-JavaScript home page.
+- 18.8 edge cases with a test (`tests/e2e/edges.spec.js`, `intro.spec.js`, `phone.spec.js`): deep link on a phone; deep link during a held-back load; Skip Intro pressed early; Back after a panel, three islands and the menu; resize 1440 to 375 with a panel open; search with empty, 200-character, accented, right-to-left and markup text; JavaScript blocked; fonts blocked; one island picture returning 404; keyboard only from the loader to a case study and back to the same pin.
+- 18.8 without a test (Needs a person): tab hidden for 5 minutes during a fly-to; browser pinch-zoom of the whole page on a real phone.
+
+## Step 12 notes (performance)
+
+Measured on this machine (arm64 Linux, headless Chromium), local server sending gzip as a real host does:
+
+| Measure | Limit | Measured |
+|---|---|---|
+| JavaScript, compressed, all of it | 90 KB | 37.4 KB |
+| First screen (HTML, CSS, JS, fonts, headset art) | 600 KB | about 152 KB |
+| Whole home page, everything | none | 300 KB |
+| Overview WebP | 400 KB | 45 KB |
+| Largest island sprite | 60 KB | under 20 KB |
+| Frame rate while panning, 1440 px and 375 px | 60 / 50 | 60 fps, also with the CPU slowed 4x |
+| Lighthouse mobile, `/` | Performance 85 | Performance 100, Accessibility 100, Best Practices 96, SEO 69 |
+| Lighthouse mobile, `/info/` | Performance 95 | Performance 100, Accessibility 100, Best Practices 100, SEO 69 |
+| LCP, mobile (Lighthouse simulated slow 4G), `/` | 2.5 s | 1.8 s |
+| CLS | 0.1 | 0 |
+| Total blocking time | none | 0 ms |
+
+- SEO 69 has one cause: `noindex` is set on purpose while the address is `example.invalid` (`SITE_URL` not set). With a real `SITE_URL` the tag is not written.
+- Best Practices 96 on `/`: Lighthouse flags the pixel sprites as "low resolution" because they are drawn small and scaled up with `image-rendering: pixelated`. That is the pixel-art look, on purpose.
+- Islands fully off screen are `display: none` (checked when the camera has moved, not every frame). Below zoom 0.6 the small loops pause and only boats, clouds, the train, cranes and lighthouse beams move. One loop (GSAP's ticker) drives the camera and the train.
+- Not measured (Needs a person): INP on a real phone; memory after 5 minutes of use; frame rate on a real mid-range phone.
+- Lighthouse was run with `npx lighthouse` (not added to package.json).
+
+## Step 13: skipped, email only
+
+Section 15 item 8 default: no domain is set up on Cloudflare, so the form is not built. The contact page has the email link and profile links. **docs/LEGAL.md's privacy and terms text still mentions a contact form and Cloudflare hosting** (kept word for word, as LEGAL.md has precedence); before launch either the form is built on Cloudflare or that text is changed by Shreya. With GitHub Pages hosting the text must change. See Questions for Shreya.
