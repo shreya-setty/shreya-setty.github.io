@@ -12,6 +12,8 @@ import { drawAll } from '../src/islands/index.js';
 import { seaSprites } from '../src/art/world.js';
 import { headset, HEADSET, PEEK, strap, visor, visorDark } from '../src/art/headset.js';
 import { sheets } from '../src/art/sheets.js';
+import { T } from '../src/data/tokens.js';
+import { ISLANDS, ROUTES, WORLD } from '../src/data/islands.js';
 
 const OUT = new URL('../public/art/', import.meta.url).pathname;
 const MANIFEST = new URL('../src/data/art.json', import.meta.url).pathname;
@@ -62,6 +64,23 @@ for (const { meta, art: drawn } of drawAll()) {
 for (const s of seaSprites()) {
   art.sea[s.name] = await sprite(`sea-${s.name}`, s.body, s.box);
 }
+
+// Background tiles: flat colour with one square dot, repeated by CSS.
+const tile = (fill, dot) => `<rect width="60" height="60" fill="${fill}" stroke="none"/><rect x="27" y="27" width="6" height="6" fill="${dot}" stroke="none"/>`;
+art.tiles = {
+  sea: await sprite('tile-sea', tile(T.sea, T.seaDot), [0, 0, 60, 60]),
+  night: await sprite('tile-night', tile(T.night, T.night3), [0, 0, 60, 60]),
+};
+
+// Sea routes: dotted ink lines between islands, one sprite for the whole world.
+const routes = ROUTES.map(([a, b]) => {
+  const p = ISLANDS[a - 1];
+  const q = ISLANDS[b - 1];
+  const mx = (p.x + q.x) / 2 + (q.y - p.y) * 0.08;
+  const my = (p.y + q.y) / 2 - (q.x - p.x) * 0.08;
+  return `<path d="M${p.x} ${p.y}Q${mx} ${my} ${q.x} ${q.y}" fill="none" stroke="${T.ink}" stroke-width="6" stroke-dasharray="6 30" stroke-linecap="butt" opacity="0.7"/>`;
+}).join('');
+art.routes = await sprite('routes', routes, [0, 0, WORLD.w, WORLD.h], 6);
 
 // Headset: strap, visor (with real lens holes), its dark twin for the reveal, and the peek.
 const H = HEADSET;

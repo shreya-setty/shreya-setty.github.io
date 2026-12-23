@@ -1,14 +1,14 @@
 # Build log
 
 ## Status
-Current step: 3 (next)
+Current step: 5 (in progress; step 4 follows it)
 Last updated: 2026-12-23
 
 ## Steps
 - [x] 0 Plan
 - [x] 1 Foundation
 - [x] 2 The art kit
-- [ ] 3 Camera and input
+- [x] 3 Camera and input
 - [ ] 4 Loader, headset and reveal
 - [ ] 5 Projects island
 - [ ] 6 Work Experience and Earlier Work
@@ -76,6 +76,9 @@ Escape closes the panel, then the menu, then leaves the island for the world. Ba
 - **Art is written as drawing functions, not `.svg` files.** `src/art/*.js` holds small functions that return hand-written SVG (a person, a house, a ferry). DESIGN.md 11.2 expected one `.svg` file per drawing in `src/islands/`. Functions let the same drawing change colour, pose and lit windows from a seed, and keep outline weights identical everywhere. Each island still renders as one inline `<svg>` with element ids (11.4). Anyone redrawing by hand can replace a function's body with exported SVG.
 - **Contact sheets** are at `/dev/<name>/` and are built only with `DEV_PAGES=1`, so they are never in a production build.
 - **Pixel art, at Sai's request (2026-12-23).** The collaborator running the build asked for every asset to have a pixelated, old-game feel. DESIGN.md 5.3 describes smooth ink-outlined vector art, so this is a change to the look and is listed under "Questions for Shreya". How it works: the drawings are still hand-written SVG in `src/art/`, but `scripts/render-art.mjs` renders each one with hard edges at one sprite pixel per 3 world units (2 for the headset) into small PNG sprites in `public/art/`, shown scaled up with `image-rendering: pixelated`. The smallest things (people, bikes, lamps) are drawn directly as pixel grids. Words on signs use the site's own 3 × 5 pixel letters (`src/art/letters.js`), so no font is involved. Palette, flat fills, light direction, lit windows and the ban on gradients, glows and other people's art are unchanged. Parts that move are separate sprites. Consequences: islands are images, not inline SVG (11.3, 11.4); the per-island size budget is met many times over (all sprites together were 45 KB at step 2); words too long for pixel letters on a small sign (stall names) are shown as label pills instead.
+- **Whole map** fits the box around the eight islands (with room for labels) plus a 6% margin, not the full 6000 × 4000 world, so the islands fill the screen as 4.4 asks. On phones the 0.15 zoom floor from 11.5 applies, so the overview there shows part of the map and is panned.
+- **Step order.** Sai asked for the map to look full, like the reference, as soon as possible, so step 5 (Projects island) is being built before step 4 (loader and headset). The two do not depend on each other.
+- **Density.** At Sai's request the islands aim for the top of the 25 to 40 range or above, with larger landmarks, so nothing looks empty. The reference is followed for its principles only (DESIGN.md section 1).
 - No `.clan` file: DESIGN.md section 17 removed it on purpose. This log is the handover.
 
 ## Risks
@@ -86,6 +89,7 @@ Escape closes the panel, then the menu, then leaves the island for the world. Ba
 - **Launch blockers** that only Shreya can clear (resume, email, captions, images, permissions). The build does not wait for them.
 
 ## Measurements
+- Step 3 (placeholder islands, headless Chromium on the build machine): panning held 60 fps at 1440 px and 375 px, and still 60 fps with 4× CPU slowdown. To be measured again once all islands are drawn (step 12). Command: `node scripts/fps.mjs`.
 
 ## Placeholders still open
 

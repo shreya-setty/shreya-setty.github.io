@@ -1,21 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
-import Footer from '../components/Footer.astro';
-import '../styles/plain.css';
+import World from '../components/World.astro';
+import Controls from '../components/Controls.astro';
+import '../styles/world.css';
+import art from '../data/art.json';
 import { pages } from '../data/pages.js';
-import { profile, ui } from '../data/content.js';
+import { profile } from '../data/content.js';
 ---
-<Base page={pages.home}>
-  <main id="main" class="plain-main" tabindex="-1">
-    <h1 class="long">{profile.heading}</h1>
-    <div class="prose">
-      <p class="lead">{profile.intro}</p>
-      <p>{profile.goal}</p>
-      <div class="actions">
-        <a class="btn" href="/info/">{ui.quick}</a>
-        <a class="pill" href={profile.resumeHref}>{ui.resume}</a>
-      </div>
-    </div>
+<Base page={pages.home} skipTo="#map" bodyClass="home">
+  <script is:inline src="/js-on.js" slot="head"></script>
+  <link rel="preload" as="image" href={art.tiles.sea.src} slot="head" />
+  <main id="main" class="stage">
+    <h1 class="visually-hidden">{profile.heading}</h1>
+    <Controls />
+    <World />
   </main>
-  <Footer />
+  <script>
+    import '../scripts/main.js';
+  </script>
 </Base>

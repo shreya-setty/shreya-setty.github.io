@@ -8,7 +8,8 @@ export const n = (v) => Math.round(v * 10) / 10;
 
 // Every drawing is rendered to pixel sprites: one sprite pixel is PX world units.
 // Strokes are never thinner than one pixel, and groups sit on the pixel grid.
-export const PX = 3;
+export { PX } from '../data/px.js';
+import { PX } from '../data/px.js';
 const snap = (v) => Math.round(v / PX) * PX;
 
 function extra(o = {}) {
