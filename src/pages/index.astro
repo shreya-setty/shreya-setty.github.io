@@ -4,10 +4,12 @@ import World from '../components/World.astro';
 import Controls from '../components/Controls.astro';
 import Panel from '../components/Panel.astro';
 import Intro from '../components/Intro.astro';
+import Menu from '../components/Menu.astro';
 import '../styles/world.css';
 import '../styles/panel.css';
 import '../styles/intro.css';
 import '../styles/movers.css';
+import '../styles/menu.css';
 import art from '../data/art.json';
 import { pages } from '../data/pages.js';
 import { profile } from '../data/content.js';
@@ -22,6 +24,7 @@ import { profile } from '../data/content.js';
     <World />
     <Panel />
     <Intro />
+    <Menu />
   </main>
   <script>
     import '../scripts/main.js';

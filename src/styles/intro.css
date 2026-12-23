@@ -65,6 +65,7 @@
 .js .stage[data-state="headset"] .hud-bottom-right, .js .stage[data-state="headset"] .hud-top-centre,
 .js .stage[data-state="headset"] .hud-bottom-centre, .js .stage.revealing .hud-bottom-right { display: none; }
 .js .stage[data-state="headset"] .hud { z-index: 22; }
+.stage.has-panel .hud-top-right { z-index: 31; }
 
 @media (max-width: 767px) {
   .headset-move { width: 88vw; }
