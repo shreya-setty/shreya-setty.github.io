@@ -6,10 +6,11 @@ The portfolio of Shreya Setty, MSc Augmented and Virtual Reality at Trinity Coll
 
 ## Building it? Start here
 
-1. Open [docs/style-sample.html](docs/style-sample.html) in a browser. That is the art style.
-2. Read [DESIGN.md](DESIGN.md). It decides everything about the look, content and behaviour.
-3. Follow [docs/BUILD-PROMPTS.md](docs/BUILD-PROMPTS.md): a planning step and 15 build steps, with a prompt for Claude Fable in each.
-4. Use [docs/LEGAL.md](docs/LEGAL.md) and [docs/QUALITY.md](docs/QUALITY.md) when the steps send you there, and before launch.
+Open this folder in Claude Code, choose Fable, and type `BUILD`. Claude follows [docs/BUILD-PROMPTS.md](docs/BUILD-PROMPTS.md) step by step on the `build` branch, keeps its progress in `docs/BUILD-LOG.md`, and ends with one pull request for Shreya to review. If a session stops, type `BUILD` again to continue.
+
+Before starting: Node 22 LTS, Git with your own name and email, and `npx playwright install chromium` once.
+
+To see the look first, open [docs/style-sample.html](docs/style-sample.html) in a browser. [DESIGN.md](DESIGN.md) decides everything about the look, content and behaviour. [docs/LEGAL.md](docs/LEGAL.md) and [docs/QUALITY.md](docs/QUALITY.md) hold the legal text and the launch checks.
 
 | Also here | What it is |
 |---|---|

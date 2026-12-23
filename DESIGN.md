@@ -3,12 +3,14 @@
 **Owner:** Shreya Setty. **Builder:** a collaborator working with Claude Fable in Claude Code.
 **Updated:** 2026-12-23. **Replaces:** the earlier versions of this file. Their ideas are dropped completely (section 17).
 
-This is the single source of truth for what the site is, how it looks and how it behaves. It is written so that the builder never has to ask Shreya how something should work. If something is genuinely not covered, follow section 2, pick the option that breaks the fewest rules, and write the decision in the pull request.
+This is the single source of truth for what the site is, how it looks and how it behaves. It is written so that the builder never has to ask Shreya how something should work. If something is genuinely not covered, follow section 2, pick the option that breaks the fewest rules, and write the decision in `docs/BUILD-LOG.md` and the pull request.
+
+**To build the whole site:** open this repository in Claude Code with Fable and type `BUILD`. `CLAUDE.md` tells Claude what that means. Missing facts never stop the build (section 15).
 
 | File | Covers |
 |---|---|
 | `DESIGN.md` (this file) | What the site is, every island and element, look, motion, technology, content |
-| [docs/BUILD-PROMPTS.md](docs/BUILD-PROMPTS.md) | The build in 15 steps, with a prompt to paste into Fable for each, and how to check it |
+| [docs/BUILD-PROMPTS.md](docs/BUILD-PROMPTS.md) | The build plan Claude follows when told `BUILD`: 16 steps, each with its finish line and checks |
 | [docs/LEGAL.md](docs/LEGAL.md) | Privacy, terms, cookies, refunds, form consent, Irish and EU law, risks |
 | [docs/QUALITY.md](docs/QUALITY.md) | Security, SEO, accessibility, performance and UX checks before launch |
 | [docs/style-sample.html](docs/style-sample.html) | The art style in one file: the headset and one island. Open it in a browser |
@@ -43,9 +45,10 @@ This is the single source of truth for what the site is, how it looks and how it
 12. Contact form
 13. Content (the only source of facts)
 14. Things Shreya loves that other people own
-15. What is needed from Shreya
+15. Open items and the default to use
 16. Finished means
 17. What was removed from earlier versions, and why
+18. Craft rules
 
 ---
 
@@ -315,7 +318,7 @@ All UI is DOM (HTML and CSS), not part of the SVG art.
 
 ### 5.6 Where the art comes from
 
-- Fable draws every element as hand-written SVG, following 5.3, one island at a time, and reviews each batch on a contact sheet (BUILD-PROMPTS step 5).
+- Fable draws every element as hand-written SVG, following 5.3, one island at a time, and reviews each batch on a contact sheet (docs/BUILD-PROMPTS.md step 2 and each island step).
 - Shreya or the builder may redraw or improve any element by hand in Figma, Illustrator or Inkscape, exported as plain SVG with token colours.
 - **Not allowed:** AI image generators, stock illustration packs, icon sets (beyond the few UI icons in 8.4, which are drawn by us too), traced screenshots of Polecat or anything else, clip art.
 - Every asset is listed in `src/data/assets.json` (file, who made it, date, licence "own work") for the Credits page.
@@ -1018,18 +1021,26 @@ Short, warm and a bit dry. First person. Buttons say exactly what happens: `Read
 
 ---
 
-## 15. What is needed from Shreya
+## 15. Open items and the default to use
 
-Building can start now with clearly marked placeholders. Launch can't happen without the items marked *launch*.
+The build never stops for these. Use the default, show a visible placeholder where a visitor would see the gap, and keep going. Placeholders are styled as a small dashed ink box with the text `[SHREYA: …]`, so they are impossible to miss in a preview. `npm run check:content` fails while any remain, which blocks launch but not the build.
 
-- [ ] *Launch:* resume PDF without the phone number, added as `public/Shreya_Setty_Resume.pdf` (the old one was removed from the repository)
-- [ ] *Launch:* answers to every `[SHREYA: …]` in section 13, or agreement to leave that part out
-- [ ] *Launch:* at least one real image or video per main project, and written permission from teammates to name them or show shared work
-- [ ] *Launch:* domain name, and an email address for the long term (a college address may stop working after graduation)
-- [ ] *Launch:* reading and approving every policy page (docs/LEGAL.md), and setting their dates
-- [ ] *Launch:* approving the look at BUILD-PROMPTS steps 2 and 5, and the words at step 9
-- [ ] The twelve About Me captions rewritten with real memories
-- [ ] Optional: her own sketches to replace any drawn element
+| # | Open item | Default during the build | Blocks launch |
+|---|---|---|---|
+| 1 | Resume PDF without the phone number (`public/Shreya_Setty_Resume.pdf`; the old one was removed from the repository) | Resume buttons link to `/info/#resume`, where a placeholder box says `[SHREYA: resume PDF]`. Never generate a resume | **Yes** |
+| 2 | Long-term email address | `settys@tcd.ie` everywhere an email is shown, plus one `[SHREYA: long-term email]` marker in the policies | **Yes** |
+| 3 | Domain name | `https://example.invalid` in `astro.config.mjs` `site`, canonical links and sitemap, with a `[SHREYA: domain]` comment. Previews are `noindex` | **Yes** |
+| 4 | Project images and videos | The panel and case study picture area shows a large drawing of the pinned element (8.1) | **Yes**, at least one real image per main project |
+| 5 | Teammates' names and permission | Say "a two-person team" or "a four-person team". No names | **Yes**, if names are used |
+| 6 | Each `[SHREYA: …]` in section 13 | Leave the sentence out of the live page. Keep the marker in `content.js` | **Yes** |
+| 7 | The twelve About Me captions | Use the placeholder captions in 13.8, each followed by a `[SHREYA: rewrite]` marker | **Yes** |
+| 8 | Contact form | No form. `/contact/` shows the email address only (section 12) | No |
+| 9 | Policy dates and approval | `[date of launch]` markers | **Yes** |
+| 10 | Sound | Build the toggle and sounds only if step 12 has time. Otherwise leave sound out and hide the toggle | No |
+| 11 | AI training crawlers (docs/QUALITY.md section 4) | Allowed | No |
+| 12 | Shreya's own sketches | Fable's drawings | No |
+
+**What Shreya reviews:** one pull request at the end of the build (docs/BUILD-PROMPTS.md), with screenshots of every island and every page. Nothing merges or deploys without her yes.
 
 ---
 
@@ -1044,6 +1055,9 @@ Building can start now with clearly marked placeholders. Launch can't happen wit
 - [ ] No gradients, glows, blur, stock art, generated art, emoji, logos
 - [ ] One filled button per screen
 
+**Craft**
+- [ ] Section 18.7 passes on every page and every island
+
 **Behaviour**
 - [ ] Loader with real progress, headset, reveal, world, island, panel and take-it-off all work and can be interrupted
 - [ ] Pan, zoom, pinch, inertia, bounds, fly-to and parallax feel smooth at the frame rates in 11.8
@@ -1055,8 +1069,8 @@ Building can start now with clearly marked placeholders. Launch can't happen wit
 - [ ] Resume, email and Quick Version are one click from every screen
 - [ ] Budgets in 11.8 are met, with measured numbers written in the pull request
 
-**Truth and safety**
-- [ ] No `[SHREYA:` left in the built site
+**Truth and safety** (the first item is for launch, not for the end of the build)
+- [ ] No `[SHREYA:` left in the built site (`npm run check:content`)
 - [ ] Every number and claim is in section 13
 - [ ] Everything in docs/LEGAL.md and docs/QUALITY.md is ticked with evidence
 - [ ] Three people have tried it without help, and what they struggled with is fixed
@@ -1064,6 +1078,7 @@ Building can start now with clearly marked placeholders. Launch can't happen wit
 ---
 
 ## 17. What was removed from earlier versions, and why
+18. Craft rules
 
 | Removed | Why |
 |---|---|
@@ -1074,3 +1089,167 @@ Building can start now with clearly marked placeholders. Launch can't happen wit
 | `Portfolio.clan` | It described the Dot World plan and would mislead. This file replaces it |
 
 What carries over: the content in section 13, the legal and quality work (updated), the Cloudflare hosting plan and contact form, and both Claude skills.
+
+---
+
+## 18. Craft rules
+
+General interface rules that apply on top of everything above. When one of these conflicts with an earlier section, the earlier section wins.
+
+### 18.1 Ban list: what makes a site look machine-made
+
+Check every screen against this list. Any match is a bug.
+
+**Colour and surface**
+1. Gradients of any kind, including purple or blue ones. Our violet sea is one flat colour with a dot pattern.
+2. Neon glow, halos, glowing borders. Use the flat ink shadow from 5.5.
+3. Glass cards with blur. Panels are solid paper.
+4. Gradient text. Text is ink.
+5. Blurry colour blobs in the background.
+
+**Type**
+6. Inter or the system font for everything. Use the two fonts in 5.2.
+7. A huge vague headline ("Crafting digital experiences"). Use the specific loader sentence and specific page headings.
+
+**Layout**
+8. A centred hero with two buttons and a mockup.
+9. A "New" pill or sparkle above headings.
+10. Three identical icon cards in a row. Bento grids.
+11. "01 / 02 / 03" step numbers.
+12. Counters ("10k+ lines of code", "5+ years"). The only numbers are the measured ones in 13.2.
+13. A four-column footer of links. Use the single-row footer in section 3.
+14. Every plain-page section with the same height and padding. Vary on purpose.
+
+**Pictures and components**
+15. Emoji, stock icon sets, sparkle icons.
+16. Faceless blob people, AI illustrations, stock photos. People follow 5.3 rule 8.
+17. Testimonial carousels, fake avatars, star ratings.
+18. Shimmer or light-sweep buttons, glowing cursors, custom cursors.
+
+**Motion**
+19. Fade-up on every element. Each element type has its own move (section 6).
+20. Particles, floating 3D shapes, shader backgrounds.
+21. Scroll hijacking on plain pages. The map is the only place where the wheel zooms.
+22. Endless marquees and carousels.
+
+**Words**
+23. Vague uplift ("Unlock your potential", "passionate about pixels").
+24. Long dashes and lists of three adjectives.
+25. "Get Started", "Learn More", "Submit". Say what happens.
+26. Lorem ipsum or placeholder text that could ship. Placeholders are only the `[SHREYA: …]` boxes from section 15.
+
+### 18.2 Every control has every state
+
+Normal, hover, keyboard focus, pressed, disabled (only where truly needed), loading, error, success. Lists and search results also need an empty state. Hover, focus and pressed have **more** contrast than normal, never less.
+
+| Control | Normal | Hover | Pressed | Loading |
+|---|---|---|---|---|
+| Filled button | Ink fill, paper text, min 44 px tall (48 px on phones), 3 px flat ink shadow below | Background `#2A2640`, lifts 2 px, shadow 5 px | Down 1 px, shadow 1 px, scale 0.97 | Keeps its width, words change ("Sending…") |
+| Outline pill | Paper fill, 2.5 px ink border | Fill `--sun` | Down 1 px | Same as filled |
+| Label pill | 5.5 | Lifts 2 px | Down 1 px | n/a |
+| Pin | 5.5 | Scales to 1.1, 150 ms | Scale 0.95 | n/a |
+| Text link | Ink, underlined | Underline `--sea`, arrow moves 4 px right | n/a | n/a |
+
+Feedback changes more than colour: shape, position, icon or words too.
+
+### 18.3 Motion details
+
+| Token | Value | Use |
+|---|---|---|
+| `--ease` | `cubic-bezier(.22, .61, .36, 1)` | CSS transitions (GSAP uses the eases in 9.1) |
+| `--d-press` | 100 ms | Button press |
+| `--d-quick` | 200 ms | Hover, focus |
+| `--d-settle` | 300 ms | Panels, menus |
+| `--d-exit` | 170 ms | Anything leaving. Exits are faster than entrances |
+
+- Nobody waits for an animation. Any input interrupts it.
+- Nothing bounces more than once.
+- Try CSS first, then GSAP.
+- Listen for changes to `prefers-reduced-motion` while the page is open, not only on load.
+- Never use `Math.random()` for anything visible. Idle-animation offsets, pop-up target timings and small placement jitter come from a seeded function of the element id, so every visit and every server render looks the same:
+
+```js
+export function seeded(id, salt = 0) {
+  let h = 2166136261 ^ salt;
+  for (const c of id) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return ((h >>> 0) % 10000) / 9999; // 0 to 1
+}
+```
+
+  For repeated random events (targets popping up), seed a small generator (mulberry32) with this value.
+
+### 18.4 Type details
+
+- Self-host fonts as WOFF2, subset to the characters used. `font-display: swap`. Fallbacks have `size-adjust` set so text does not jump when the real font arrives.
+- Uppercase text (loader, `MENU`, page H1s) is typed in normal case in the HTML and uppercased with `text-transform`, so screen readers do not spell it out.
+- Left-align reading text. Centre only short text of 3 lines or fewer.
+- Hierarchy comes from size first, then weight, then colour.
+- `font-variant-numeric: tabular-nums` on the loader percentage and the form character count.
+- Input text is at least 16 px, so iPhones do not zoom in.
+
+### 18.5 Layout details
+
+- 8 px spacing grid (4 px for small type adjustments). Steps: 8, 16, 24, 32, 48, 64, 96, 120.
+- Plain pages: content width 1,080 px, reading width 65 characters, form width 640 px, side margins 24 px (16 px below 360 px).
+- Design phone first, then widen. Test at 320, 375, 768, 1024, 1440 and 1920 px, portrait and landscape, and at a height of 600 px.
+- Main actions sit where the thumb is: the lower half of the screen on phones (Fitts's law). Few choices at once (Hick's law): the menu has 8 islands and at most 6 page links.
+- Corners: pills fully rounded, panels 18 px, picture areas and fields 10–12 px. A corner inside another is never rounder than the one around it.
+
+| Layer | `z-index` |
+|---|---|
+| World (sea, islands, sky) | 0–9 |
+| Labels and pins | 10 |
+| Corner controls and phone bar | 20 |
+| Panel | 30 |
+| Hint and reward pills | 35 |
+| Menu dialog | 50 |
+| Headset screen | 80 |
+| Loader | 90 |
+| Skip link | 100 |
+
+### 18.6 Forms, loading and feedback
+
+- Never grey out `Send Message`. Let people send, then move focus to the first problem.
+- Correct `type`, `name`, `autocomplete` and `inputmode`. Never block pasting. Trim spaces at the ends.
+- Enter sends from single-line fields. In the message box it makes a new line.
+- Warn before leaving `/contact/` with an unsent message (`beforeunload`, only when the message box has text).
+- Wait 200 ms before showing a loading state, then keep it at least 400 ms, so it never flickers.
+- Every action gets a visible response within 100 ms.
+- Every failure says what to do next.
+
+| Place | Words |
+|---|---|
+| Email empty | "Add your email so Shreya can reply." |
+| Bad email | "Add an @ and a domain, like name@example.com." |
+| Message too short | "Add a few more words (at least 10 characters)." |
+| Message too long | "That's a bit long. Please keep it under 2,000 characters." |
+| Consent missing | "Tick this box so Shreya can reply to you." |
+| Too many tries | "That's a few tries in a row. Please wait a minute and try again." |
+| Offline | "You're offline. The map still works, and you can email settys@tcd.ie." |
+| Copied (email copy button) | "Copied." |
+
+### 18.7 Release checks for every screen
+
+- [ ] **Cover the name:** with "Shreya Setty" hidden, the site could still only be hers (headset, her islands, her facts).
+- [ ] **Ban list (18.1):** no matches.
+- [ ] **States (18.2):** every control shows all its states.
+- [ ] **Five questions:** Is there one clear main action? Do destructive or leaving actions look and read differently? Do empty states say what to do next? Are errors specific and fixable? Does the phone version keep the same order of choices?
+- [ ] **Sizes (18.5)**, 200% text, a real iPhone and Android phone. Nothing covers text.
+- [ ] **Privacy:** the Network panel shows requests to this site only; storage is empty (docs/LEGAL.md 4.3).
+
+**Prompt for reviewing a screen with Claude:**
+
+> Restate the visitor's goal on this screen and list your assumptions. Then return: (1) the hierarchy and the one primary action, (2) states for default, hover, focus, disabled, loading, empty and error, (3) every piece of text with its character limit, (4) accessibility checks, (5) open questions ranked by risk. Mark anything unsupported as ASSUMPTION. Compare with DESIGN.md and quote the rule for each problem.
+
+### 18.8 Edge cases to test
+
+- A deep link (`/?island=about&item=espresso`) opened on a phone, and during a slow load.
+- `Skip Intro` pressed at 3% loading.
+- Back button after opening a panel, after flying between three islands, and after the menu.
+- Tab hidden for 5 minutes in the middle of a fly-to, then shown again.
+- Window resized from 1440 px to 375 px with a panel open.
+- Pinch-zooming the whole page on a phone (browser zoom) while the map is open.
+- Search with an empty string, 200 characters, accents ("café") and right-to-left text pasted in.
+- JavaScript blocked; fonts blocked; one island SVG returning 404.
+- Keyboard only from the loader to a case study and back to the same pin.
+
