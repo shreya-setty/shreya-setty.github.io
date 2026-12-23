@@ -6,6 +6,8 @@ import { ISLANDS, WORLD } from '../data/islands.js';
 import { pinsFor } from '../data/pins.js';
 import { seeded } from '../lib/seeded.js';
 import PinBody from './PinBody.astro';
+import { sandbar, seaLife, skyLife } from '../data/sea.js';
+import { SMALL_PRINT } from '../data/pins.js';
 import { TRACK_LENGTH, trackAt } from '../art/experience.js';
 
 // The train's loop as points, for the script that drives it (island-local units).
@@ -25,6 +27,14 @@ const ordered = (slug) => {
 };
 
 const place = (x, y) => `left:${x}px;top:${y}px`;
+const vars = (v) => Object.entries(v).map(([k, value]) => `--${k}:${value}`).join(';');
+const life = (items) => items.map((it) => {
+  const sp = art.sea[it.sprite];
+  return { ...it, sp, style: `${place(it.x + sp.x, it.y + sp.y)};transform-origin:${-sp.x}px ${-sp.y}px;${vars(it.vars)};--p:${seeded(`${it.sprite}-${it.x}-${it.y}`, 5).toFixed(2)}` };
+});
+const onSea = life(seaLife());
+const inSky = life(skyLife());
+const bar = art.sea.sandbar;
 ---
 <section id="map" class="map" aria-label="Map" aria-describedby="map-keys" tabindex="0">
   <p id="map-keys" class="visually-hidden">
@@ -34,6 +44,12 @@ const place = (x, y) => `left:${x}px;top:${y}px`;
   <div class="world" id="world" style={`width:${WORLD.w}px;height:${WORLD.h}px`}>
     <div class="sea" aria-hidden="true" style={`background-image:url(${art.tiles.sea.src})`}>
       <img class="sprite routes" src={art.routes.src} width={art.routes.w} height={art.routes.h} alt="" draggable="false" />
+      <div class="sea-life">
+        <img class="sprite" src={bar.src} width={bar.w} height={bar.h} alt="" draggable="false" style={place(sandbar.x + bar.x, sandbar.y + bar.y)} />
+        {onSea.map((it) => (
+          <img class={`sprite life ${it.cls}`} src={it.sp.src} width={it.sp.w} height={it.sp.h} alt="" draggable="false" loading="lazy" style={it.style} />
+        ))}
+      </div>
       {ISLANDS.map((meta) => {
         const a = art.islands[meta.slug];
         return (
@@ -49,6 +65,14 @@ const place = (x, y) => `left:${x}px;top:${y}px`;
       })}
     </div>
     <div class="marks" id="marks">
+      <details class="mark pin sandbar-pin" style={place(sandbar.x, sandbar.y - 60)}>
+        <summary><span class="pin-dot" aria-hidden="true">i</span><span class="pin-name">{SMALL_PRINT.title}</span></summary>
+        <nav class="sandbar-list" aria-label="Small print">
+          <ul>
+            {SMALL_PRINT.pageLinks.map((link) => <li><a class="text-link" href={link.href}>{link.label}</a></li>)}
+          </ul>
+        </nav>
+      </details>
       {ISLANDS.map((meta, i) => (
         <section class="isle" data-island={meta.slug} aria-labelledby={`isle-${meta.slug}`}>
           <h2 class="mark label-mark" style={place(meta.x, meta.y - meta.h / 2 - 6)}>
@@ -71,5 +95,9 @@ const place = (x, y) => `left:${x}px;top:${y}px`;
       ))}
     </div>
   </div>
-  <div class="sky" id="sky" aria-hidden="true" style={`width:${WORLD.w}px;height:${WORLD.h}px`}><slot name="sky" /></div>
+  <div class="sky" id="sky" aria-hidden="true" style={`width:${WORLD.w}px;height:${WORLD.h}px`}>
+    {inSky.map((it) => (
+      <img class={`sprite life ${it.cls}`} src={it.sp.src} width={it.sp.w} height={it.sp.h} alt="" draggable="false" loading="lazy" style={it.style} />
+    ))}
+  </div>
 </section>

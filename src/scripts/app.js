@@ -73,6 +73,8 @@ export function startApp() {
     const under = islandAt(ISLANDS, cam.x, cam.y);
     if (under) go({ type: 'enter', island: under.slug }, { fly: false });
   });
+  // Clouds thin out when you are close, so they never hide pins (DESIGN.md 7.2).
+  listeners.push((cam) => map.classList.toggle('near', cam.z > 2.5));
   // While panning, the URL keeps up without adding history entries.
   let urlTimer = null;
   listeners.push(() => {
