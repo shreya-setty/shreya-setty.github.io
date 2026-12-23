@@ -3,8 +3,10 @@ import Base from '../layouts/Base.astro';
 import World from '../components/World.astro';
 import Controls from '../components/Controls.astro';
 import Panel from '../components/Panel.astro';
+import Intro from '../components/Intro.astro';
 import '../styles/world.css';
 import '../styles/panel.css';
+import '../styles/intro.css';
 import art from '../data/art.json';
 import { pages } from '../data/pages.js';
 import { profile } from '../data/content.js';
@@ -12,11 +14,13 @@ import { profile } from '../data/content.js';
 <Base page={pages.home} skipTo="#map" bodyClass="home">
   <script is:inline src="/js-on.js" slot="head"></script>
   <link rel="preload" as="image" href={art.tiles.sea.src} slot="head" />
+  <link rel="preload" as="image" href={art.headset.visor.src} slot="head" />
   <main id="main" class="stage">
-    <h1 class="visually-hidden">{profile.heading}</h1>
+    <h1 class="visually-hidden" tabindex="-1">{profile.heading}</h1>
     <Controls />
     <World />
     <Panel />
+    <Intro />
   </main>
   <script>
     import '../scripts/main.js';

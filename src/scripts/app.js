@@ -11,6 +11,7 @@ export function startApp() {
   const map = $('map');
   if (!map) return null;
   const world = $('world');
+  const stage = map.closest('.stage');
   const announce = $('announce');
   const items = {};
   for (const isle of world.querySelectorAll('.isle')) {
@@ -35,6 +36,8 @@ export function startApp() {
     const { state, island } = current;
     const inIsland = state === 'island' || state === 'panel';
     map.dataset.state = state;
+    stage.dataset.state = state;
+    map.inert = state === 'loading' || state === 'headset';
     for (const isle of world.querySelectorAll('.isle')) isle.classList.toggle('current', inIsland && isle.dataset.island === island);
     $('island-bar').hidden = !inIsland;
     $('island-steps').hidden = !inIsland;

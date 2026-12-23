@@ -1,0 +1,73 @@
+/* Loader, headset screen, reveal and hint. DESIGN.md 4.1 to 4.3. */
+.loader, .headset-screen { display: none; }
+.js .loader, .js .headset-screen:not([hidden]) { display: flex; }
+
+.loader, .headset-screen {
+  position: absolute; inset: 0;
+  background-color: var(--night);
+  background-image: radial-gradient(var(--night-3) 1.5px, transparent 1.6px);
+  background-size: 28px 28px;
+}
+.loader {
+  z-index: 60; flex-direction: column; justify-content: space-between;
+  padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+}
+.loader-title {
+  margin: 0; max-width: 12ch;
+  font-family: var(--font-display); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(2.6rem, 8vw, 7.5rem); line-height: 0.95; letter-spacing: -0.01em;
+  color: var(--text);
+}
+.loader-title .w { display: inline-block; white-space: nowrap; }
+.loader-title .l { display: inline-block; }
+.loader-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.loader-count {
+  margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(3.5rem, 9vw, 6rem); line-height: 1;
+  color: var(--lamp); font-variant-numeric: tabular-nums;
+}
+.loader-slow { margin: 6px 0 0; color: var(--text-soft); }
+.loader-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.headset-screen { z-index: 20; flex-direction: column; align-items: center; justify-content: center; gap: clamp(20px, 5vh, 44px); overflow: hidden; }
+.headset-move { width: min(62vw, 100vh); transform-origin: 50% 51.25%; cursor: pointer; }
+.headset-tilt { transition: transform 200ms var(--ease); }
+.headset { position: relative; width: 100%; animation: float 4s ease-in-out infinite alternate; }
+.headset .layer { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+.headset .strap { transform-origin: 50% 60%; animation: sway 5.3s ease-in-out infinite alternate; }
+.headset .dark { opacity: 0; }
+.headset-shadow {
+  position: absolute; left: 14%; right: 12%; bottom: 3%; height: 8%;
+  background: var(--shadow); border-radius: 50%;
+}
+.lens { position: absolute; border-radius: 50%; overflow: hidden; background-color: var(--sea); background-size: 20px 20px; image-rendering: pixelated; }
+.lens.merge { opacity: 0; pointer-events: none; }
+.peek { position: absolute; height: auto; image-rendering: pixelated; animation: drift 14s ease-in-out infinite alternate; animation-delay: calc(var(--n) * -3.7s); }
+.lens:hover .peek { animation: wiggle 500ms var(--ease) 1; }
+.put-on { position: relative; z-index: 1; }
+@keyframes float { from { transform: translateY(-3px); } to { transform: translateY(3px); } }
+@keyframes sway { from { transform: rotate(-1deg); } to { transform: rotate(1deg); } }
+@keyframes drift { from { transform: translate(-4%, 2%); } to { transform: translate(5%, -3%); } }
+@keyframes wiggle { 25% { transform: rotate(-6deg); } 60% { transform: rotate(5deg); } }
+.reduced .headset, .reduced .headset .strap, .reduced .peek, .paused .headset, .paused .headset .strap, .paused .peek { animation: none; }
+
+.hint {
+  position: absolute; z-index: 30; left: 50%; bottom: calc(max(16px, env(safe-area-inset-bottom)) + 4px);
+  transform: translateX(-50%); margin: 0; padding: 10px 18px; max-width: calc(100vw - 32px);
+  background: var(--night-2); border: 2.5px solid var(--line); border-radius: 999px;
+  font-weight: 700; font-size: 0.9375rem; text-align: center; pointer-events: none;
+}
+
+/* What shows in which state. */
+.js .stage[data-state="loading"] .map, .js .stage[data-state="headset"] .map,
+.js .stage:not([data-state]) .map { visibility: hidden; }
+.js .stage.revealing .map { visibility: visible; z-index: 25; }
+.js .stage[data-state="loading"] .hud, .js .stage:not([data-state]) .hud { display: none; }
+.js .stage[data-state="headset"] .hud-bottom-right, .js .stage[data-state="headset"] .hud-top-centre,
+.js .stage[data-state="headset"] .hud-bottom-centre, .js .stage.revealing .hud-bottom-right { display: none; }
+.js .stage[data-state="headset"] .hud { z-index: 22; }
+
+@media (max-width: 767px) {
+  .headset-move { width: 88vw; }
+  .loader-foot { flex-direction: column; align-items: flex-start; }
+  .hint { font-size: 0.8125rem; border-radius: 16px; bottom: calc(max(16px, env(safe-area-inset-bottom)) + 120px); }
+}

@@ -1,7 +1,7 @@
 # Build log
 
 ## Status
-Current step: 4 (step 5 was done first; islands 6 to 8 are being drawn alongside)
+Current step: 6 (islands 6 to 8 are being drawn together)
 Last updated: 2026-12-23
 
 ## Steps
@@ -113,3 +113,14 @@ Escape closes the panel, then the menu, then leaves the island for the world. Ba
 - `scripts/preview-island.mjs <slug> <out.png>` draws one island without a full build.
 - Ran: build, unit tests (29 pass), browser tests (28 pass), link check (262, none broken).
 - Not checked yet: axe on the panel (step 11), frame rate with every island drawn (step 12).
+
+## Step 4 notes (loader, headset, reveal)
+
+- Loader counts real loads: the fonts, the headset drawings and every sea and island sprite in the page. A test holds the island art back and checks the count stays under 100 and the loader stays up; Skip Intro pressed early takes effect the moment the art arrives.
+- The headset is five pixel sprites in a `div role="img"` (strap, two lenses with the sea peek, visor, dark visor), not one inline SVG as DESIGN 6.1 says, because all art is now pixel sprites (Sai's request). Same accessible name.
+- Reveal is one GSAP timeline (1.6 s): grow and centre, visor darkens, lenses slide together, the map opens through a growing circle while drifting from 1.15x to 1x. A second click or key jumps to the end. Take It Off plays it backwards in 1.2 s.
+- Reduced motion: no letter animation, 300 ms cross-fades.
+- Deep links (`?view=world`, `?island=`) wait under the loader for the art, then go straight in.
+- `MENU` pill on the headset screen comes with step 10.
+- Ran: build, unit tests (29 pass), browser tests (35 pass: the journey by mouse, by keyboard, by wheel, with reduced motion, by deep link, on a held-back connection, and with JavaScript off).
+- Not checked: swipe up on a real phone (the code path is the same pointer handler; needs a person with a phone).
