@@ -2,7 +2,7 @@
 // overlapping circles, never one perfect circle (DESIGN.md 5.3 rule 5). Origin: base centre.
 import { T } from '../data/tokens.js';
 import { seeded } from '../lib/seeded.js';
-import { circ, g, oval, path, rect, shadow, smooth } from './draw.js';
+import { circ, g, oval, path, pix, rect, shadow, smooth } from './draw.js';
 
 /** Overlapping circles drawn as one outlined clump with a darker lower-right side. */
 function clump(blobs, fill, dark) {
@@ -62,14 +62,13 @@ export function pond(x, y, w, h, id, o = {}) {
     path(`M${-w * 0.2} ${-h * 0.1}q6 -4 12 0t12 0`, 'none', { sw: 2, stroke: T.moon, op: 0.55 }) +
     path(`M${w * 0.02} ${h * 0.16}q5 -3 10 0`, 'none', { sw: 2, stroke: T.moon, op: 0.55 });
   for (let i = 0; i < (o.ducks || 0); i += 1) {
-    const dx = (i - ((o.ducks - 1) / 2)) * 16;
+    const dx = (i - ((o.ducks - 1) / 2)) * 24;
     out += g(dx, (i % 2) * 6 - 2, duck(), { cls: 'duck' });
   }
   return g(x, y, out, { id: o.id });
 }
 
-export const duck = () =>
-  oval(0, 0, 5, 3.2, T.moon, { sw: 1.8 }) + circ(4.5, -3.5, 2.6, T.moon, { sw: 1.8 }) + path('M7 -3.5L9.5 -3', 'none', { sw: 1.8, stroke: T.projects });
+export const duck = () => pix(0, 3, ['...MM.', 'MMMMMO', '.MMMM.'], { M: T.moon, O: T.projects });
 
 /** A few rocks. */
 export const rocks = (x, y, o = {}) =>

@@ -36,9 +36,8 @@ export const sailboat = (x, y, o = {}) =>
 export const rowboat = (x, y, people = '') =>
   g(x, y, [
     wake(16),
-    path('M-18 -3Q0 9 18 -3Q0 2 -18 -3Z', T.wood),
-    path('M-18 -3Q0 9 18 -3L14 5Q0 11 -14 5Z', T.wood),
     people,
+    path('M-24 -6L24 -6L18 6L-18 6Z', T.wood),
     path('M-4 -2L-22 6M6 -2L24 6', 'none', { sw: 2 }),
     lantern(16, -10), line(16, -3, 16, -10, { sw: 1.5 }),
   ], { cls: 'boat' });

@@ -7,6 +7,6 @@
 .cells figure { border-radius: 10px; overflow: hidden; background-color: var(--sea); background-image: radial-gradient(var(--sea-dot) 2px, transparent 2.5px); background-size: 22px 22px; }
 .cells figure.night { background-color: var(--night); background-image: radial-gradient(var(--night-3) 2px, transparent 2.5px); }
 .cells figure.ground { background: var(--projects); }
-.cells svg { width: 100%; height: auto; }
+.cells img { width: 100%; height: auto; image-rendering: pixelated; }
 .cells figcaption { background: var(--night-2); color: var(--text-soft); font-size: 0.75rem; padding: 4px 8px; }
 .sign { font-family: var(--font-body); font-weight: 700; }

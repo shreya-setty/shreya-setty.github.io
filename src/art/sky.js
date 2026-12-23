@@ -1,6 +1,7 @@
 // Clouds, birds, the blimp and other things in the sky (DESIGN.md 7.2).
 import { T } from '../data/tokens.js';
 import { circ, g, line, oval, path, poly, rect, word } from './draw.js';
+import { letterWidth } from './letters.js';
 
 const CLOUDS = [
   'M-50 14q-16 -4 -8 -18q-2 -18 18 -18q8 -16 28 -10q16 -12 32 2q22 -2 22 18q16 8 2 20q-4 8 -16 6h-66q-12 4 -12 0z',
@@ -36,8 +37,8 @@ export const blimp = (x, y, text) =>
     rect(-16, 24, 30, 10, T.experience, { r: 4, sw: 2.5 }),
     rect(-10, 26.5, 5, 4, T.lamp, { sw: 1.2 }), rect(-1, 26.5, 5, 4, T.lamp, { sw: 1.2 }),
     line(74, -4, 96, -4, { sw: 1.5 }),
-    path('M96 -15L262 -15L254 -4L262 7L96 7Z', T.moon, { sw: 2.5, cls: 'flutter' }),
-    word(176, 0.5, text, 12.5),
+    path(`M96 -18L${114 + letterWidth(text)} -18L${105 + letterWidth(text)} -4.5L${114 + letterWidth(text)} 9L96 9Z`, T.moon, { sw: 3 }),
+    word(102 + letterWidth(text) / 2, 3, text),
   ], { cls: 'blimp' });
 
 export const balloon = (x, y) =>

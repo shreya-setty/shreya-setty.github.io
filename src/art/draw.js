@@ -2,12 +2,18 @@
 // these, so the rules in DESIGN.md 5.3 hold everywhere: ink outlines in world units,
 // round joins, one flat fill per shape, no gradients, glows or filters.
 import { T } from '../data/tokens.js';
+import { letters, letterWidth } from './letters.js';
 
 export const n = (v) => Math.round(v * 10) / 10;
 
+// Every drawing is rendered to pixel sprites: one sprite pixel is PX world units.
+// Strokes are never thinner than one pixel, and groups sit on the pixel grid.
+export const PX = 3;
+const snap = (v) => Math.round(v / PX) * PX;
+
 function extra(o = {}) {
   let s = '';
-  if (o.sw !== undefined) s += o.sw === 0 ? ' stroke="none"' : ` stroke-width="${o.sw}"`;
+  if (o.sw !== undefined) s += o.sw === 0 ? ' stroke="none"' : ` stroke-width="${Math.max(o.sw, o.thin ? 0 : PX)}"`;
   if (o.stroke) s += ` stroke="${o.stroke}"`;
   if (o.op !== undefined) s += ` opacity="${o.op}"`;
   if (o.dash) s += ` stroke-dasharray="${o.dash}"`;
@@ -32,7 +38,7 @@ export const line = (x1, y1, x2, y2, o = {}) =>
 
 /** A group. `x, y` move it; `o.id` names it for pins, search and animation. */
 export const g = (x, y, children, o = {}) => {
-  const move = x || y ? `translate(${n(x)} ${n(y)})` : '';
+  const move = x || y ? `translate(${o.free ? n(x) : snap(x)} ${o.free ? n(y) : snap(y)})` : '';
   const t = [move, o.t].filter(Boolean).join(' ');
   return `<g${extra({ ...o, t: t || undefined })}>${Array.isArray(children) ? children.join('') : children}</g>`;
 };
@@ -40,25 +46,25 @@ export const g = (x, y, children, o = {}) => {
 /** A flat cast shadow on the ground, to the bottom right (light comes from the top left). */
 export const shadow = (cx, cy, rx, ry = rx * 0.32) => oval(cx + rx * 0.18, cy, rx, ry, T.shadow, { sw: 0 });
 
-/** Short words on a drawn sign: Atkinson 700, ink on moon. DESIGN.md 5.3 rule 9. */
-export const word = (x, y, text, size = 11, o = {}) =>
-  `<text x="${n(x)}" y="${n(y)}" text-anchor="${o.anchor || 'middle'}" font-size="${size}" fill="${o.fill || T.ink}" stroke="none" class="sign">${text}</text>`;
+/** Short words on a drawn sign, in the site's own pixel letters (art/letters.js). */
+export const word = (x, y, text, size = 1, o = {}) => letters(x, y, text, { scale: size > 3 ? 1 : size, fill: o.fill, anchor: o.anchor });
 
 /** A sign board with a word on it, centred on x, with its bottom edge at y. */
 export const sign = (x, y, text, o = {}) => {
-  const size = o.size || 11;
-  const w = o.w || Math.max(26, text.length * size * 0.66 + 12);
-  const h = size + 9;
+  const scale = o.scale || 1;
+  const w = letterWidth(text, scale) + PX * 4;
+  const h = PX * 5 * scale + PX * 4;
+  const cx = snap(x);
+  const by = snap(y);
   return (
-    rect(x - w / 2, y - h, w, h, o.fill || T.moon, { r: 3, sw: o.sw || 2 }) +
-    word(x, y - h / 2 + size * 0.36, text, size, { fill: o.ink })
+    rect(cx - snap(w / 2), by - h, snap(w / 2) * 2, h, o.fill || T.moon, { sw: PX }) +
+    letters(cx, by - PX * 2, text, { scale, fill: o.ink })
   );
 };
 
-/** The root of any drawing: sets the outline defaults that every shape inherits. */
-export const svgRoot = (w, h, body, o = {}) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${o.vx || 0} ${o.vy || 0} ${n(w)} ${n(h)}" width="${n(w)}" height="${n(h)}"${o.attrs || ''}>` +
-  `<g fill="none" stroke="${T.ink}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${body}</g></svg>`;
+/** The outline defaults that every shape inherits. */
+export const inked = (body) =>
+  `<g fill="none" stroke="${T.ink}" stroke-width="${PX}" stroke-linejoin="round" stroke-linecap="round">${body}</g>`;
 
 /** A smooth closed curve through points (Catmull-Rom turned into cubic curves). */
 export function smooth(points) {
@@ -90,4 +96,30 @@ export function tint(hex, amount = 0.14) {
     return Math.round(k + (207 - k) * amount).toString(16).padStart(2, '0');
   };
   return `#${c(16)}${c(8)}${c(0)}`.toUpperCase();
+}
+
+/**
+ * True pixel art for the smallest things, drawn as rows of characters: each character is
+ * one sprite pixel, looked up in `palette` ('.' is empty). The grid's bottom centre sits
+ * at (x, y). Runs of the same colour are merged into one path.
+ */
+export function pix(x, y, rows, palette, o = {}) {
+  const width = Math.max(...rows.map((r) => r.length));
+  const left = snap(x) - Math.floor(width / 2) * PX;
+  const top = snap(y) - rows.length * PX;
+  const paths = {};
+  rows.forEach((row, r) => {
+    let c = 0;
+    while (c < row.length) {
+      const ch = row[c];
+      let end = c;
+      while (end < row.length && row[end] === ch) end += 1;
+      if (ch !== '.' && palette[ch]) {
+        paths[ch] = (paths[ch] || '') + `M${left + c * PX} ${top + r * PX}h${(end - c) * PX}v${PX}h${-(end - c) * PX}z`;
+      }
+      c = end;
+    }
+  });
+  const body = Object.entries(paths).map(([ch, d]) => `<path d="${d}" fill="${palette[ch]}" stroke="none"/>`).join('');
+  return o.id || o.cls ? `<g${o.id ? ` id="${o.id}"` : ''}${o.cls ? ` class="${o.cls}"` : ''}>${body}</g>` : body;
 }

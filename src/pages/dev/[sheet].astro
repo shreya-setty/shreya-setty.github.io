@@ -2,15 +2,14 @@
 // Internal contact sheets for checking the art. Not linked, noindex, left out of the
 // sitemap, and only built when DEV_PAGES=1 (so never part of the production build).
 import Base from '../../layouts/Base.astro';
-import { sheets } from '../../art/sheets.js';
+import art from '../../data/art.json';
 import '../../styles/dev.css';
 
 export function getStaticPaths() {
-  if (import.meta.env.PROD && process.env.DEV_PAGES !== '1') return [];
-  return Object.keys(sheets).map((sheet) => ({ params: { sheet } }));
+  return Object.keys(art.sheets).map((sheet) => ({ params: { sheet } }));
 }
 const { sheet } = Astro.params;
-const data = sheets[sheet]();
+const data = art.sheets[sheet];
 const page = { path: `/dev/${sheet}/`, title: `Art sheet: ${sheet}`, description: 'Internal art sheet.', noindex: true };
 ---
 <Base page={page}>
@@ -20,7 +19,7 @@ const page = { path: `/dev/${sheet}/`, title: `Art sheet: ${sheet}`, description
     <div class={`cells ${data.wide ? 'wide' : ''}`}>
       {data.cells.map((cell) => (
         <figure class={cell.on || 'sea'}>
-          <Fragment set:html={cell.svg} />
+          <img src={cell.src} width={cell.w} height={cell.h} alt="" />
           <figcaption>{cell.name}</figcaption>
         </figure>
       ))}

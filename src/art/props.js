@@ -1,16 +1,10 @@
 // Street furniture and small props. Origin: base centre. DESIGN.md 5.3.
 import { T } from '../data/tokens.js';
-import { circ, g, line, oval, path, rect, shadow, word } from './draw.js';
+import { circ, g, line, oval, path, pix, rect, shadow, sign } from './draw.js';
 
-/** A street lamp. Lamps are flat circles of lamp-light, never glows. */
+/** A street lamp. Lamps are flat lamp-light, never glows. */
 export const lamp = (x, y, o = {}) =>
-  g(x, y, [
-    oval(2, 0, 6, 2, T.shadow, { sw: 0 }),
-    line(0, 0, 0, -26, { sw: 3 }),
-    path('M-3 0L3 0', 'none', { sw: 3 }),
-    path('M0 -26Q0 -32 6 -32', 'none', { sw: 2.5 }),
-    circ(7, -30, 4.2, T.lamp, { sw: 2 }),
-  ], { id: o.id });
+  pix(x, y, ['.KKKK', 'KLLLK', 'KLLLK', '.KKKK', '..K..', '..K..', '..K..', '..K..', '..K..', '..K..', '.KKK.'], { K: T.ink, L: T.lamp }, { id: o.id });
 
 export const bench = (x, y, o = {}) =>
   g(x, y, [
@@ -20,22 +14,18 @@ export const bench = (x, y, o = {}) =>
     path('M-10 -3L-10 0M10 -3L10 0', 'none', { sw: 2.5 }),
   ], { id: o.id });
 
-export const bike = (x, y, o = {}) =>
-  g(x, y, [
-    circ(-9, -6, 6, 'none', { sw: 2.2 }), circ(9, -6, 6, 'none', { sw: 2.2 }),
-    path('M-9 -6L-3 -15L6 -15L9 -6M-3 -15L1 -6L6 -15M-5 -17L-1 -17M6 -15L5 -19L9 -20', 'none', { sw: 2.2, stroke: o.fill || T.experience }),
-    path('M-9 -6L-3 -15L6 -15L9 -6M-3 -15L1 -6L6 -15', 'none', { sw: 1, op: 0 }),
-  ], { id: o.id });
+const BIKE = ['...FF...FF.', '....FFFFF..', '.KKK.F.FKKK', 'K...KFK...K', 'K...K.K...K', '.KKK...KKK.'];
+export const bike = (x, y, o = {}) => pix(x, y, BIKE, { K: T.ink, F: o.fill || T.experience }, { id: o.id });
 
 export const bikeRack = (x, y) =>
-  g(x, y, path('M-18 0L-18 -9Q-18 -13 -14 -13L14 -13Q18 -13 18 -9L18 0', 'none', { sw: 2.5 }) + bike(-9, 0, { fill: T.education }) + bike(10, 1));
+  g(x, y, rect(-36, -3, 72, 3, T.ink, { sw: 0 }) + bike(-18, 0, { fill: T.education }) + bike(18, 0));
 
 export const crate = (x, y, label, o = {}) =>
   g(x, y, [
     oval(2, 0, 10, 2.5, T.shadow, { sw: 0 }),
     rect(-8, -14, 16, 14, o.fill || T.wood, { r: 1.5, sw: 2 }),
     path('M-8 -9.5L8 -9.5M-8 -4.5L8 -4.5', 'none', { sw: 1.5 }),
-    label ? rect(-7, -11.5, 14, 7, T.moon, { sw: 1.2 }) + word(0, -6, label, 5.5) : '',
+    label ? rect(-5, -11, 10, 5, T.moon, { sw: 0 }) : '',
   ], { id: o.id });
 
 export const crates = (x, y, label) => crate(x - 9, y, label) + crate(x + 9, y, label) + crate(x, y - 13, label);
@@ -43,8 +33,7 @@ export const crates = (x, y, label) => crate(x - 9, y, label) + crate(x + 9, y, 
 export const bin = (x, y) =>
   g(x, y, oval(1, 0, 6, 2, T.shadow, { sw: 0 }) + path('M-5 -12L5 -12L4 0L-4 0Z', T.education, { sw: 2 }) + rect(-6, -14.5, 12, 3, T.educationSide, { r: 1.2, sw: 2 }));
 
-export const bollard = (x, y) =>
-  g(x, y, rect(-2.5, -8, 5, 8, T.wood, { r: 1.5, sw: 2 }) + rect(-3.5, -10.5, 7, 3.5, T.moon, { r: 1.5, sw: 2 }));
+export const bollard = (x, y) => pix(x, y, ['KKK', 'KMK', 'KKK', 'KWK', 'KKK'], { K: T.ink, M: T.moon, W: T.wood });
 
 export const ropeCoil = (x, y) =>
   g(x, y, oval(0, -2, 7, 3.5, T.sand, { sw: 2 }) + oval(0, -4.5, 6, 3, T.sand, { sw: 2 }) + oval(0, -4.5, 2, 1, T.ink, { sw: 0 }));
@@ -96,3 +85,12 @@ export const board = (x, y, w, h, o = {}) =>
     rect(-w / 2, -h - 6, w, h, o.fill || T.moon, { r: 2, sw: 2.5 }),
     o.on || '',
   ], { id: o.id });
+
+/** A big labelled crate, large enough for a word in pixel letters. */
+export const bigCrate = (x, y, label) =>
+  g(x, y, [
+    oval(3, 0, 30, 5, T.shadow, { sw: 0 }),
+    rect(-27, -33, 54, 33, T.wood, { sw: 3 }),
+    path('M-27 -24L27 -24M-27 -6L27 -6', 'none', { sw: 3 }),
+    sign(0, -9, label),
+  ]);
