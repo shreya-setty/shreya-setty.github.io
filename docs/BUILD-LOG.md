@@ -1,13 +1,13 @@
 # Build log
 
 ## Status
-Current step: 2 (next)
+Current step: 3 (next)
 Last updated: 2026-12-23
 
 ## Steps
 - [x] 0 Plan
 - [x] 1 Foundation
-- [ ] 2 The art kit
+- [x] 2 The art kit
 - [ ] 3 Camera and input
 - [ ] 4 Loader, headset and reveal
 - [ ] 5 Projects island
@@ -73,6 +73,8 @@ Escape closes the panel, then the menu, then leaves the island for the world. Ba
 - **svgo not installed.** Its own dependencies fail `npm audit`. The art is written as small drawing functions, so there is nothing for it to optimise. Astro's copy of svgo is pinned to patched sub-dependencies with `overrides` in `package.json`.
 - **Icons and sharing image** in `public/` are interim drawings until step 9 remakes them from the finished headset.
 - **`robots.txt`** is generated from the site address, so it never points at the placeholder domain once `SITE_URL` is set.
+- **Art is written as drawing functions, not `.svg` files.** `src/art/*.js` holds small functions that return hand-written SVG (a person, a house, a ferry). DESIGN.md 11.2 expected one `.svg` file per drawing in `src/islands/`. Functions let the same drawing change colour, pose and lit windows from a seed, and keep outline weights identical everywhere. Each island still renders as one inline `<svg>` with element ids (11.4). Anyone redrawing by hand can replace a function's body with exported SVG.
+- **Contact sheets** are at `/dev/<name>/` and are built only with `DEV_PAGES=1`, so they are never in a production build.
 - No `.clan` file: DESIGN.md section 17 removed it on purpose. This log is the handover.
 
 ## Risks

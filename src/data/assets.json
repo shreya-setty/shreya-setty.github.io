@@ -1,0 +1,66 @@
+[
+  {
+    "file": "src/art/draw.js",
+    "what": "Drawing helpers",
+    "madeBy": "Claude Fable, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/people.js",
+    "what": "Small people in eight poses",
+    "madeBy": "Claude Fable, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/nature.js",
+    "what": "Trees, bushes, pond, rocks, planter",
+    "madeBy": "Claude Fable, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/props.js",
+    "what": "Lamp, bench, bike, crates, bin, cart, flag, table, board, bunting",
+    "madeBy": "Claude Fable, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/buildings.js",
+    "what": "House, shop, tower, block, stall",
+    "madeBy": "Claude Fable, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/sea.js",
+    "what": "Ferry, sailing boat, rowing boat, tug, buoy, wave",
+    "madeBy": "Claude Fable, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/sky.js",
+    "what": "Clouds, birds, gull, blimp, balloon, satellite, paper plane",
+    "madeBy": "Claude Fable, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  },
+  {
+    "file": "src/art/headset.js",
+    "what": "The headset with its lens peek and stickers",
+    "madeBy": "Claude Fable, from DESIGN.md, for Shreya Setty",
+    "date": "2026-12-23",
+    "licence": "own work",
+    "creditNeeded": false
+  }
+]
