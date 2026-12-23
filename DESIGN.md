@@ -25,7 +25,7 @@ This is the single source of truth for what the site is, how it looks and how it
 - `[SHREYA: …]`: a fact only Shreya can supply. Leave the marker in place, never guess, never ship a page that still contains one.
 - *World units* (wu): the coordinate system of the map, explained in 11.4.
 - *Element*: one drawn thing on an island (a building, a person, a boat).
-- *Pin*: the white "i" bubble that opens a panel.
+- *Pin*: the soft cream "i" bubble that opens a panel.
 
 ---
 
@@ -80,7 +80,7 @@ The reference is [polecat.agency](https://www.polecat.agency/) (catalogued at [d
 
 | Take the principle | Leave the actual thing |
 |---|---|
-| Loader that is part of the show | Their sentence, their dotted letter style, their cyan |
+| Loader that is part of the show | Their sentence, their dotted letter style, their bright cyan. Our whole site is a dark, mellow dusk (5.1) |
 | An object that reveals the world (their washing machine) | The washing machine. Ours is a VR headset, drawn from scratch |
 | Separate islands on a dotted sea, named with label pills | Their island shapes, their names, their map layout |
 | Info pins and a left panel with Prev and Next | Their exact panel layout, words and icons |
@@ -101,7 +101,7 @@ When two choices are both acceptable, pick the one that follows more of these, i
 4. **Full, not messy.** Each island holds 25 to 40 elements, clustered, with one landmark that is clearly the largest and most contrasting. No bare ground bigger than about 15% of an island.
 5. **Every element means something.** If it could be on anyone's site, replace it with something from section 13 or section 6.
 6. **One filled button per screen.** The filled ink button is the one main action. Everything else is an outline pill or a plain link.
-7. **Text is always readable.** Text sits on white or cream, in ink, never directly on the sea or on busy art.
+7. **Text is always readable.** Text sits on a dark panel or pill in soft cream (5.1), never directly on the sea or on busy art. Mellow does not mean hard to read.
 8. **It feels smooth.** No jumps, no frozen frames. Every move eases. Every animation can be interrupted.
 9. **It is ours.** No traced, generated or stock art (section 5.6).
 
@@ -141,18 +141,19 @@ There are five states. The site is always in exactly one.
 | State | What the visitor sees | How they get here |
 |---|---|---|
 | `loading` | Loader | First visit to `/` |
-| `headset` | The headset on a yellow dotted backdrop | Loader finished, or "Take It Off" |
+| `headset` | The headset on a dark dotted backdrop | Loader finished, or "Take It Off" |
 | `world` | The whole sea with all islands | "Put It On", or Escape from an island |
 | `island` | Zoomed in on one island | Click an island, its label, or its menu entry |
 | `panel` | A panel open on top of `island` | Click a pin |
 
 ### 4.1 `loading` (0.6 to 3 seconds)
 
-- Full screen, colour `--sun`, the dot grid in ink at 35% opacity (as in the style sample).
+- Full screen, colour `--night`, with a dot grid in `--night-3` (as in the style sample).
 - Top left, in the display font, uppercase, as large as fits in three or four lines (about `clamp(2.6rem, 8vw, 7.5rem)`), line height 0.95:
-  **"HI, I'M SHREYA. I BUILD WORLDS YOU CAN STEP INTO."**
+  **"HANG ON WHILE SHREYA'S WORLD LOADS"**
+  In `--text`. Typed in normal case in the HTML ("Hang on while Shreya's world loads") and uppercased with CSS (18.4). No full stop.
 - The letters appear in a stagger of 30 ms each, rising 12 px from below, each with a slightly different overshoot (`back.out(1.4)` to `back.out(2.2)`).
-- Bottom left, the percentage in the display font at about 6rem: `0%` to `100%`, with `font-variant-numeric: tabular-nums`. It counts **real** progress: fonts, the headset SVG, and the island art for the overview (11.7). Never a fake timer.
+- Bottom left, the percentage in the display font at about 6rem, in `--lamp`: `0%` to `100%`, with `font-variant-numeric: tabular-nums`. It counts **real** progress: fonts, the headset SVG, and the island art for the overview (11.7). Never a fake timer.
 - Bottom right, two outline pills: `Skip Intro` (goes straight to `world`) and `Quick Version (2 min)` (goes to `/info/`).
 - Minimum 600 ms on screen so it doesn't flash. If loading takes more than 8 seconds, show "Still loading… the map is big." under the counter, and keep `Skip Intro` working (it shows the world as soon as the overview art is ready).
 - For screen readers: one hidden live region says "Loading…" once, then "Loaded." once. Not every percentage.
@@ -160,11 +161,11 @@ There are five states. The site is always in exactly one.
 
 ### 4.2 `headset`
 
-- Backdrop: `--sun` with the dot grid, exactly like the loader, so the slide reveals continuity.
+- Backdrop: `--night` with the dot grid, exactly like the loader, so the slide reveals continuity.
 - Centre: the headset (drawing spec in 6.1), about 62% of the viewport width on desktop and 88% on phones, with a soft flat shadow ellipse under it.
 - It floats: up and down 6 px over 4 s, `sine.inOut`, endless. The strap sways 2 degrees.
 - Inside the two lenses, a live peek at the world: the sea with its dot grid and two or three tiny island shapes drifting very slowly. This hints at what is inside.
-- Under the headset: one filled ink pill **`Put It On ↓`** (the one filled button on this screen).
+- Under the headset: one filled `--lamp` pill **`Put It On ↓`** (the one filled button on this screen).
 - Small outline pills stay in the corners: `Shreya Setty` top left (does nothing here), `MENU =` top right, `Quick Version` and `Resume (PDF)` bottom left.
 - Hovering the headset tilts it up to 4 degrees toward the pointer. Hovering a lens makes its islands wiggle once.
 - **Put It On** is triggered by: clicking the button, clicking the headset, pressing Enter or Space when the button is focused, scrolling down (wheel delta over 40), swiping up on a phone, or pressing the down arrow.
@@ -181,7 +182,7 @@ All of it with GSAP, one timeline, interruptible (a second click or key skips to
 | 0.7 to 1.6 s | A circular `clip-path` on the world layer grows from the merged lens at the centre to cover the whole screen (`circle(0px at 50% 50%)` to `circle(150vmax at 50% 50%)`), `power3.inOut`. Inside it, the world is already at its overview zoom, and drifts from 1.15× to 1× as it opens |
 | 1.6 s | The headset layer is hidden (`hidden` attribute, not just transparent). Focus moves to the world's heading (10.4). The hint appears |
 
-**The hint** (once per page load, not stored): a white pill at the bottom centre, "Drag to explore · Scroll or + − to zoom · Click an island". It fades after 6 seconds or on the first interaction.
+**The hint** (once per page load, not stored): a `--night-2` pill at the bottom centre, "Drag to explore · Scroll or + − to zoom · Click an island". It fades after 6 seconds or on the first interaction.
 
 ### 4.4 `world`
 
@@ -207,7 +208,7 @@ All of it with GSAP, one timeline, interruptible (a second click or key skips to
 
 - Clicking a pin opens the panel (8.1) on the left (desktop) or as a bottom sheet (phone).
 - The camera eases so the pinned element sits in the visible part of the screen, not under the panel (shift the camera by half the panel width).
-- The pinned element gets a thick white stroke (8 wu) drawn behind its ink outline, so it stands out from its neighbours, and bobs once. No glow or blur.
+- The pinned element gets a thick `--moon` stroke (8 wu) drawn behind its ink outline, so it stands out from its neighbours, and bobs once. No glow or blur.
 - Prev and Next in the panel move through the pins of this island in reading order (left to right, top to bottom) and then on to the next island.
 - Escape, the `Close` button, or clicking the sea closes the panel. Focus goes back to the pin.
 
@@ -229,37 +230,57 @@ Open `docs/style-sample.html` side by side with this section. The sample is the 
 
 ### 5.1 Colour
 
-Define these as CSS custom properties in `src/styles/tokens.css` and use only these. They were chosen to be different from Polecat's cyan sea and orange-red islands.
+**Mood: dusk.** The whole site is dark and mellow, like the world at evening: a deep slate sea, muted island colours, and warm lamp-light in windows and on the main button. Nothing is neon, pure white or fully saturated. Text is soft cream on dark, not pure white on black, and still passes WCAG AA with room to spare.
+
+Define these as CSS custom properties in `src/styles/tokens.css` and use only these. They were chosen to be different from Polecat's bright cyan sea and orange-red islands.
+
+**Interface and page colours**
 
 | Token | Hex | Use |
 |---|---|---|
-| `--ink` | `#14121F` | Every outline, all text, filled button |
-| `--paper` | `#FFFFFF` | Labels, pins, panels, menu, clouds |
-| `--cream` | `#F4F1EA` | Headset body, page backgrounds of plain pages, sand paths |
-| `--sun` | `#FFE14D` | Loader and headset backdrop |
-| `--sea` | `#6C4DF6` | The sea |
-| `--sea-dot` | `#8F78FF` | Dot grid on the sea |
-| `--sea-foam` | `#FFFFFF` at 85% | Wakes behind boats, waves |
-| `--shadow` | `rgba(20,18,31,0.22)` | All flat cast shadows |
-| `--projects` / `--projects-side` | `#FFB020` / `#B87500` | Projects island ground / its thickness band |
-| `--experience` / `--experience-side` | `#FF5A4E` / `#B8362D` | Work Experience island |
-| `--earlier` / `--earlier-side` | `#3CCB7F` / `#23925A` | Earlier Work isle |
-| `--education` / `--education-side` | `#7FD3FF` / `#3C8FBF` | Education island |
-| `--skills` / `--skills-side` | `#FFD84D` / `#B8961F` | Skills island |
-| `--leadership` / `--leadership-side` | `#FF8FC7` / `#C2508C` | Leadership island |
-| `--about` / `--about-side` | `#46D6C1` / `#23907F` | About Me island |
-| `--contact` / `--contact-side` | `#F4F1EA` / `#BDB6A6` | Contact island |
-| `--grass`, `--grass-dark` | `#3CCB7F`, `#23925A` | Trees, lawns on any island |
-| `--wood` | `#8A5A3B` | Trunks, piers, crates |
-| `--skin-1` to `--skin-5` | `#F2C9A0`, `#D9A27A`, `#B97F57`, `#8C5A3C`, `#5E3B26` | Small people. Use all five, mixed, on every island |
+| `--night` | `#1B1A24` | Loader, headset backdrop, plain page background, 404 |
+| `--night-2` | `#24222F` | Panels, menu, label pills, outline pills, form fields |
+| `--night-3` | `#2F2C3B` | Hover fill, dot grid on `--night`, dividers |
+| `--line` | `#8A84A0` | Borders of pills, panels and fields (4.8:1 on `--night`, 3.4:1 on `--sea`) |
+| `--text` | `#D8D1C2` | All text (11.3:1 on `--night`, 10.3:1 on `--night-2`) |
+| `--text-soft` | `#A9A293` | Secondary text, captions, kickers (6.8:1 on `--night`, 6.2:1 on `--night-2`) |
+| `--lamp` | `#E8B45A` | The one filled button, focus ring, loader percentage, lit windows, lamps (9.1:1 on `--night`) |
+| `--lamp-hover` | `#F0C47A` | Filled button hover |
+| `--error` | `#D98A7F` | Error borders and error text (5.9:1 on `--night-2`) |
+
+**Art colours**
+
+| Token | Hex | Use |
+|---|---|---|
+| `--ink` | `#121019` | Every outline in the art; text on `--lamp` and `--moon` (10:1 and 11.2:1) |
+| `--moon` | `#CFC7B5` | The lightest art colour: headset body, sails, pins, signs, glare. Never pure white |
+| `--cloud` | `#4E5470` | Clouds |
+| `--sea` | `#2A3550` | The sea |
+| `--sea-dot` | `#3A4766` | Dot grid on the sea |
+| `--sea-foam` | `#CFC7B5` at 55% | Wakes behind boats, waves |
+| `--shadow` | `rgba(8,7,12,0.45)` | All flat cast shadows |
+| `--projects` / `--projects-side` | `#C98B4A` / `#8E5F2F` | Projects island ground / its thickness band |
+| `--experience` / `--experience-side` | `#B85C55` / `#7F3D39` | Work Experience island |
+| `--earlier` / `--earlier-side` | `#6E9E77` / `#4A6E52` | Earlier Work isle |
+| `--education` / `--education-side` | `#6F92A8` / `#4B6878` | Education island |
+| `--skills` / `--skills-side` | `#C9AE5D` / `#8C773C` | Skills island |
+| `--leadership` / `--leadership-side` | `#B07A93` / `#7A5266` | Leadership island |
+| `--about` / `--about-side` | `#5E9C92` / `#3F6C65` | About Me island |
+| `--contact` / `--contact-side` | `#BDB3A0` / `#857D6E` | Contact island |
+| `--sand` | `#C9B994` | Paths, shores |
+| `--grass`, `--grass-dark` | `#5F8F62`, `#41664A` | Trees, lawns on any island |
+| `--wood` | `#6E4E3A` | Trunks, piers, crates |
+| `--skin-1` to `--skin-5` | `#E3BC96`, `#C9966F`, `#A8744F`, `#7E5236`, `#553623` | Small people. Use all five, mixed, on every island |
 
 **Rules**
 - Every shape has one flat fill. No gradients anywhere, on art or UI.
 - Shading is one flat darker shade of the same hue (about 30% darker), only on sides that face away from the light. Light comes from the top left everywhere.
 - Each island uses its ground colour plus 2 or 3 accent colours from the table. Never all of them on one island.
-- Text contrast: ink on paper is 18.9:1, ink on cream 17:1, ink on sun 15:1, paper on ink 18.9:1. All pass WCAG AA and AAA. **Never put text on `--sea` or on an island colour.** Labels always sit in a paper pill.
-- UI outlines (pills, inputs, pins) are ink, at least 2 px, which is far above the 3:1 needed for UI components.
-- `color-scheme: light` on `<html>`. `<meta name="theme-color" content="#FFE14D">` on `/`, `#F4F1EA` on plain pages.
+- **Evening light:** windows, street lamps, the lighthouse lamp, the stage lights and boat lanterns are `--lamp`. About a third of windows are lit, the rest `--ink`. This is what makes the dark world feel warm, so do it on every island. Lamps are flat circles, never glows.
+- Outlines are `--ink` on every art shape. The islands and objects are always lighter than the sea, so the outlines read against their own fills, and the island's thickness band separates it from the sea.
+- **Text is never on `--sea` or on an island colour.** Labels sit in a `--night-2` pill with a `--line` border.
+- Contrast is calculated above for every text and UI pair. Do not introduce a new pair without checking it reaches 4.5:1 for text and 3:1 for borders and icons.
+- `color-scheme: dark` on `<html>`. `<meta name="theme-color" content="#1B1A24">` on every page. There is no light mode.
 
 ### 5.2 Type
 
@@ -282,7 +303,7 @@ These rules make every element look like part of one set. Fable draws everything
 
 1. **View:** three-quarter top-down ("map view"): we see the top of things and a little of their front. Every element on an island uses the same angle. Buildings show their front face and roof, not their side.
 2. **Outline:** every closed shape has an ink stroke of **3 wu** (world units, 11.4), `stroke-linejoin="round"`, `stroke-linecap="round"`. Small details inside a shape (windows, buttons) use 2 wu. Nothing has a stroke thicker than 4 wu except the headset (5 wu).
-3. **Fill:** one flat token colour per shape. Windows are `--education` light blue or ink (lit or unlit).
+3. **Fill:** one flat token colour per shape. Windows are `--lamp` (lit, about a third) or `--ink` (unlit).
 4. **Shade:** fronts of buildings are the base colour, roofs one step lighter or a contrasting accent, sides use the `-side` darker shade. One flat cast shadow (`--shadow`) to the bottom right of tall elements.
 5. **Shapes:** chunky and rounded. Corners rounded by 2 to 6 wu. Slightly irregular: no perfect circles for bushes (use 3 to 5 overlapping circles), no ruler-straight coastlines.
 6. **Scale:** a small person is 18 to 24 wu tall. A house about 90 to 120 wu wide. A landmark 220 to 340 wu. Trees 30 to 50 wu. Keep these ratios on every island.
@@ -295,7 +316,7 @@ These rules make every element look like part of one set. Fable draws everything
 
 - **Top:** a blobby closed shape in the island's ground colour, with a 3.5 wu ink outline. Irregular coastline: at least 8 bumps and inlets, never an ellipse.
 - **Thickness band:** the same shape, offset 22 wu down, filled with the `-side` colour and outlined, drawn first (behind the top). This gives the "floating cake slice" depth seen in the style sample.
-- **Shore:** along the bottom edge, a 6 wu wide band of `--cream` sand on parts of the coast, with tiny ink dashes for pebbles.
+- **Shore:** along the bottom edge, a 6 wu wide band of `--sand` on parts of the coast, with tiny ink dashes for pebbles.
 - **Paths:** sand-coloured paths (16 wu wide) with a dotted ink centre line join the landmark to every district.
 - **Districts:** larger islands are divided into named districts by paths, lawns or water inlets. Each district has its own small label pill at higher zoom (zoom above 2.2×).
 - **Water features:** at least one per island: a pond, a canal, a fountain or a pool.
@@ -307,13 +328,13 @@ All UI is DOM (HTML and CSS), not part of the SVG art.
 
 | Element | Look |
 |---|---|
-| **Label pill** | Paper fill, 2.5 px ink border, fully rounded, padding 7 × 16 px, Atkinson 700 15 px, ink. Has a 3 px flat ink shadow offset 0 × 3 px. Hover and focus: lifts 2 px, shadow grows to 5 px |
-| **Pin** | Paper speech-bubble circle, 34 px wide at 1×, 2.5 px ink border, tail pointing down at the element, "i" in Atkinson 700 20 px. It is a `<button>`. Visited pins show a small ink tick instead of "i" (in memory only) |
-| **Filled button** | Ink fill, paper text, fully rounded, min height 44 px, padding 0 × 22 px. Hover: background `#2A2640`. Active: scale 0.97. One per screen |
-| **Outline pill** | Paper fill, 2.5 px ink border, ink text, min height 44 px. Hover: fill `--sun` |
-| **Links in text** | Ink, underlined 2 px, offset 3 px. Hover: underline `--sea` |
-| **Panel** | Paper, 2.5 px ink border, radius 18 px, 4 px flat ink shadow (section 8.1) |
-| **Focus** | `:focus-visible { outline: 3px solid var(--sea); outline-offset: 3px; }` and on dark or sea backgrounds the outline is paper with an ink halo (`box-shadow: 0 0 0 6px var(--ink)`). Never removed |
+| **Label pill** | `--night-2` fill, 2.5 px `--line` border, fully rounded, padding 7 × 16 px, Atkinson 700 15 px, `--text`. 3 px flat `--shadow` below. Hover and focus: fill `--night-3`, lifts 2 px |
+| **Pin** | `--moon` speech-bubble circle, 34 px wide at 1×, 2.5 px `--ink` border, tail pointing down at the element, "i" in Atkinson 700 20 px `--ink`. It is a `<button>`. Visited pins show a small ink tick instead of "i" (in memory only) |
+| **Filled button** | `--lamp` fill, `--ink` text, 2.5 px `--ink` border, fully rounded, min height 44 px, padding 0 × 22 px. Hover: `--lamp-hover`. Active: scale 0.97. One per screen |
+| **Outline pill** | `--night-2` fill, 2.5 px `--line` border, `--text`, min height 44 px. Hover: fill `--night-3`, border `--text-soft` |
+| **Links in text** | `--text`, underlined 2 px in `--text-soft`, offset 3 px. Hover: underline `--lamp` |
+| **Panel** | `--night-2`, 2.5 px `--line` border, radius 18 px, 4 px flat `--shadow` (section 8.1) |
+| **Focus** | `:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }` everywhere. Never removed |
 | **Cursor** | Native. Pointer cursor on pins, labels and islands; grab and grabbing while dragging the map |
 
 ### 5.6 Where the art comes from
@@ -366,11 +387,11 @@ Sea routes (dotted ink lines, 2 wu, dash 2 × 14) join: 1–2, 1–3, 1–5, 1�
 ### 6.1 The headset (not an island, but drawn with the same rules)
 
 - Original design. Not a copy of any real headset (no Meta, Apple, Pico, Valve or HTC shapes or logos).
-- **Body:** a wide rounded rectangle, ratio about 2:1, corner radius 35% of the height, `--cream` fill, 5 wu ink outline. A thickness band below it in `#C9C3B5`, offset 14 wu.
-- **Lenses:** two large circles, each 38% of the body height in radius, ink rims 10 wu wide, glass showing the live sea peek (4.2). One flat white glare curve on each lens, top left.
+- **Body:** a wide rounded rectangle, ratio about 2:1, corner radius 35% of the height, `--moon` fill, 5 wu ink outline. A thickness band below it in `#8F8878`, offset 14 wu.
+- **Lenses:** two large circles, each 38% of the body height in radius, ink rims 10 wu wide, glass showing the live sea peek (4.2). One flat `--moon` glare curve at 55% opacity on each lens, and a small moon in the left lens, top left.
 - **Nose cut:** a rounded triangle notch in the bottom middle, showing the backdrop.
 - **Strap:** a thick `--experience` coral band behind, curving over the top, outlined.
-- **Details:** a `--grass` status light at the top middle; a coral side button on the right; two or three small stickers on the visor that hint at Shreya's life (a donut with pink icing, a tiny espresso cup, a small original mech head silhouette). These stickers are the only "personal" items on the headset.
+- **Details:** a `--grass` status light at the top middle (a flat circle, no glow); a coral side button on the right; two or three small stickers on the visor that hint at Shreya's life (a donut with pink icing, a tiny espresso cup, a small original mech head silhouette). These stickers are the only "personal" items on the headset.
 - **Shadow:** a flat `--shadow` ellipse under it.
 - In the HTML it is an `<svg role="img">` with `aria-label="A cartoon VR headset. Put it on to enter Shreya's world."`
 
@@ -399,7 +420,7 @@ Sea routes (dotted ink lines, 2 wu, dash 2 × 14) join: 1–2, 1–3, 1–5, 1�
 |---|---|
 | A tall crane (district landmark, 300 wu) lifting a glowing five-point star on a cable | 1 |
 | A second smaller crane placing another star | 1 |
-| A constellation drawn above the harbour in the sky: 8 stars (paper fill, `--projects` outline), joined by dotted lines | 1 |
+| A constellation drawn above the harbour in the sky: 8 stars (`--lamp` fill, ink outline), joined by dotted lines | 1 |
 | A lighthouse with a spot-light beam (flat translucent paper wedge, 40% opacity) | 1 |
 | A quay with bollards, rope coils, crates labelled "STAR" | 6 |
 | Two boats moored, one tiny tugboat | 3 |
@@ -412,7 +433,7 @@ Sea routes (dotted ink lines, 2 wu, dash 2 × 14) join: 1–2, 1–3, 1–5, 1�
 | Elements | Count |
 |---|---|
 | A fairground shooting-gallery booth with a striped awning, sign "ARCADE" (district landmark, 240 wu) | 1 |
-| Rows of pop-up targets (round, red and white rings) inside the booth, some up, some down | 9 |
+| Rows of pop-up targets (round, `--experience` and `--moon` rings) inside the booth, some up, some down | 9 |
 | An outdoor range: a lawn with three targets on posts at different distances and a dotted arc showing a bullet's curved path | 1 |
 | An indoor range building with a door and "RANGE 2" sign | 1 |
 | A scoreboard with blank boxes (no invented scores) | 1 |
@@ -436,11 +457,11 @@ Sea routes (dotted ink lines, 2 wu, dash 2 × 14) join: 1–2, 1–3, 1–5, 1�
 | Control desk | "Python scripts rebuild the levels automatically." |
 
 *Moves:* crane cable swings 3 degrees over 5 s; the star on it turns slowly; targets in the booth pop up and down at random (each 3 to 7 s); lighthouse beam sweeps 30 degrees; billboard dots shimmer slightly on the noisy half only.
-*Easter egg:* click any 5 targets in the booth (each falls with a little bounce): a white pill "5 for 5. Nice aim." appears for 3 s and is announced politely.
+*Easter egg:* click any 5 targets in the booth (each falls with a little bounce): a `--night-2` pill "5 for 5. Nice aim." appears for 3 s and is announced politely.
 
 ### 6.3 Work Experience island
 
-*Ground:* `--experience` coral. *Accents:* `--education`, `--paper`, `--grass`.
+*Ground:* `--experience` coral. *Accents:* `--education`, `--moon`, `--grass`.
 *Landmark:* a railway station clock tower in the middle (240 wu) with a big round clock face (hands at random positions, no numbers that could be read as claims).
 
 A railway track (two ink rails, wooden sleepers) loops round the whole island. A small train (engine plus 3 carriages, coral and cream) runs round it, endlessly, at one lap per 40 s.
@@ -465,10 +486,10 @@ Also: commuters on platforms (8), a ticket machine, benches, a level crossing wi
 
 ### 6.4 Earlier Work isle
 
-*Ground:* `--earlier` green. *Accents:* `--experience`, `--paper`, `--sea`.
+*Ground:* `--earlier` green. *Accents:* `--experience`, `--moon`, `--sea`.
 *Landmark:* a giant hand (raised palm, original, simple cartoon, 260 wu tall) standing like a statue on a plinth labelled "STREAMCONTROL", facing a big outdoor screen with a play and pause symbol.
 
-Also: a speech-bubble shaped tower (paper with ink outline) on the other side, labelled "NEURALWORDS", with a picture frame on its front and three wavy lines coming out of it (sound); a picnic area with people watching the screen; a person pointing their hand at a small TV on a table; a volume slider drawn as a sculpture; a person with a white cane walking on a textured path toward the speech tower (drawn respectfully, simple, as everyone else); trees; a pond with ducks; benches.
+Also: a speech-bubble shaped tower (`--moon` with ink outline) on the other side, labelled "NEURALWORDS", with a picture frame on its front and three wavy lines coming out of it (sound); a picnic area with people watching the screen; a person pointing their hand at a small TV on a table; a volume slider drawn as a sculpture; a person with a white cane walking on a textured path toward the speech tower (drawn respectfully, simple, as everyone else); trees; a pond with ducks; benches.
 
 **Pins:** the hand (StreamControl card from 13.3 with its GitHub link as `Open StreamControl on GitHub ↗`); the speech tower (NeuralWords card from 13.3 with its link and the fork credit line).
 
@@ -477,7 +498,7 @@ Also: a speech-bubble shaped tower (paper with ink outline) on the other side, l
 
 ### 6.5 Education island
 
-*Ground:* `--education` light blue. *Accents:* `--paper`, `--grass`, `--projects`.
+*Ground:* `--education` light blue. *Accents:* `--moon`, `--grass`, `--projects`.
 *Landmark:* a generic old stone college building with a central arch and a small bell tower (280 wu). **Not** a copy of any real Trinity College building. No crest, no name on the building.
 
 Also:
@@ -494,7 +515,7 @@ Also:
 
 ### 6.6 Skills island
 
-*Ground:* `--skills` yellow. *Accents:* `--experience`, `--sea`, `--grass`.
+*Ground:* `--skills` muted gold. *Accents:* `--experience`, `--sea`, `--grass`.
 *Landmark:* a market hall with a big striped roof and the sign "SKILLS" (240 wu).
 
 Around it, three rows of market stalls, one row per skill group in section 13.6. Each stall has an awning, a counter and a small sign with one skill name. The goods on each counter hint at the skill without logos:
@@ -516,7 +537,7 @@ Shoppers (8), a delivery cart, crates, bunting, a fountain, trees.
 
 ### 6.7 Leadership island
 
-*Ground:* `--leadership` pink. *Accents:* `--sun`, `--sea`, `--grass`.
+*Ground:* `--leadership` dusty pink. *Accents:* `--lamp`, `--sea`, `--grass`.
 *Landmark:* a small open-air stage with lights and an empty microphone stand (230 wu), for the technical club events.
 
 | Area | Elements |
@@ -541,11 +562,11 @@ Six districts, each with a small label at zoom above 2.2×:
 | District | Accents | Elements |
 |---|---|---|
 | **Café Corner** | `--experience`, `--projects` | The espresso machine landmark, outdoor tables with tiny cups, a pizza oven with a pizza missing one slice, a tower of pizza boxes, a bowl of pasta with a fork twirled in, a donut stand with a stack of donuts and a giant donut sign |
-| **Record Shop** | `--leadership`, `--sun` | A shop with a turntable in the window, crates of records outside, one plain record sleeve with "ALL CAPS" handwritten on it, headphones on a hook, a person flipping through records |
-| **Reading Nook and Cinema** | `--sea`, `--paper` | A small library hut with a book tower, a person reading on a bench, a magnifying glass and a case file on a table, an outdoor cinema screen showing colour bars (no film still), a popcorn cart |
+| **Record Shop** | `--leadership`, `--lamp` | A shop with a turntable in the window, crates of records outside, one plain record sleeve with "ALL CAPS" handwritten on it, headphones on a hook, a person flipping through records |
+| **Reading Nook and Cinema** | `--sea`, `--moon` | A small library hut with a book tower, a person reading on a bench, a magnifying glass and a case file on a table, an outdoor cinema screen showing colour bars (no film still), a popcorn cart |
 | **Garage and Pool** | `--education`, `--grass` | A bike with a helmet hanging on the handlebar, a small hill path with a cyclist, a pool with lane ropes and a swimmer, goggles and a towel on a deckchair |
 | **Model Workshop** | `--experience`, `--education` | A workbench with an **original** mech model kit half built (follow section 14), a kit box, plastic runners with parts, nippers and a cutting mat |
-| **Physics and Travel Dock** | `--projects`, `--sun` | A Newton's cradle on a plinth, a chalkboard with simple drawn wave lines (no formulas that could be wrong), a pendulum; a dock with a suitcase covered in stickers and five small stylised landmarks as souvenirs on a shelf: a cluster of towers (Singapore), twin towers (Malaysia), one very tall needle tower (Dubai), three pyramids (Egypt), a train on an arched bridge with a cup of tea (Sri Lanka), and a Georgian door with a fanlight (Dublin) |
+| **Physics and Travel Dock** | `--projects`, `--lamp` | A Newton's cradle on a plinth, a chalkboard with simple drawn wave lines (no formulas that could be wrong), a pendulum; a dock with a suitcase covered in stickers and five small stylised landmarks as souvenirs on a shelf: a cluster of towers (Singapore), twin towers (Malaysia), one very tall needle tower (Dubai), three pyramids (Egypt), a train on an arched bridge with a cup of tea (Sri Lanka), and a Georgian door with a fanlight (Dublin) |
 
 Plus filler: people strolling, a dog, cats sleeping in the sun, string lights between buildings, planters, a bike lane.
 
@@ -556,8 +577,8 @@ Plus filler: people strolling, a dog, cats sleeping in the sun, string lights be
 
 ### 6.9 Contact island
 
-*Ground:* `--contact` cream. *Accents:* `--experience`, `--sea`, `--sun`.
-*Landmark:* a tall red-and-white lighthouse (320 wu) whose beam sweeps across the whole sea. It is visible from every island at overview zoom.
+*Ground:* `--contact` stone. *Accents:* `--experience`, `--sea`, `--lamp`.
+*Landmark:* a tall lighthouse striped `--experience` and `--moon` (320 wu), with a `--lamp` light room whose beam sweeps across the whole sea. It is visible from every island at overview zoom.
 
 Also: a post office building with a big "POST" sign and a red postbox outside; a mail boat at the jetty being loaded with letters; a person posting a letter; a pigeon carrying an envelope; a small kiosk with a "RESUME" sign and a rolled document on the counter; benches; a flag pole; rocks; seagulls.
 
@@ -582,12 +603,12 @@ The sea must feel as busy as the islands. These are drawn once and reused.
 | Sailing boats | 5 | Drift in slow ellipses near islands, sails lean with the "wind" (all lean the same way) |
 | Rowing boat with two people | 1 | Near Earlier Work |
 | Cargo boat with crates labelled "STAR" | 1 | Between Projects and Contact |
-| Buoys, red and white | 10 | Bob 3 wu, out of sync |
-| Small waves (white curved dashes) | 60 | Scattered, each fades in and out over 4 to 8 s |
+| Buoys, `--experience` and `--moon` | 10 | Bob 3 wu, out of sync |
+| Small waves (`--sea-foam` curved dashes) | 60 | Scattered, each fades in and out over 4 to 8 s |
 | Fish jumping out and back | 3 | One jump every 8 to 15 s at random spots |
 | A whale tail breaking the surface | 1 | Once every 30 s, somewhere between About Me and Skills |
 
-All boats leave a short white wake.
+All boats leave a short `--sea-foam` wake, and carry one small `--lamp` lantern.
 
 ### 7.2 In the sky
 
@@ -598,7 +619,7 @@ Sky elements are drawn above the islands and move with a **parallax** factor (11
 | Clouds (paper, ink outline, flat) | 14 | Drift slowly right to left, wrap around. Three sizes. At zoom above 2.5× they fade to 30% so they never hide pins |
 | Birds (two-curve ink "v" shapes, plus 3 drawn seagulls) | 12 | Small flocks circle islands |
 | A blimp with a long banner "XR · GRAPHICS · VISION" | 1 | Crosses the map every 40 s |
-| A hot-air balloon in `--leadership` and `--sun` stripes | 1 | Rises and falls slowly near Education |
+| A hot-air balloon in `--leadership` and `--lamp` stripes | 1 | Rises and falls slowly near Education |
 | A tiny satellite with solar panels | 1 | Orbits the top edge of the map |
 | Paper planes | 2 | Fly from Contact island to random islands (mail theme) |
 
@@ -617,7 +638,7 @@ Desktop (width 1024 px and up): fixed to the left, 16 px from top, left and bott
 Contents, top to bottom:
 
 1. A row: island name as a small outline pill (left) and `Close ×` outline pill (right, accessible name "Close panel").
-2. Picture area, 16:10, radius 12 px, 2.5 px ink border. For projects: the real project image or video from Shreya (`[SHREYA: image]`); until then, a large drawing of the pinned element on `--cream`. Video: `<video muted loop playsinline>` with a poster, controls visible, no autoplay with sound, captions if it has speech. Always meaningful `alt` text.
+2. Picture area, 16:10, radius 12 px, 2.5 px ink border. For projects: the real project image or video from Shreya (`[SHREYA: image]`); until then, a large drawing of the pinned element on `--night-3`. Video: `<video muted loop playsinline>` with a poster, controls visible, no autoplay with sound, captions if it has speech. Always meaningful `alt` text.
 3. Kicker: small text, category (for example "Computer vision · Research").
 4. Title: Atkinson 700, 1.6rem.
 5. One or two short paragraphs. First person. From section 13 only.
@@ -902,7 +923,7 @@ The email address is always shown as text beside the form, so the form is option
 - On sending with errors, move focus to the first one. Never clear what was typed.
 - **Prefill the obvious:** links from a project ("Ask Me About This Project") open `/contact/?about=project&topic=harbour`, which selects "A project" and starts the message with "About Celestial Constellation Harbour: ". Only fixed values from a list, never free text from the URL.
 - While sending: the button reads `Sending…` and is disabled for that request only. After success: a drawn envelope flies off (or appears, under reduced motion) and the text "Sent. Shreya will reply to name@…". On failure: "That didn't send. Your message is still here. Try again, or email settys@tcd.ie." (use the long-term email once Shreya chooses it).
-- Fields: white, 2.5 px ink border, radius 10 px, min height 48 px. Error state: border `--experience-side` plus an icon and text (never colour alone).
+- Fields: `--night-2` fill, `--text`, 2.5 px `--line` border, radius 10 px, min height 48 px. Error state: border and message in `--error` plus an icon and text (never colour alone).
 - Without JavaScript the form still posts and returns a plain result page.
 - Server rules: docs/QUALITY.md section 2.
 
@@ -1101,7 +1122,7 @@ General interface rules that apply on top of everything above. When one of these
 Check every screen against this list. Any match is a bug.
 
 **Colour and surface**
-1. Gradients of any kind, including purple or blue ones. Our violet sea is one flat colour with a dot pattern.
+1. Gradients of any kind. Our sea is one flat colour with a dot pattern.
 2. Neon glow, halos, glowing borders. Use the flat ink shadow from 5.5.
 3. Glass cards with blur. Panels are solid paper.
 4. Gradient text. Text is ink.
@@ -1144,8 +1165,8 @@ Normal, hover, keyboard focus, pressed, disabled (only where truly needed), load
 
 | Control | Normal | Hover | Pressed | Loading |
 |---|---|---|---|---|
-| Filled button | Ink fill, paper text, min 44 px tall (48 px on phones), 3 px flat ink shadow below | Background `#2A2640`, lifts 2 px, shadow 5 px | Down 1 px, shadow 1 px, scale 0.97 | Keeps its width, words change ("Sending…") |
-| Outline pill | Paper fill, 2.5 px ink border | Fill `--sun` | Down 1 px | Same as filled |
+| Filled button | `--lamp` fill, `--ink` text, min 44 px tall (48 px on phones), 3 px flat `--shadow` below | `--lamp-hover`, lifts 2 px, shadow 5 px | Down 1 px, shadow 1 px, scale 0.97 | Keeps its width, words change ("Sending…") |
+| Outline pill | `--night-2` fill, 2.5 px `--line` border | Fill `--night-3` | Down 1 px | Same as filled |
 | Label pill | 5.5 | Lifts 2 px | Down 1 px | n/a |
 | Pin | 5.5 | Scales to 1.1, 150 ms | Scale 0.95 | n/a |
 | Text link | Ink, underlined | Underline `--sea`, arrow moves 4 px right | n/a | n/a |

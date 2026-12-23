@@ -28,7 +28,7 @@ The drafts are true only for the site described in DESIGN.md: a personal portfol
 
 ## 2. Rules for the builder
 
-1. Publish sections 3 to 6 as real pages. Use the plain page layout from DESIGN.md (cream background, ink text): no map, no animation, no drawings over text.
+1. Publish sections 3 to 6 as real pages. Use the plain page layout from DESIGN.md (`--night` background, `--text` text): no map, no animation, no drawings over text.
 2. Do not add clauses copied from other sites, or badges such as "GDPR compliant" or "100% secure".
 3. Replace every `[SHREYA: …]`. If the fact is unknown, stop and ask.
 4. Do not add any of these without updating the policies and asking Shreya: analytics, YouTube or map embeds, social feeds, chat widgets, CAPTCHA, outside fonts, newsletter, comments, payments.

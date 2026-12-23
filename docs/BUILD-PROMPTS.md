@@ -79,7 +79,7 @@ Replace the old Vite site with Astro 7, in place (the old site stays in the firs
 
 ### Step 2. The art kit
 
-Draw the reusable art as SVG in `src/islands/_kit/` and `src/sea/`, following DESIGN.md 5.3 to 5.5 exactly: the headset (6.1); five people in different poses and skin tones; three trees, two bushes; lamp post, bench, bike, crate, bin; a house, a shop with awning, a tower; ferry, sailing boat, buoy; three clouds; birds; the blimp. Build `/dev/kit/` (not linked, `noindex`, excluded from the sitemap and the production build) showing each drawing on cream and on the sea with its file name.
+Draw the reusable art as SVG in `src/islands/_kit/` and `src/sea/`, following DESIGN.md 5.3 to 5.5 exactly: the headset (6.1); five people in different poses and skin tones; three trees, two bushes; lamp post, bench, bike, crate, bin; a house, a shop with awning, a tower; ferry, sailing boat, buoy; three clouds; birds; the blimp. Build `/dev/kit/` (not linked, `noindex`, excluded from the sitemap and the production build) showing each drawing on `--night` and on the sea with its file name.
 
 **Finish line (quality gate):** screenshots of `/dev/kit/` side by side with the style sample. Same outline weight, same palette, same three-quarter view, at least three details per building. Nothing resembles Polecat's drawings, a real headset or a known character. All drawings listed in `src/data/assets.json` as own work.
 

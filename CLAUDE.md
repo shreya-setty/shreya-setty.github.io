@@ -15,7 +15,7 @@ If files disagree: `docs/LEGAL.md`, then `docs/QUALITY.md`, `DESIGN.md`, `docs/B
 ## Always
 - Work on a branch (`build` during BUILD). Never push to `main`, merge, force-push or deploy.
 - Take facts and wording only from `DESIGN.md` section 13. If something is missing, use the section 15 default and a visible `[SHREYA: …]` placeholder, and note it in `docs/BUILD-LOG.md`.
-- Draw in the style of DESIGN.md section 5: flat token colours, ink outlines in world units, one darker side shade, three-quarter map view, crowded but clustered.
+- Draw in the style of DESIGN.md section 5: the dark, mellow dusk palette (never bright, neon or pure white), flat token colours, ink outlines in world units, one darker side shade, lit `--lamp` windows, three-quarter map view, crowded but clustered.
 - Follow the craft rules in DESIGN.md section 18, including the ban list.
 - Put real text in the HTML. Build keyboard, touch, phone, no-JavaScript and reduced-motion versions together with the feature, not afterwards.
 - Check current documentation before using an Astro, GSAP or Cloudflare setting.
