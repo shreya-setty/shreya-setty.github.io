@@ -45,7 +45,7 @@
   position: relative;
 }
 /* A 44 px hit area even though the pill looks smaller (DESIGN.md 10.1). */
-.label-pill::after { content: ""; position: absolute; inset: -6px -4px; }
+.label-pill::after { content: ""; position: absolute; inset: -10px -4px; }
 .label-pill:hover, .label-pill:focus-visible { background: var(--night-3); transform: translateY(-2px); }
 .label-pill:active { transform: translateY(1px); transition-duration: var(--d-press); }
 .isle.current > .label-mark { visibility: hidden; }
@@ -77,9 +77,26 @@
   background: var(--night-2); border-radius: 6px; padding: 2px 5px;
 }
 
+/* Tablets: the bottom-left pills live in the menu (DESIGN.md 10.2). */
+.phone-only, .phone-bar { display: none; }
+@media (max-width: 1023px) { .hud-bottom-left { display: none; } }
+
+/* Phones: one pinned bar with Islands, Quick Version and zoom (DESIGN.md 10.1). */
 @media (max-width: 767px) {
-  .hud-bottom-centre { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 84px); width: max-content; max-width: calc(100vw - 24px); }
-  .hud-top-centre { top: calc(max(16px, env(safe-area-inset-top)) + 56px); }
-  .hud-bottom-left .pill:nth-child(2) { display: none; }
+  .js .phone-bar {
+    display: block; position: absolute; z-index: 19; left: 0; right: 0; bottom: 0;
+    height: calc(72px + env(safe-area-inset-bottom)); background: var(--night-2); border-top: 2.5px solid var(--line);
+  }
+  .js .stage[data-state="loading"] .phone-bar, .js .stage[data-state="headset"] .phone-bar, .js .stage:not([data-state]) .phone-bar { display: none; }
+  .hud-bottom-left { display: flex; left: max(10px, env(safe-area-inset-left)); bottom: calc(14px + env(safe-area-inset-bottom)); gap: 6px; }
+  .hud-bottom-left .pill { padding: 0 13px; }
+  .hud-bottom-left .pill:nth-child(3) { display: none; }
+  .js .phone-only { display: inline-flex; }
+  .hud-bottom-right { right: max(10px, env(safe-area-inset-right)); bottom: calc(6px + env(safe-area-inset-bottom)); }
+  #zoom-fit { display: none; }
   .tool { width: 52px; }
+  .hud-bottom-centre { bottom: calc(84px + env(safe-area-inset-bottom)); width: max-content; max-width: calc(100vw - 24px); }
+  .hud-top-centre { top: calc(max(16px, env(safe-area-inset-top)) + 56px); }
+  .hud-top-centre .pill { white-space: nowrap; }
+  .js .stage[data-state="headset"] .hud-bottom-left { display: none; }
 }

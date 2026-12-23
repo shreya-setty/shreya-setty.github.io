@@ -82,8 +82,16 @@ export function startApp() {
     urlTimer = setTimeout(() => history.replaceState(null, '', toUrl(current)), 300);
   });
 
+  let lastTap = null;
   attachInput(map, camera, {
     onTap(point, event) {
+      // Double tap zooms in 2x at that point (DESIGN.md 10.1).
+      if (event.pointerType === 'touch') {
+        const now = performance.now();
+        const near = lastTap && now - lastTap.t < 320 && Math.hypot(event.clientX - lastTap.x, event.clientY - lastTap.y) < 32;
+        lastTap = near ? null : { t: now, x: event.clientX, y: event.clientY };
+        if (near) return camera.zoomBy(2, event.clientX, event.clientY, true);
+      }
       const hit = document.elementFromPoint(event.clientX, event.clientY);
       if (hit?.classList.contains('target')) return app.onTarget?.(hit);
       const under = islandAt(ISLANDS, point.x, point.y);

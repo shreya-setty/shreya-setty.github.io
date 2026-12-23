@@ -2,7 +2,9 @@
 // Corner controls. Every icon has a visible text label (DESIGN.md 8.4).
 import { profile, ui } from '../data/content.js';
 ---
+<div class="phone-bar" aria-hidden="true"></div>
 <div class="hud hud-bottom-left">
+  <button type="button" class="pill phone-only" id="islands-button">Islands</button>
   <a class="pill" href="/info/" id="quick-link">{ui.quickShort}</a>
   <a class="pill" href={profile.resumeHref}>{ui.resume}</a>
 </div>

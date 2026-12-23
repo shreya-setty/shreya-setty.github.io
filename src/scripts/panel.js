@@ -85,6 +85,7 @@ export function startPanel(app) {
   function hide(returnFocus = true) {
     stage.classList.remove('has-panel');
     panel.classList.remove('tall');
+    expand.textContent = 'Expand';
     if (!openPin) { panel.hidden = true; return; }
     const pin = openPin.pin;
     putBack();
@@ -103,10 +104,32 @@ export function startPanel(app) {
 
   const expand = $('panel-expand');
   expand.hidden = false;
-  expand.addEventListener('click', () => {
-    const tall = panel.classList.toggle('tall');
-    expand.textContent = tall ? 'Shrink' : 'Expand';
+  expand.addEventListener('click', () => setTall(!panel.classList.contains('tall')));
+  const setTall = (tall) => { panel.classList.toggle('tall', tall); expand.textContent = tall ? 'Shrink' : 'Expand'; };
+  // The sheet's handle: click toggles the height; dragging up expands, dragging down
+  // shrinks and then closes (DESIGN.md 10.1). The Expand and Close buttons do the same.
+  const handle = $('panel-handle');
+  let dragFrom = null;
+  handle.addEventListener('pointerdown', (e) => { dragFrom = e.clientY; handle.setPointerCapture(e.pointerId); });
+  handle.addEventListener('pointerup', (e) => {
+    if (dragFrom === null) return;
+    const moved = e.clientY - dragFrom;
+    dragFrom = null;
+    if (moved < -30) setTall(true);
+    else if (moved > 30) { if (panel.classList.contains('tall')) setTall(false); else app.go({ type: 'close' }); }
+    else setTall(!panel.classList.contains('tall'));
   });
+  handle.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setTall(!panel.classList.contains('tall')); } });
+
+  // Focus is never hidden under the panel: if a focused pin sits under it, the camera moves.
+  app.world.addEventListener('focusin', (e) => {
+    if (panel.hidden || !e.target.closest('.pin')) return;
+    const r = e.target.getBoundingClientRect();
+    const p = panel.getBoundingClientRect();
+    if (app.camera.vw >= 768) { if (r.left < p.right + 16) app.camera.panBy(p.right + 48 - r.left, 0); }
+    else if (r.bottom > p.top - 16) app.camera.panBy(0, p.top - 48 - r.bottom);
+  });
+
   $('panel-close').addEventListener('click', () => app.go({ type: 'close' }));
   $('panel-prev').addEventListener('click', () => { const e = neighbourOf(openPin, -1); app.go({ type: 'open', island: e.slug, item: e.item }); });
   $('panel-next').addEventListener('click', () => { const e = neighbourOf(openPin, 1); app.go({ type: 'open', island: e.slug, item: e.item }); });

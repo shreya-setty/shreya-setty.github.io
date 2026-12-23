@@ -44,6 +44,13 @@ export function startMenu(app) {
   });
   button.addEventListener('click', (e) => { e.preventDefault(); open(); });
   $('menu-close').addEventListener('click', close);
+  // On phones the pinned bar's Islands button opens the menu at the islands list.
+  $('islands-button').addEventListener('click', () => {
+    open();
+    const first = menu.querySelector('[data-menu-island]');
+    first.scrollIntoView({ block: 'start' });
+    first.focus({ preventScroll: true });
+  });
 
   /** Leave the menu and go to an island, or straight to one of its pins. */
   function visit(island, item) {

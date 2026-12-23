@@ -20,7 +20,7 @@
   background: inherit; border-right: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink);
   transform: translateX(-50%) rotate(45deg); z-index: -1;
 }
-.pin summary::after { content: ""; position: absolute; inset: -6px; }
+.pin summary::after { content: ""; position: absolute; inset: -11px; }
 .pin summary:hover { transform: scale(1.1); background: #E3DCCB; }
 .pin summary:active { transform: scale(0.95); }
 .pin.mark { transform: translate(-50%, calc(-100% - 8px)) scale(var(--k, 1)); }
@@ -39,7 +39,7 @@
 .panel {
   position: absolute; z-index: 30; left: 16px; top: 16px; bottom: 16px;
   width: min(420px, 36vw); min-width: 320px;
-  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr);
+  display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr);
   background: var(--night-2); border: 2.5px solid var(--line); border-radius: 18px;
   box-shadow: 0 4px 0 var(--shadow); overflow: hidden;
 }
@@ -49,6 +49,7 @@
 .panel-bottom .pill { max-width: 48%; }
 .panel-bottom .pill span:not(.visually-hidden) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #panel-expand { display: none; }
+.sheet-handle { display: none; }
 .small-pill { min-height: 44px; padding: 0 14px; font-size: 0.875rem; margin: 0; }
 p.small-pill { min-height: 36px; border-color: var(--night-3); color: var(--text-soft); }
 .panel-scroll { overflow-y: auto; overscroll-behavior: contain; padding: 4px 16px 20px; }
@@ -123,5 +124,13 @@ p.small-pill { min-height: 36px; border-color: var(--night-3); color: var(--text
   .panel.tall { height: 92dvh; }
   .stage.has-panel .hud-bottom-left, .stage.has-panel .hud-bottom-right, .stage.has-panel .hud-bottom-centre { display: none; }
   #panel-expand { display: inline-flex; }
+  .sheet-handle {
+    display: grid; place-items: center; width: 100%; height: 28px; padding: 0; border: 0; background: transparent;
+    cursor: grab; touch-action: none;
+  }
+  .sheet-handle span { width: 56px; height: 6px; border-radius: 3px; background: var(--line); }
+  .panel-top { padding-top: 2px; }
+  .panel { transition: height 220ms var(--ease); }
+  .reduced .panel { transition: none; }
   .stage.has-panel .hud-top-centre .label-pill + .pill, .stage.has-panel #back-to-map { white-space: nowrap; }
 }

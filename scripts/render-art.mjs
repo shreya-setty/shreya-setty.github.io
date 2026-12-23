@@ -13,7 +13,7 @@ import { seaSprites } from '../src/art/world.js';
 import { headset, HEADSET, PEEK, strap, visor, visorDark } from '../src/art/headset.js';
 import { sheets } from '../src/art/sheets.js';
 import { T } from '../src/data/tokens.js';
-import { ISLANDS, ROUTES, WORLD } from '../src/data/islands.js';
+import { FIT, ISLANDS, ROUTES, WORLD } from '../src/data/islands.js';
 
 const OUT = new URL('../public/art/', import.meta.url).pathname;
 const MANIFEST = new URL('../src/data/art.json', import.meta.url).pathname;
@@ -77,6 +77,24 @@ art.tiles = {
   sea: await sprite('tile-sea', tile(T.sea, T.seaDot), [0, 0, 60, 60]),
   night: await sprite('tile-night', tile(T.night, T.night3), [0, 0, 60, 60]),
 };
+
+// The whole map as one picture, for visitors without JavaScript (DESIGN.md 10.4).
+{
+  const width = Math.round(FIT.w / PX);
+  const height = Math.round(FIT.h / PX);
+  const layers = [];
+  for (const meta of ISLANDS) {
+    const still = art.islands[meta.slug].still;
+    const left = Math.round((meta.x + still.x - FIT.x) / PX);
+    const top = Math.round((meta.y + still.y - FIT.y) / PX);
+    if (left < 0 || top < 0) continue;
+    layers.push({ input: OUT + still.src.split('/').pop(), left, top });
+  }
+  const webp = await sharp({ create: { width, height, channels: 3, background: T.sea } }).composite(layers).webp({ lossless: true, effort: 6 }).toBuffer();
+  const file = `overview.${createHash('sha256').update(webp).digest('hex').slice(0, 8)}.webp`;
+  await writeFile(OUT + file, webp);
+  art.overview = { src: `/art/${file}`, w: width, h: height, bytes: webp.length };
+}
 
 // Sea routes: dotted ink lines between islands, one sprite for the whole world.
 const routes = ROUTES.map(([a, b]) => {

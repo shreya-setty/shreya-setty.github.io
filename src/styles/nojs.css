@@ -1,0 +1,43 @@
+/* Without JavaScript (DESIGN.md 10.4): no loader, no headset, no moving map. The page is
+   a picture of the whole map followed by every island as a section with its pins as
+   <details>. It is the same HTML the map uses, just laid out as a document. */
+.overview { display: none; }
+html:not(.js) .overview { display: block; width: 100%; height: auto; image-rendering: pixelated; border-bottom: 2.5px solid var(--line); }
+html:not(.js) body.home { overflow: auto; }
+html:not(.js) .stage { position: static; overflow: visible; display: flex; flex-direction: column; }
+html:not(.js) .stage > h1 {
+  position: static; width: auto; height: auto; clip-path: none; overflow: visible; white-space: normal; order: -3;
+  padding: 24px 20px 8px; font-family: var(--font-display); font-size: clamp(2rem, 6vw, 4rem); line-height: 1; max-width: 22ch;
+}
+html:not(.js) .hud { position: static; padding: 8px 20px; flex-wrap: wrap; order: -2; }
+html:not(.js) .overview { order: -1; }
+html:not(.js) .hud-bottom-right, html:not(.js) .hud-top-left, html:not(.js) #island-bar, html:not(.js) #island-steps,
+html:not(.js) .phone-bar, html:not(.js) .panel, html:not(.js) .menu, html:not(.js) .sea, html:not(.js) .sky,
+html:not(.js) #map-keys, html:not(.js) .district { display: none; }
+html:not(.js) .hud-bottom-left { display: flex; }
+html:not(.js) .map { position: static; overflow: visible; background: var(--night); cursor: auto; touch-action: auto; user-select: text; -webkit-user-select: text; }
+html:not(.js) .world { position: static; width: auto !important; height: auto !important; transform: none; }
+html:not(.js) .marks { position: static; pointer-events: auto; max-width: 760px; margin: 0 auto; padding: 16px 20px 48px; }
+html:not(.js) .mark { position: static !important; transform: none; }
+html:not(.js) .isle { padding: 20px 0; border-top: 2.5px solid var(--night-3); }
+html:not(.js) .label-pill {
+  border: 0; background: none; box-shadow: none; padding: 0; min-height: 0; cursor: default; white-space: normal;
+  font-family: var(--font-display); font-weight: 800; font-size: 2rem; text-transform: uppercase;
+}
+html:not(.js) .label-pill .visually-hidden { display: none; }
+html:not(.js) .isle.isle .label-mark { visibility: visible; margin-bottom: 8px; }
+html:not(.js) .pins { display: block; }
+html:not(.js) .pin, html:not(.js) .isle .pin { display: block; margin: 0 0 8px; }
+html:not(.js) .pin summary {
+  display: flex; justify-content: flex-start; gap: 12px; width: auto; height: auto; min-height: 48px; padding: 8px 14px;
+  border-radius: 12px; animation: none; font-size: 1.0625rem; background: var(--night-2); color: var(--text); border-color: var(--line);
+}
+html:not(.js) .pin summary::before { display: none; }
+html:not(.js) .pin summary:hover { transform: none; background: var(--night-3); }
+html:not(.js) .pin-dot { display: none; }
+html:not(.js) .pin-name { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; font-weight: 700; }
+html:not(.js) .pin[open] > .pin-body { display: block; padding: 14px 4px 18px; }
+html:not(.js) .pin .slider input, html:not(.js) .pin .slider label { display: none; }
+html:not(.js) .pin.sandbar-pin { max-width: 760px; margin: 0 auto 8px; }
+html:not(.js) .pin.sandbar-pin[open] > nav { position: static; transform: none; border: 0; box-shadow: none; background: none; padding: 8px 4px; }
+html:not(.js) .denoise { display: none; }

@@ -10,9 +10,11 @@ import '../styles/panel.css';
 import '../styles/intro.css';
 import '../styles/movers.css';
 import '../styles/menu.css';
+import '../styles/nojs.css';
 import art from '../data/art.json';
 import { pages } from '../data/pages.js';
 import { profile } from '../data/content.js';
+import { ISLANDS } from '../data/islands.js';
 ---
 <Base page={pages.home} skipTo="#map" bodyClass="home">
   <script is:inline src="/js-on.js" slot="head"></script>
@@ -20,6 +22,8 @@ import { profile } from '../data/content.js';
   <link rel="preload" as="image" href={art.headset.visor.src} slot="head" />
   <main id="main" class="stage">
     <h1 class="visually-hidden" tabindex="-1">{profile.heading}</h1>
+    <img class="overview" src={art.overview.src} width={art.overview.w} height={art.overview.h} loading="lazy" decoding="async"
+      alt={`A pixel-art map of a dark sea with eight islands: ${ISLANDS.map((i) => i.name).join(', ')}.`} />
     <Controls />
     <World />
     <Panel />

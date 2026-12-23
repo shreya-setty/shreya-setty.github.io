@@ -10,7 +10,7 @@ const SLOW_AFTER = 8000;
 
 /** Count what really loads: the fonts, the headset drawings and the overview art. */
 function watchLoading(onProgress) {
-  const images = [...document.querySelectorAll('#headset img, .sea img')];
+  const images = [...document.querySelectorAll('#headset img, .sea img:not([loading="lazy"])')];
   const total = images.length + 1;
   let done = 0;
   const tick = () => { done += 1; onProgress(done / total); };
