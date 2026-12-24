@@ -1,7 +1,7 @@
 // The camera: one transform on the world, set at most once per frame. DESIGN.md 11.3, 11.5.
 import gsap from 'gsap';
 import {
-  bound, clamp, flightAt, flightTime, markScale, minZoom, overshoot, skyTransform,
+  bound, clamp, flightAt, flightTime, layoutScale, markScale, minZoom, overshoot, skyTransform,
   worldTransform, zoomAround, fitCamera, MAX_ZOOM,
 } from './camera-math.js';
 import { PX } from '../data/px.js';
@@ -18,6 +18,7 @@ export class Camera {
     this.tween = null;
     this.idle = null;
     this.tick = this.tick.bind(this);
+    this.layout = 0;
     this.measure();
     this.cam = fitCamera(this.vw, this.vh);
     this.render();
@@ -41,9 +42,18 @@ export class Camera {
 
   render() {
     const { cam, vw, vh } = this;
-    this.world.style.transform = worldTransform(cam, vw, vh);
-    if (this.sky) this.sky.style.transform = skyTransform(cam, vw, vh, this.parallax && !this.reduced);
-    this.world.style.setProperty('--k', markScale(cam.z).toFixed(4));
+    // Lay the world out near the size it is shown (see layoutScale). Rarely changes.
+    const r = layoutScale(cam.z, this.layout);
+    if (r !== this.layout) {
+      this.layout = r;
+      this.map.classList.toggle('half', r === 0.5);
+      this.map.classList.toggle('quarter', r === 0.25);
+      this.world.style.setProperty('--r', r);
+    }
+    this.world.style.transform = worldTransform(cam, vw, vh, r);
+    if (this.sky) this.sky.style.transform = skyTransform(cam, vw, vh, this.parallax && !this.reduced, r);
+    // Labels and pins are laid out at full size whatever the step, so their scale carries it.
+    this.world.style.setProperty('--k', (markScale(cam.z) * r).toFixed(4));
     // Below one screen pixel per sprite pixel, smooth scaling looks calmer than hard edges.
     this.map.classList.toggle('fine', cam.z * PX < 1);
     this.map.classList.add('moving');
