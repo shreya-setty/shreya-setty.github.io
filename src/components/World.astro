@@ -28,6 +28,8 @@ const ordered = (slug) => {
 };
 
 const place = (x, y) => `left:${x}px;top:${y}px`;
+// Labels and pins: a share of the world, so they stay put when the world is laid out smaller.
+const mark = (x, y) => `left:${((x / WORLD.w) * 100).toFixed(4)}%;top:${((y / WORLD.h) * 100).toFixed(4)}%`;
 const vars = (v) => Object.entries(v).map(([k, value]) => `--${k}:${value}`).join(';');
 const life = (items) => items.map((it) => {
   const sp = art.sea[it.sprite];
@@ -69,18 +71,18 @@ const bar = art.sea.sandbar;
     <div class="marks" id="marks">
       {ISLANDS.map((meta, i) => (
         <section class="isle" data-island={meta.slug} aria-labelledby={`isle-${meta.slug}`}>
-          <h2 class="mark label-mark" style={place(meta.x, meta.y - meta.h / 2 - 6)}>
+          <h2 class="mark label-mark" style={mark(meta.x, meta.y - meta.h / 2 - 6)}>
             <button type="button" class="label-pill" id={`isle-${meta.slug}`} data-go={meta.slug}>
               <span class="visually-hidden">{i + 1} of {ISLANDS.length}: </span>{meta.name}<span class="visually-hidden"> island</span>
             </button>
           </h2>
           {signs[meta.slug] && <p class="visually-hidden">Signs on this island: {signs[meta.slug].join(', ')}.</p>}
           {art.islands[meta.slug].labels.map((label) => (
-            <p class="mark district" style={place(meta.x + label.x, meta.y + label.y)}><span class="district-pill">{label.text}</span></p>
+            <p class="mark district" style={mark(meta.x + label.x, meta.y + label.y)}><span class="district-pill">{label.text}</span></p>
           ))}
           <div class="pins">
             {ordered(meta.slug).map(({ pin, at }, n) => (
-              <details class="mark pin" data-item={pin.item} style={`${place(meta.x + at.x, meta.y + at.y)};--i:${n}`}>
+              <details class="mark pin" data-item={pin.item} style={`${mark(meta.x + at.x, meta.y + at.y)};--i:${n}`}>
                 <summary><span class="pin-dot" aria-hidden="true">i</span><span class="pin-name">{pin.title}</span></summary>
                 <PinBody pin={pin} shot={at.shot} island={meta.name} />
               </details>
@@ -88,7 +90,7 @@ const bar = art.sea.sandbar;
           </div>
         </section>
       ))}
-      <details class="mark pin sandbar-pin" style={place(sandbar.x, sandbar.y - 60)}>
+      <details class="mark pin sandbar-pin" style={mark(sandbar.x, sandbar.y - 60)}>
         <summary><span class="pin-dot" aria-hidden="true">i</span><span class="pin-name">{SMALL_PRINT.title}</span></summary>
         <nav class="sandbar-list" aria-label="Small print">
           <ul>

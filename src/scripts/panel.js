@@ -2,7 +2,7 @@
 // page, never copied), and walks pins with Prev and Next. DESIGN.md 4.6 and 8.1.
 import gsap from 'gsap';
 import { islandCamera } from './camera-math.js';
-import { bySlug, SLUGS } from '../data/islands.js';
+import { bySlug, SLUGS, WORLD } from '../data/islands.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -45,8 +45,9 @@ export function startPanel(app) {
     const meta = bySlug(entry.slug);
     const base = islandCamera(meta, camera.vw, camera.vh);
     const z = Math.max(base.z, Math.min(camera.cam.z, 1.6));
-    const px = parseFloat(entry.pin.style.left);
-    const py = parseFloat(entry.pin.style.top);
+    // Pins are placed as a share of the world, so they stay put when its layout size changes.
+    const px = (parseFloat(entry.pin.style.left) / 100) * WORLD.w;
+    const py = (parseFloat(entry.pin.style.top) / 100) * WORLD.h;
     const wide = camera.vw >= 768;
     const panelW = wide ? panel.offsetWidth + 16 : 0;
     const sheetH = wide ? 0 : camera.vh * 0.55;

@@ -86,20 +86,48 @@ export function flightAt(from, to, t) {
   return { x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t, z };
 }
 
+/**
+ * How big the world is laid out, as a share of full size: 1, 0.5 or 0.25.
+ *
+ * A browser paints a moving layer at its laid-out size and only then shrinks it, so a
+ * 4800 px world shown at a fifth of its size costs as much memory as 25 screens. Phones
+ * run out and close the page. Laying the world out near the size it is shown keeps the
+ * cost close to one screen. The step only changes when the zoom has clearly left its
+ * band, so a pinch that hovers on a boundary does not flip back and forth.
+ */
+export const LAYOUT_STEPS = [0.25, 0.5, 1];
+export function layoutScale(z, current = 0) {
+  if (current) {
+    const shown = z / current;
+    if (current === 1 ? shown >= 0.45 : shown >= 0.45 && shown <= 1.15) return current;
+  }
+  return LAYOUT_STEPS.find((step) => step >= z) ?? 1;
+}
+
+/**
+ * Move and scale a layer laid out at `r` of full size. The shift is written as a share of
+ * the layer's own size, which CSS zoom does not change, so every browser agrees on it.
+ */
+function layerTransform(tx, ty, scale, r) {
+  const px = (tx / (WORLD.w * r)) * 100;
+  const py = (ty / (WORLD.h * r)) * 100;
+  return `translate3d(${px.toFixed(4)}%, ${py.toFixed(4)}%, 0) scale(${(scale / r).toFixed(5)})`;
+}
+
 /** The CSS transform for the world layer. */
-export function worldTransform(cam, vw, vh) {
-  return `translate3d(${(vw / 2 - cam.x * cam.z).toFixed(2)}px, ${(vh / 2 - cam.y * cam.z).toFixed(2)}px, 0) scale(${cam.z.toFixed(4)})`;
+export function worldTransform(cam, vw, vh, r = 1) {
+  return layerTransform(vw / 2 - cam.x * cam.z, vh / 2 - cam.y * cam.z, cam.z, r);
 }
 
 /** The sky moves 1.12× as far as the sea and zooms by z^1.05, for depth. */
-export function skyTransform(cam, vw, vh, parallax = true) {
-  if (!parallax) return worldTransform(cam, vw, vh);
+export function skyTransform(cam, vw, vh, parallax = true, r = 1) {
+  if (!parallax) return worldTransform(cam, vw, vh, r);
   const z = cam.z ** 1.05;
   const cx = WORLD.w / 2;
   const cy = WORLD.h / 2;
   const tx = vw / 2 - cx * z - (cam.x - cx) * cam.z * 1.12;
   const ty = vh / 2 - cy * z - (cam.y - cy) * cam.z * 1.12;
-  return `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${z.toFixed(4)})`;
+  return layerTransform(tx, ty, z, r);
 }
 
 /** Labels and pins keep their screen size, within 0.8 to 1.2 of natural. DESIGN.md 11.3. */

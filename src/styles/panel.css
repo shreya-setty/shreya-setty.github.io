@@ -23,7 +23,7 @@
 .pin summary::after { content: ""; position: absolute; inset: -11px; }
 .pin summary:hover { transform: scale(1.1); background: #E3DCCB; }
 .pin summary:active { transform: scale(0.95); }
-.pin.mark { transform: translate(-50%, calc(-100% - 8px)) scale(var(--k, 1)); }
+.pin.mark { transform: translate(-50%, calc(-100% - 8px * var(--layout, 1))) scale(var(--k, 1)); }
 .pin.open summary { background: var(--lamp); outline: 3px solid var(--moon); outline-offset: 2px; animation: pin-bob 420ms var(--ease) 1; }
 .pin-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @keyframes pin-in { from { transform: scale(0); } 70% { transform: scale(1.15); } to { transform: scale(1); } }

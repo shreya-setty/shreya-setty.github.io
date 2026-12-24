@@ -442,3 +442,21 @@ Checked `src/` against `.claude/skills/web-design-guidelines/references/command.
 One pull request from `build` into `main`, open, not merged, nothing deployed.
 
 https://github.com/shreya-setty/portfolio/pull/1
+
+## After launch: published, and the map on phones
+
+**Published.** The repository is now `shreya-setty/shreya-setty.github.io`, with Pages set to GitHub Actions, and the site is live at https://shreya-setty.github.io. It is published by running the "Publish to GitHub Pages" workflow by hand on `main`.
+
+**The map closed the page on an iPhone.** On 24 December 2026 a real iPhone showed "A problem repeatedly occurred" on `/?view=world`. No test here reproduces it: the test browsers show no error.
+
+The likely cause is memory, and this is reasoning from the code, not a measurement on a phone. The world is one moving layer, 4800 px wide, shown on a phone at about a fifth of its size. Safari paints such a layer at its laid-out size and shrinks it afterwards, so the part on screen cost roughly 25 screens of memory, and the sky layer cost the same again.
+
+**The change.** The world and the sky are now laid out at half or quarter size when they are shown small (CSS `zoom`, picked by `layoutScale` in `src/scripts/camera-math.js`), and scaled the rest of the way as before. What a phone has to paint is now between one and five screens.
+
+- Labels and pins undo the zoom, so their text is laid out at its real size, and are placed as a share of the world, not in pixels.
+- The layer's shift is written as a share of its own size, which zoom does not change, so browsers agree on it.
+- The step changes only when the zoom has clearly left its band, so a pinch on a boundary does not flicker.
+
+**Checked.** 47 unit tests and 118 browser tests pass. Labels and the Projects island sit at the same place and size as on the published site at nine zoom levels, in Chromium and WebKit, and screenshots match in Chromium, WebKit and Firefox at 390 and 1440 px.
+
+**Not checked.** Whether this stops the page closing on a real iPhone. That needs the phone.

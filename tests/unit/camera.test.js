@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  bound, fitCamera, flightAt, flightTime, islandAt, islandCamera, markScale, minZoom,
-  toScreen, toWorld, wheelFactor, zoomAround, MAX_ZOOM,
+  bound, fitCamera, flightAt, flightTime, islandAt, islandCamera, layoutScale, markScale, minZoom,
+  skyTransform, toScreen, toWorld, wheelFactor, worldTransform, zoomAround, FLOOR_ZOOM, MAX_ZOOM,
 } from '../../src/scripts/camera-math.js';
 import { ISLANDS, WORLD } from '../../src/data/islands.js';
 
@@ -68,6 +68,57 @@ describe('camera', () => {
       const onScreen = markScale(z) * z;
       expect(onScreen).toBeGreaterThanOrEqual(0.8 - 1e-9);
       expect(onScreen).toBeLessThanOrEqual(1.2 + 1e-9);
+    }
+  });
+  it('lays the world out near the size it is shown, never much bigger', () => {
+    // What a phone has to paint is the screen divided by (zoom / layout step), squared.
+    for (let z = FLOOR_ZOOM; z <= 1; z += 0.01) {
+      const shown = z / layoutScale(z);
+      expect(shown).toBeGreaterThan(0.5 - 1e-9);
+      expect(shown).toBeLessThanOrEqual(1 + 1e-9);
+    }
+    for (const z of [1.01, 1.6, MAX_ZOOM]) expect(layoutScale(z)).toBe(1);
+  });
+  it('keeps its layout step while the zoom hovers on a boundary', () => {
+    expect(layoutScale(0.26, 0.25)).toBe(0.25);
+    expect(layoutScale(0.24, 0.5)).toBe(0.5);
+    expect(layoutScale(0.3, 0.25)).toBe(0.5);
+    expect(layoutScale(0.2, 0.5)).toBe(0.25);
+    expect(layoutScale(0.4, 1)).toBe(0.5);
+    expect(layoutScale(1.1, 0.5)).toBe(1);
+    // Wherever it started, it never strays far from the size shown.
+    for (const from of [0.25, 0.5, 1]) {
+      for (let z = FLOOR_ZOOM; z <= MAX_ZOOM; z += 0.01) {
+        const shown = z / layoutScale(z, from);
+        if (z <= 1) expect(shown).toBeGreaterThanOrEqual(0.45 - 1e-9);
+        if (layoutScale(z, from) < 1) expect(shown).toBeLessThanOrEqual(1.15 + 1e-9);
+      }
+    }
+  });
+  it('puts a world point at the same screen place whatever the layout step', () => {
+    const c = { x: 1700, y: 1100, z: 0.3 };
+    const at = (text, r, wx, wy) => {
+      const [, px, py, scale] = text.match(/translate3d\(([-\d.]+)%, ([-\d.]+)%, 0\) scale\(([\d.]+)\)/).map(Number);
+      return [(px / 100) * WORLD.w * r + wx * r * scale, (py / 100) * WORLD.h * r + wy * r * scale];
+    };
+    const want = toScreen(c, 900, 700, 390, 844);
+    for (const r of [0.25, 0.5, 1]) {
+      const [x, y] = at(worldTransform(c, 390, 844, r), r, 900, 700);
+      expect(x).toBeCloseTo(want.x, 1);
+      expect(y).toBeCloseTo(want.y, 1);
+      // The sky keeps its depth: 1.12 times as far from the centre, zoomed by z^1.05.
+      const skyZ = c.z ** 1.05;
+      const skyWant = [
+        390 / 2 - (WORLD.w / 2) * skyZ - (c.x - WORLD.w / 2) * c.z * 1.12 + 900 * skyZ,
+        844 / 2 - (WORLD.h / 2) * skyZ - (c.y - WORLD.h / 2) * c.z * 1.12 + 700 * skyZ,
+      ];
+      const sky = at(skyTransform(c, 390, 844, true, r), r, 900, 700);
+      expect(sky[0]).toBeCloseTo(skyWant[0], 1);
+      expect(sky[1]).toBeCloseTo(skyWant[1], 1);
+      expect(Math.abs(sky[0] - x)).toBeGreaterThan(1);
+      // With depth off (reduced motion) the sky moves with the world.
+      const flat = at(skyTransform(c, 390, 844, false, r), r, 900, 700);
+      expect(flat[0]).toBeCloseTo(want.x, 1);
     }
   });
   it('finds the island under a point', () => {
