@@ -33,14 +33,23 @@ for (const size of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) 
     await page.waitForFunction(() => window.__app && !window.__app.camera.moving);
     const first = {};
     const steps = new Set();
+    const sizes = [];
     for (const z of ZOOMS) {
       const now = await at(page, z);
       steps.add(now.step);
       // The world sits where the camera says, and is laid out near the size it is shown.
       now.world.forEach((v, i) => expect(Math.abs(v - now.wantWorld[i]), `world box at zoom ${z}`).toBeLessThan(1));
       if (z <= 1) expect(now.shown).toBeGreaterThanOrEqual(0.45);
+      if (now.step < 1) expect(now.shown).toBeLessThanOrEqual(1.15);
       // Label text is always laid out at its real size, and the label can be pressed.
       expect(now.labelFont).toBeCloseTo(15, 0);
+      // Up to zoom 0.56 a label is held at 0.8 of its natural size, so it must measure the
+      // same on screen at every layout step. This fails if labels stop undoing the zoom.
+      if (z < 0.56) {
+        sizes.push(now.label[2]);
+        expect(Math.abs(now.label[2] - sizes[0]), `label width at zoom ${z}`).toBeLessThan(1);
+        expect(now.label[3]).toBeGreaterThan(26);
+      }
       if (z < 1) expect(now.hit, `label under the pointer at zoom ${z}`).toBe(true);
       // The same zoom reached from a different step gives the same picture.
       if (first[z]) {
@@ -51,3 +60,30 @@ for (const size of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) 
     expect([...steps].sort()).toEqual(size.width < 500 ? [0.25, 0.5, 1] : [0.5, 1]);
   });
 }
+
+test('sea life still drifts when the world is laid out smaller', async ({ page }) => {
+  // Drift distances are lengths inside the zoomed world, and read a custom property (--r).
+  // The layout step is a custom property too (--layout): a sprite that left its distance to
+  // the default would stop moving if the two ever shared a name.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/?view=world');
+  await page.waitForFunction(() => window.__app && !window.__app.camera.moving);
+  const moving = await page.evaluate(() => {
+    const drifting = [...document.querySelectorAll('.sea-life .life, .sky .life')].filter((el) => getComputedStyle(el).animationName.includes('drift-x'));
+    // Hold each drift at its start and at its end, and see how far apart they are on screen.
+    const moved = drifting.filter((el) => {
+      const drift = el.getAnimations().find((a) => a.animationName === 'drift-x');
+      drift.pause();
+      drift.currentTime = 0;
+      const from = el.getBoundingClientRect().left;
+      drift.currentTime = drift.effect.getComputedTiming().duration;
+      const to = el.getBoundingClientRect().left;
+      drift.play();
+      return Math.abs(to - from) > 0.5;
+    });
+    return { count: drifting.length, moved: moved.length, step: window.__app.camera.layout };
+  });
+  expect(moving.step).toBeLessThan(1);
+  expect(moving.count).toBeGreaterThan(0);
+  expect(moving.moved).toBe(moving.count);
+});

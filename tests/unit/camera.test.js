@@ -106,10 +106,19 @@ describe('camera', () => {
       const [x, y] = at(worldTransform(c, 390, 844, r), r, 900, 700);
       expect(x).toBeCloseTo(want.x, 1);
       expect(y).toBeCloseTo(want.y, 1);
-      const sky1 = at(skyTransform(c, 390, 844, true, 1), 1, 900, 700);
-      const skyR = at(skyTransform(c, 390, 844, true, r), r, 900, 700);
-      expect(skyR[0]).toBeCloseTo(sky1[0], 1);
-      expect(skyR[1]).toBeCloseTo(sky1[1], 1);
+      // The sky keeps its depth: 1.12 times as far from the centre, zoomed by z^1.05.
+      const skyZ = c.z ** 1.05;
+      const skyWant = [
+        390 / 2 - (WORLD.w / 2) * skyZ - (c.x - WORLD.w / 2) * c.z * 1.12 + 900 * skyZ,
+        844 / 2 - (WORLD.h / 2) * skyZ - (c.y - WORLD.h / 2) * c.z * 1.12 + 700 * skyZ,
+      ];
+      const sky = at(skyTransform(c, 390, 844, true, r), r, 900, 700);
+      expect(sky[0]).toBeCloseTo(skyWant[0], 1);
+      expect(sky[1]).toBeCloseTo(skyWant[1], 1);
+      expect(Math.abs(sky[0] - x)).toBeGreaterThan(1);
+      // With depth off (reduced motion) the sky moves with the world.
+      const flat = at(skyTransform(c, 390, 844, false, r), r, 900, 700);
+      expect(flat[0]).toBeCloseTo(want.x, 1);
     }
   });
   it('finds the island under a point', () => {

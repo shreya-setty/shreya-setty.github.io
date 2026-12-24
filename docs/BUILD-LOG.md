@@ -457,6 +457,6 @@ The likely cause is memory, and this is reasoning from the code, not a measureme
 - The layer's shift is written as a share of its own size, which zoom does not change, so browsers agree on it.
 - The step changes only when the zoom has clearly left its band, so a pinch on a boundary does not flicker.
 
-**Checked.** 47 unit tests and 117 browser tests pass. Labels and the Projects island sit at the same place and size as on the published site at nine zoom levels, in Chromium and WebKit, and screenshots match in Chromium, WebKit and Firefox at 390 and 1440 px.
+**Checked.** 47 unit tests and 118 browser tests pass. Labels and the Projects island sit at the same place and size as on the published site at nine zoom levels, in Chromium and WebKit, and screenshots match in Chromium, WebKit and Firefox at 390 and 1440 px.
 
 **Not checked.** Whether this stops the page closing on a real iPhone. That needs the phone.

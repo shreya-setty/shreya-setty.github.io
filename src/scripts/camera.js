@@ -48,7 +48,7 @@ export class Camera {
       this.layout = r;
       this.map.classList.toggle('half', r === 0.5);
       this.map.classList.toggle('quarter', r === 0.25);
-      this.world.style.setProperty('--r', r);
+      this.world.style.setProperty('--layout', r);
     }
     this.world.style.transform = worldTransform(cam, vw, vh, r);
     if (this.sky) this.sky.style.transform = skyTransform(cam, vw, vh, this.parallax && !this.reduced, r);
